@@ -3,404 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Asian box</title>
-<meta name="claude:search" content="Outil de trading manuel qui rejoue chaque journée autour de la box de la session asiatique (18h-00h New York). On avance événement par événement et une phrase dit ce qui s'est passé avant dans la même situation. Liste courte des scénarios qui reviennent souvent et tiennent sur la dernière année. Fond sombre, vert pomme, pensé pour téléphone.">
+<title>Asian box : la stratégie</title>
+<meta name="claude:search" content="Page qui montre la stratégie à appliquer autour de la box de la session asiatique : verdict clair, règles d'entrée, stop, objectif, quand ne pas trader, chiffres sur la recherche et sur la dernière année gardée de côté, constats simples et liste des stratégies testées. Fond sombre, vert pomme, pensé pour téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#121417;--card:#1a1d21;--line:#2a2f35;--ink:#f2f4f1;--mute:#9aa39d;--acc:#9BE15D;--up:#3fd0e0;--dn:#ff4fa3;--box:rgba(155,225,93,.10)}
+:root{color-scheme:dark;--bg:#121417;--card:#1a1d21;--line:#2a2f35;--ink:#f2f4f1;--mute:#9aa39d;--acc:#9BE15D;--warn:#ffd166;--dn:#ff4fa3}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.15;margin:0}
-h1{font-size:28px}h2{font-size:21px;margin-bottom:8px}h3{font-size:17px;margin-bottom:6px}
-header{padding:14px 16px 0;border-bottom:1px solid var(--line)}
-header .in{max-width:1100px;margin:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-h1 span{color:var(--acc)}
-nav{max-width:1100px;margin:10px auto 0;display:flex;gap:4px}
-nav a{color:var(--mute);text-decoration:none;padding:10px 12px;font-weight:600;min-height:44px;display:flex;align-items:center;border-bottom:3px solid transparent}
-nav a.on{color:var(--ink);border-color:var(--acc)}
-main{max-width:1100px;margin:auto;padding:14px 16px 40px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-button,select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 12px}
-button{cursor:pointer;font-weight:600}
-button.p{background:var(--acc);color:#121417;border-color:var(--acc);font-size:18px;flex:1 1 160px;min-height:52px}
-button:disabled{opacity:.4}
-button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1{font-size:24px}h1 span{color:var(--acc)}h2{font-size:21px;margin:0 0 10px}h3{font-size:16px;margin:16px 0 6px;color:var(--mute);font-family:Inter,sans-serif;font-weight:600}
+header{padding:14px 16px;border-bottom:1px solid var(--line)}
+header .in,main{max-width:860px;margin:auto}
+header .in{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header a{color:var(--mute);font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center}
+main{padding:16px 16px 48px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chips button{font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer}
+.chips button.on{border-color:var(--acc);color:var(--acc)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.verdict{border-radius:16px;padding:18px;margin-bottom:16px;border:2px solid}
+.verdict.ko{border-color:var(--dn);background:rgba(255,79,163,.08)}
+.verdict.moyen{border-color:var(--warn);background:rgba(255,209,102,.08)}
+.verdict.ok{border-color:var(--acc);background:rgba(155,225,93,.08)}
+.verdict .t{font-family:Outfit,sans-serif;font-size:clamp(24px,6vw,34px);font-weight:700;line-height:1.1}
+.verdict p{margin:8px 0 0;font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+ol,ul{margin:0;padding-left:22px}li{margin:6px 0}
+.nums{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:6px}
+.nums div{padding:10px;border-bottom:1px solid var(--line)}
+.nums div:nth-last-child(-n+3){border-bottom:0}
+.nums .h{color:var(--mute);font-size:14px;font-weight:600}
+.nums .v{font-family:Outfit,sans-serif;font-size:22px;font-weight:700}
+.good{color:var(--acc)}.bad{color:var(--dn)}.mid{color:var(--warn)}
+.obs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.obs div{border:1px solid var(--line);border-radius:12px;padding:12px}
+.obs b{display:block;font-family:Outfit,sans-serif;font-size:26px;color:var(--acc);line-height:1.1}
+.list>div{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.list>div:last-child{border:0}
+.list .ic{font-size:20px}
 .mute{color:var(--mute);font-size:14px}
-.ctx{font-size:15px;margin:0 0 8px}.ctx b{color:var(--acc);font-weight:600}
-svg{display:block;width:100%;touch-action:manipulation}
-.story{list-style:none;margin:0;padding:0}
-.story li{padding:8px 0 8px 12px;border-left:3px solid var(--line);margin-left:4px;color:var(--mute)}
-.story li b{color:var(--ink);font-weight:600;margin-right:6px}
-.story li.now{border-color:var(--acc);color:var(--ink)}
-.past{font-size:17px;line-height:1.5;margin:6px 0}
-.past .big{font-family:Outfit,sans-serif;font-size:30px;font-weight:700;color:var(--acc);display:block;line-height:1.1}
-.alt{margin:8px 0 0;padding:0;list-style:none}.alt li{padding:4px 0;color:var(--mute)}
-.warn{color:var(--dn);font-size:14px;margin-top:6px}
-details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
-summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
-.sc{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:var(--card)}
-.sc p{margin:6px 0}
-.pct{font-family:Outfit,sans-serif;font-size:26px;font-weight:700;color:var(--acc)}
-.ok{color:var(--acc)}.ko{color:var(--dn)}
-.chip{min-height:38px;font-size:14px;font-weight:500}.chip.on{border-color:var(--acc);color:var(--acc)}
-.hide{display:none!important}
-#load{padding:40px 16px;text-align:center;color:var(--mute)}
-ul.rules li{margin:4px 0}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.next{border:1px dashed var(--line);border-radius:16px;padding:16px}
+#err{color:var(--dn)}
 </style>
 </head>
 <body>
-<header><div class="in">
-<h1>Asian <span>box</span></h1>
-<select id="mkt" aria-label="Marché"></select>
+<header><div class="in"><h1>Asian <span>box</span></h1><a href="atelier.html">Atelier de replay →</a></div></header>
+<main>
+<div class="chips" id="mk"></div>
+<div id="app"><p class="mute">Chargement…</p></div>
+<div class="next">
+<b>Et ensuite ?</b>
+<p class="mute" style="margin:6px 0 0">La crypto tourne 24 h/24 : la session asiatique y compte peu. Le vrai test, ce sont les futures (NQ, ES, or). Envoie à Claude un export CSV de bougies 5 min et elles apparaissent ici. Pour tester TA façon de trader, utilise l'<a href="atelier.html" style="color:var(--acc)">atelier de replay</a>.</p>
 </div>
-<nav><a href="#jour" id="n-jour">Rejouer un jour</a><a href="#pistes" id="n-pistes">Ce qui revient</a><a href="#aide" id="n-aide">Aide</a><a href="atelier.html">Atelier</a></nav>
-</header>
-<div id="load">Chargement des données…</div>
-<main id="app" class="hide">
-
-<section id="v-jour">
-<div class="row" style="margin-bottom:10px">
-<button id="dPrev" aria-label="Jour précédent">◀</button>
-<input id="day" type="date" aria-label="Jour" style="flex:1 1 150px">
-<button id="dNext" aria-label="Jour suivant">▶</button>
-<button id="dRnd">Au hasard</button>
-</div>
-<div class="grid">
-<div class="card">
-<h3 id="rTitle"></h3>
-<p class="ctx" id="rCtx"></p>
-<svg id="chart" height="300" aria-label="Graphique du jour"></svg>
-<div class="row" style="margin-top:10px">
-<button id="kPrev" aria-label="Étape précédente">◀</button>
-<button id="kNext" class="p">Suivant ▶</button>
-<button id="kAll">Voir la fin</button>
-</div>
-</div>
-<div class="card">
-<h3>Le passé dans la même situation</h3>
-<div id="rPast"></div>
-<details id="rTradeBox"><summary>Et si je trade maintenant ?</summary><div id="rTrade"></div></details>
-<details><summary>Ce qui s'est passé aujourd'hui</summary><ul class="story" id="rStory"></ul></details>
-<details><summary>Comparer avec quels jours ?</summary>
-<p class="mute">Les jours passés doivent avoir le même déroulé, et en plus :</p>
-<div class="row" id="rDims"></div></details>
-</div>
-</div>
-</section>
-
-<section id="v-pistes" class="hide">
-<h2>Ce qui revient souvent</h2>
-<p class="mute" id="pIntro"></p>
-<div id="pList"></div>
-<p class="warn" id="pWarn"></p>
-</section>
-
-<section id="v-aide" class="hide">
-<div class="grid">
-<div class="card">
-<h2>Comment ça marche</h2>
-<ol>
-<li>Choisis un jour (ou « Au hasard »). Tu vois la box asiatique : de 00h à 06h, heure de Paris (18h → 00h New York).</li>
-<li>Appuie sur <b>Suivant</b> : le graphique avance jusqu'au prochain événement. Tu ne vois jamais la suite à l'avance.</li>
-<li>À chaque étape, l'outil regarde tous les jours <b>d'avant</b> qui avaient le même contexte et le même déroulé, et te dit ce qui s'est passé ensuite.</li>
-<li>« Ce qui revient » liste les situations qui se répètent et qui tiennent encore sur la dernière année.</li>
-</ol>
-<h3>Le contexte du jour (connu à 06h Paris)</h3>
-<ul class="rules">
-<li><b>Tendance</b> : la clôture d'hier par rapport à la moyenne des 20 derniers jours.</li>
-<li><b>Box</b> : serrée, normale ou large par rapport aux 20 dernières box.</li>
-<li><b>Veille</b> : où est le prix dans le range d'hier (haut, milieu, bas).</li>
-</ul>
-<h3>Les événements</h3>
-<ul class="rules" id="evList"></ul>
-<h3>« Et si je trade »</h3>
-<p class="mute">Entrée au moment présent. Stop derrière le plus haut (vente) ou le plus bas (achat) depuis 06h, plus 10 % de la box. Objectif réglable en R. Sortie à 23h Paris (17h New York) sinon. Sans frais ni spread.</p>
-<div class="row"><label for="tgt">Objectif</label><select id="tgt"><option>1</option><option>1.5</option><option>2</option><option>3</option><option>4</option><option>5</option></select><span>R</span></div>
-<p class="mute">La dernière année de données est gardée de côté pour vérifier ce qui a été trouvé avant.</p>
-</div>
-<div class="card">
-<h2>Données</h2>
-<div id="dList"></div>
-<h3 style="margin-top:14px">Ajouter un marché (fichier CSV)</h3>
-<p class="mute">Export TradingView, MT5, Dukascopy ou Binance, bougies 1 ou 5 min. Il reste le temps de la visite.</p>
-<div class="row"><select id="csvTz" aria-label="Heure du fichier"><option value="UTC">Heure UTC (TradingView, Binance, Dukascopy)</option><option value="Europe/Athens">Heure broker MT5</option><option value="Europe/Paris">Heure de Paris</option><option value="America/New_York">Heure de New York</option></select></div>
-<div class="row" style="margin-top:8px"><input id="csvName" placeholder="Nom, ex. NQ" aria-label="Nom du marché"><input id="csv" type="file" accept=".csv,.txt" aria-label="Fichier CSV"></div>
-<p class="mute" id="csvMsg"></p>
-</div>
-</div>
-</section>
 </main>
-
 <script>
 {
 const $=i=>document.getElementById(i);
-const N=276,BOX=72;
-const ORD=['PH','PB','RH','RB','AH','AB','XH','XB'];
-const DIR={PH:1,AH:1,XH:1,RB:1,PB:-1,AB:-1,XB:-1,RH:-1,END:0};
-/* phrases : ce qui vient d'arriver / ce qui arrive ensuite */
-const NOW={PH:'Le prix prend le haut de la box',PB:'Le prix prend le bas de la box',RH:'Le prix revient dans la box après avoir pris le haut',RB:'Le prix revient dans la box après avoir pris le bas',AH:'Le prix s\'installe au-dessus de la box',AB:'Le prix s\'installe sous la box',XH:'Le prix monte d\'une box entière au-dessus',XB:'Le prix descend d\'une box entière en dessous'};
-const NEXT={PH:'le prix est allé prendre le haut de la box',PB:'le prix est allé prendre le bas de la box',RH:'le prix est revenu dans la box',RB:'le prix est revenu dans la box',AH:'le prix s\'est installé au-dessus de la box',AB:'le prix s\'est installé sous la box',XH:'le prix a monté d\'une box entière',XB:'le prix a baissé d\'une box entière',END:'il ne s\'est plus rien passé jusqu\'au soir'};
-const DEF={PH:'Prise du haut : le prix dépasse le plus haut de la box.',PB:'Prise du bas : le prix passe sous le plus bas de la box.',RH:'Retour après le haut : une bougie clôture de nouveau dans la box.',RB:'Retour après le bas : une bougie clôture de nouveau dans la box.',AH:'S\'installe au-dessus : 3 bougies de 5 min d\'affilée clôturent au-dessus de la box.',AB:'S\'installe dessous : 3 bougies de 5 min d\'affilée clôturent sous la box.',XH:'Une box de plus au-dessus : le prix monte de la hauteur de la box au-dessus de son haut.',XB:'Une box de plus en dessous : pareil vers le bas.'};
-const SHORT={PH:'Prise haut',PB:'Prise bas',RH:'Retour',RB:'Retour',AH:'Au-dessus',AB:'Dessous',XH:'+1 box',XB:'−1 box'};
-const DIMS={t:{n:'la même tendance',v:{H:'tendance haussière',R:'marché en range',B:'tendance baissière'}},b:{n:'la même taille de box',v:{S:'box serrée',N:'box normale',L:'box large'}},v:{n:'la même position par rapport à hier',v:{H:'prix dans le haut d\'hier',M:'prix au milieu d\'hier',B:'prix dans le bas d\'hier'}}};
-const MK=[{f:'US100',n:'Nasdaq (NQ)'},{f:'US500',n:'S&P 500 (ES)'},{f:'XAUUSD',n:'Or (GC)'},{f:'BTCUSDT',n:'Bitcoin'},{f:'ETHUSDT',n:'Ethereum'}];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const pct=x=>isFinite(x)?Math.round(x*100)+' %':'—';
-const fR=x=>isFinite(x)?(x>=0?'+':'−')+Math.abs(x).toFixed(2).replace('.',',')+' R':'—';
-const fois=p=>{const r=[[.9,'9 fois sur 10'],[.8,'4 fois sur 5'],[.73,'3 fois sur 4'],[.64,'2 fois sur 3'],[.57,'6 fois sur 10'],[.45,'1 fois sur 2'],[.38,'4 fois sur 10'],[.3,'1 fois sur 3'],[.22,'1 fois sur 4'],[.15,'1 fois sur 5'],[0,'rarement']];return r.find(x=>p>=x[0])[1]};
-let st={mkt:'US100',view:'jour',s:-1,k:BOX-1,dims:{t:1,b:1,v:0},T:3};
-try{Object.assign(st,JSON.parse(localStorage.getItem('abx2')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('abx2',JSON.stringify({mkt:st.mkt,dims:st.dims,T:st.T}))}catch(e){}};
-const M={};let S=null,D=[],AUTO=null;
-
-/* ---------- chargement ---------- */
-async function loadMkt(f){
- if(M[f])return M[f];
- const j=await (await fetch('data/'+f+'.json')).json();
- const r=await fetch('data/'+f+'.b64.txt');const tot=+r.headers.get('content-length')||0;
- const rd=r.body.getReader(),ch=[];let got=0;
- for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$('load').textContent='Chargement '+j.name+' : '+(got/1048576).toFixed(1)+' Mo'+(tot?' / '+(tot/1048576).toFixed(1):'')}
- const raw=new Uint8Array(got);let o=0;for(const c of ch){raw.set(c,o);o+=c.length}
- const bin=atob(new TextDecoder().decode(raw)),buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
- const a=new Int16Array(buf.buffer),px=new Float32Array(a.length);
- for(let s=0;s<j.date.length;s++){const b=j.base[s];for(let i=0;i<N*4;i++){const v=a[s*N*4+i];px[s*N*4+i]=v===-32768?NaN:(b+v)*j.tick}}
- return M[f]={name:j.name,date:j.date,start:j.start,px};
+const pct=x=>x==null?'—':Math.round(x*100)+' %';
+const fR=x=>x==null?'—':(x>=0?'+':'−')+Math.abs(x).toFixed(2).replace('.',',')+' R';
+const dfr=d=>d.split('-').reverse().join('/');
+const ICON={ok:'✅',moyen:'🟡',ko:'❌'};
+let DATA=null,cur=0;
+function render(){
+ const m=DATA.marches[cur],c=DATA.cible,s=m.strategies.find(x=>x.code===m.retenue),R=s.recherche,V=s.verif||{};
+ const ok=s.verdict;
+ const head=ok==='ok'?`✅ Stratégie à appliquer sur ${esc(m.nom)}`:ok==='moyen'?`🟡 Gagnante, mais loin de la cible`:`❌ Rien à trader sur ${esc(m.nom)}`;
+ const why=ok==='ok'?`Elle gagne ${pct(R.wr)} des trades à ${String(c.R).replace('.',',')}R sur la recherche et ${pct(V.wr)} sur la dernière année, gardée de côté.`
+  :ok==='moyen'?`La meilleure des ${m.strategies.length} reste à peine positive sur la dernière année (${fR(V.avg)} par trade, ${pct(V.wr)} de gagnants). La cible est ${pct(c.wr)} à ${String(c.R).replace('.',',')}R. Ne mets pas d'argent dessus.`
+  :`Aucune des ${m.strategies.length} stratégies testées ne tient la cible (${pct(c.wr)} de gagnants à ${String(c.R).replace('.',',')}R). La meilleure sur ${m.du.slice(0,4)}-${m.coupure.slice(0,4)} perd sur la dernière année : ${fR(V.avg)} par trade. Ne la trade pas.`;
+ const col=(v,good)=>v==null?'':good?'good':'bad';
+ const o=m.observations;
+ $('app').innerHTML=`
+ <div class="verdict ${ok}"><div class="t">${head}</div><p>${why}</p></div>
+ <div class="card">
+  <h2>${ok==='ok'?'La stratégie':'La meilleure trouvée'} : ${esc(s.titre.toLowerCase())}</h2>
+  ${ok==='ok'?'':'<p class="mute" style="margin:0 0 6px">Pour info seulement : elle ne passe pas le test de la dernière année.</p>'}
+  <h3>Les règles</h3><ol>${s.regles.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>
+  <h3>Quand ne pas trader</h3><ul>${s.pas.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
+  <h3>Les chiffres</h3>
+  <div class="nums">
+   <div class="h"></div><div class="h">Recherche<br>${m.du.slice(0,4)} → ${dfr(m.coupure)}</div><div class="h">Dernière année<br>gardée de côté</div>
+   <div>Trades gagnants <span class="mute">(cible ${pct(c.wr)})</span></div><div class="v ${col(R.wr,R.wr>=c.wr)}">${pct(R.wr)}</div><div class="v ${col(V.wr,V.wr>=c.wr)}">${pct(V.wr)}</div>
+   <div>Gain moyen par trade</div><div class="v ${col(R.avg,R.avg>0)}">${fR(R.avg)}</div><div class="v ${col(V.avg,V.avg>0)}">${fR(V.avg)}</div>
+   <div>Total</div><div class="v ${col(R.total,R.total>0)}">${fR(R.total).replace(',00','')}</div><div class="v ${col(V.total,V.total>0)}">${V.total==null?'—':fR(V.total)}</div>
+   <div>Nombre de trades</div><div class="v">${R.n}</div><div class="v">${V.n??'—'}</div>
+   <div>Pire série de pertes</div><div class="v">${R.pertes_max}</div><div class="v">${V.pertes_max??'—'}</div>
+  </div>
+  <p class="mute">Environ ${String(R.par_mois).replace('.',',')} trades par mois. Sans frais ni spread : en réel, c'est un peu moins bien.</p>
+ </div>
+ <div class="card">
+  <h2>Ce qu'on observe sur ${esc(m.nom)}</h2>
+  <div class="obs">
+   <div><b>${pct(o.haut)} / ${pct(o.bas)}</b>Le haut ou le bas de la box est pris en premier : c'est du pile ou face.</div>
+   <div><b>${pct(o.avant9)}</b>des premières prises arrivent avant 9h (Paris), et ${pct(o['9a14'])} entre 9h et 14h.</div>
+   <div><b>${pct(o.retour)}</b>des prises reviennent dans la box en moins d'1 h. Une prise de liquidité seule n'est donc pas un signal.</div>
+   <div><b>${pct(o.autre)}</b>seulement vont ensuite chercher l'autre côté de la box dans la journée.</div>
+  </div>
+  <p class="mute">${o.jours} jours de bourse, du ${dfr(m.du)} au ${dfr(m.au)}.</p>
+ </div>
+ <div class="card">
+  <h2>Les ${m.strategies.length} stratégies testées</h2>
+  <p class="mute" style="margin:0 0 6px">Toutes à 1,5R, un trade par jour maximum. Celle du haut a été choisie sur la recherche seulement, puis jugée sur la dernière année.</p>
+  <div class="list">${m.strategies.map(x=>`<div><span class="ic">${ICON[x.verdict]}</span><span>${esc(x.titre)}${x.code===m.retenue?' <span class="mute">(la meilleure)</span>':''}<br><span class="mute">Gagnants : ${pct(x.recherche?.wr)} puis ${pct(x.verif?.wr)} · ${x.verif?.n??0} trades la dernière année</span></span><b class="${(x.verif?.avg??-1)>0?'good':'bad'}">${fR(x.verif?.avg)}</b></div>`).join('')}</div>
+ </div>`;
+ $('mk').innerHTML=DATA.marches.map((x,i)=>`<button class="${i===cur?'on':''}" data-i="${i}">${esc(x.nom)}</button>`).join('');
 }
-const P=(s,k,f)=>S.px[(s*N+k)*4+f];// f:0 o,1 h,2 l,3 c
-
-/* ---------- analyse : une journée ---------- */
-function analyse(){
- D=[];const n=S.date.length;
- for(let s=0;s<n;s++){
-  let bh=-Infinity,bl=Infinity,cnt=0,c71=NaN;
-  for(let k=0;k<BOX;k++){const h=P(s,k,1);if(h===h){cnt++;bh=Math.max(bh,h);bl=Math.min(bl,P(s,k,2));c71=P(s,k,3)}}
-  let hi=-Infinity,lo=Infinity,cl=NaN;
-  for(let k=0;k<N;k++){const h=P(s,k,1);if(h===h){hi=Math.max(hi,h);lo=Math.min(lo,P(s,k,2));cl=P(s,k,3)}}
-  const d={s,date:S.date[s],ok:cnt>=BOX*.6&&bh>bl,bh,bl,h:bh-bl,c71,hi,lo,cl,ev:[],st:null};
-  if(d.ok){
-   const seen={};let ah=0,ab=0;
-   const add=(c,k)=>{if(!seen[c]){seen[c]=1;d.ev.push({c,k})}};
-   for(let k=BOX;k<N;k++){const H=P(s,k,1);if(H!==H)continue;const L=P(s,k,2),C=P(s,k,3),fresh=[];
-    if(H>d.bh)fresh.push('PH');if(L<d.bl)fresh.push('PB');
-    if((seen.PH||H>d.bh)&&C<d.bh)fresh.push('RH');if((seen.PB||L<d.bl)&&C>d.bl)fresh.push('RB');
-    ah=C>d.bh?ah+1:0;ab=C<d.bl?ab+1:0;if(ah>=3)fresh.push('AH');if(ab>=3)fresh.push('AB');
-    if(H>=d.bh+d.h)fresh.push('XH');if(L<=d.bl-d.h)fresh.push('XB');
-    fresh.sort((a,b)=>ORD.indexOf(a)-ORD.indexOf(b)).forEach(c=>add(c,k));
-   }
-  }
-  D.push(d);
- }
- // état du marché (seulement avec les séances précédentes)
- const ok=D.filter(d=>d.ok);
- for(let i=20;i<ok.length;i++){
-  const d=ok[i],pr=ok.slice(i-20,i),last=pr[19];
-  const sma=pr.reduce((a,x)=>a+x.cl,0)/20,atr=pr.slice(6).reduce((a,x)=>a+(x.hi-x.lo),0)/14;
-  const z=(last.cl-sma)/atr;
-  const hs=pr.map(x=>x.h).sort((a,b)=>a-b),med=(hs[9]+hs[10])/2,rb=d.h/med;
-  const p=(d.c71-last.lo)/(last.hi-last.lo);
-  d.st={t:z>.5?'H':z<-.5?'B':'R',b:rb<.7?'S':rb>1.4?'L':'N',v:p>2/3?'H':p<1/3?'B':'M'};
- }
- const lastT=new Date(S.date[n-1]+'T00:00:00Z');lastT.setUTCFullYear(lastT.getUTCFullYear()-1);
- const cut=lastT.toISOString().slice(0,10);
- D.forEach(d=>d.ver=d.date>cut);
- S.cut=cut;
-}
-const codes=d=>d.ev.map(e=>e.c);
-const matchSt=(d,f)=>d.st&&['t','b','v'].every(x=>f[x]==='*'||d.st[x]===f[x]);
-const matchSeq=(d,q)=>q.every((c,i)=>d.ev[i]&&d.ev[i].c===c);
-const nextOf=(d,L)=>d.ev[L]?d.ev[L].c:'END';
-
-/* ---------- entrée en R ---------- */
-function trade(d,L,dir,T){
- if(!dir)return null;const s=d.s,ek=L?d.ev[L-1].k:BOX-1,en=P(s,ek,3);if(en!==en)return null;
- let ex=dir<0?d.bh:d.bl;
- for(let k=BOX;k<=ek;k++){const H=P(s,k,1);if(H!==H)continue;ex=dir<0?Math.max(ex,H):Math.min(ex,P(s,k,2))}
- const stop=ex-dir*.1*d.h,risk=dir*(en-stop);if(!(risk>0))return null;
- let last=en;
- for(let k=ek+1;k<N;k++){const H=P(s,k,1);if(H!==H)continue;const L2=P(s,k,2);last=P(s,k,3);
-  if(dir<0){if(H>=stop)return -1;if(L2<=en-T*risk)return T}else{if(L2<=stop)return -1;if(H>=en+T*risk)return T}}
- return dir*(last-en)/risk;
-}
-function tstats(days,L,dir,T){let n=0,w=0,sum=0;for(const d of days){const r=trade(d,L,dir,T);if(r===null)continue;n++;sum+=r;if(r>=T)w++}return{n,wr:w/n,exp:sum/n}}
-
-/* ---------- distribution ---------- */
-function dist(days,L){const c={};days.forEach(d=>{const x=nextOf(d,L);c[x]=(c[x]||0)+1});return c}
-function top(c){let b=null;for(const k in c)if(!b||c[k]>c[b])b=k;return b}
-
-/* ---------- scénarios récurrents ---------- */
-function auto(){
- const F=[];const vals={t:['H','R','B'],b:['S','N','L'],v:['H','M','B']};
- const all=['*'];for(const t of [...all,...vals.t])for(const b of [...all,...vals.b])for(const v of [...all,...vals.v]){const f={t,b,v};if(Object.values(f).filter(x=>x!=='*').length<=2)F.push(f)}
- const G=new Map();
- for(const d of D){if(!d.st)continue;const cs=codes(d);
-  for(let L=0;L<=Math.min(3,cs.length);L++){const pre=cs.slice(0,L).join('-');
-   for(const f of F){if(!matchSt(d,f))continue;const key=f.t+f.b+f.v+'#'+pre;let g=G.get(key);if(!g)G.set(key,g={f,seq:cs.slice(0,L),R:[],V:[]});(d.ver?g.V:g.R).push(d)}}}
- const out=[];let tested=0;
- for(const g of G.values()){if(g.R.length<30)continue;tested++;const L=g.seq.length,cR=dist(g.R,L),tp=top(cR),pR=cR[tp]/g.R.length;
-  const cV=dist(g.V,L),pV=g.V.length?(cV[tp]||0)/g.V.length:NaN;
-  const b=tstats(g.R,L,1,st.T),s=tstats(g.R,L,-1,st.T),dir=b.exp>=s.exp?1:-1,tR=dir>0?b:s,tV=tstats(g.V,L,dir,st.T);
-  out.push({g,L,tp,pR,pV,nR:g.R.length,nV:g.V.length,fHold:g.V.length>=8&&pV>=pR-.1,dir,tR,tV,rHold:tR.exp>0&&tV.n>=8&&tV.exp>0})}
- return{out,tested};
-}
-
-/* ---------- import CSV ---------- */
-const offC={};
-function off(tz,t){if(tz==='UTC')return 0;const key=tz+Math.floor(t/36e5);if(key in offC)return offC[key];
- const p={};new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date(t)).forEach(x=>p[x.type]=+x.value);
- return offC[key]=Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-(t-t%60000)}
-function parseT(s,tz){s=s.replace(/"/g,'').trim();
- if(/^\d+(\.\d+)?$/.test(s)){let n=+s;return n>1e14?n/1000:n>1e11?n:n*1000}
- s=s.replace(/^(\d{4})\.(\d{2})\.(\d{2})/,'$1-$2-$3').replace(/^(\d{2})[./](\d{2})[./](\d{4})/,'$3-$2-$1');
- if(/(Z|[+-]\d\d:?\d\d)$/.test(s))return Date.parse(s.replace(' ','T'));
- const m=s.match(/^(\d{4})-(\d{2})-(\d{2})[T ]*(\d{1,2})?:?(\d{2})?:?(\d{2})?/);if(!m)return NaN;
- const w=Date.UTC(+m[1],+m[2]-1,+m[3],+(m[4]||0),+(m[5]||0),+(m[6]||0));let t=w-off(tz,w);const o2=off(tz,t);if(w-o2!==t)t=w-o2;return t}
-function importCSV(text,tz,name){
- const lines=text.split(/\r?\n/).filter(l=>l.trim());const del=['\t',';',','].sort((a,b)=>lines[0].split(b).length-lines[0].split(a).length)[0];
- let h=lines[0].split(del).map(x=>x.replace(/[<>"]/g,'').trim().toLowerCase()),hd=/open|close|high|low|time|date/.test(h.join());
- let it,id2=-1,io,ih,il,ic;const fi=re=>h.findIndex(x=>re.test(x));
- if(hd){it=fi(/^(time|date|datetime|timestamp|open ?time|gmt time|local time|utc)/);if(h[it+1]==='time'&&h[it]==='date')id2=it+1;io=fi(/^open$|^o$/);ih=fi(/^high$|^h$/);il=fi(/^low$|^l$/);ic=fi(/^close$|^c$/)}
- else{const c=lines[0].split(del);if(/^\d{1,2}:\d{2}/.test(c[1])){it=0;id2=1;io=2;ih=3;il=4;ic=5}else{it=0;io=1;ih=2;il=3;ic=4}}
- if([it,io,ih,il,ic].some(x=>x<0))throw new Error('Colonnes introuvables (date, open, high, low, close).');
- const num=v=>+(del===';'?v.replace(',','.'):v);
- const sess=new Map();const nyO={};
- for(let i=hd?1:0;i<lines.length;i++){const c=lines[i].split(del);const t=parseT(id2>=0?c[it]+' '+c[id2]:c[it],tz);if(!(t>0))continue;
-  const o=off('America/New_York',t),ny=new Date(t+o),hh=ny.getUTCHours(),mm=ny.getUTCMinutes();if(hh===17)continue;
-  const sd=new Date(Date.UTC(ny.getUTCFullYear(),ny.getUTCMonth(),ny.getUTCDate()+(hh>=18?1:0)));const wd=sd.getUTCDay();if(wd===0||wd===6)continue;
-  const key=sd.toISOString().slice(0,10),k=Math.floor(((hh>=18?hh-18:hh+6)*60+mm)/5);
-  let a=sess.get(key);if(!a){a={b:new Float32Array(N*4).fill(NaN),st:Math.round((t-(((hh>=18?hh-18:hh+6)*60+mm)*60000))/60000)};sess.set(key,a)}
-  const O=num(c[io]),H=num(c[ih]),L=num(c[il]),C=num(c[ic]),j=k*4;
-  if(a.b[j+1]!==a.b[j+1]){a.b[j]=O;a.b[j+1]=H;a.b[j+2]=L;a.b[j+3]=C}else{a.b[j+1]=Math.max(a.b[j+1],H);a.b[j+2]=Math.min(a.b[j+2],L);a.b[j+3]=C}}
- const keys=[...sess.keys()].sort().filter(k=>{const b=sess.get(k).b;let n=0;for(let i=1;i<b.length;i+=4)if(b[i]===b[i])n++;return n>=N*.6});
- if(keys.length<60)throw new Error('Moins de 60 séances complètes trouvées : il faut plus d\'historique (idéalement plusieurs années).');
- const px=new Float32Array(keys.length*N*4);keys.forEach((k,i)=>px.set(sess.get(k).b,i*N*4));
- const f='csv:'+name;M[f]={name:name+' (importé)',date:keys,start:keys.map(k=>sess.get(k).st),px};
- return f;
-}
-
-
-
-/* ---------- textes ---------- */
-const ctxTxt=s=>`${DIMS.t.v[s.t]}, ${DIMS.b.v[s.b]}, ${DIMS.v.v[s.v]}`;
-const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
-function pastHTML(days,L){
- if(!days.length)return '<p class="past">Aucun jour d\'avant ne ressemble exactement à celui-ci. Enlève un critère dans « Comparer avec quels jours ? ».</p>';
- const c=dist(days,L),ks=Object.keys(c).sort((a,b)=>c[b]-c[a]),n=days.length,p=c[ks[0]]/n;
- return `<p class="past"><span class="big">${pct(p)}</span>Sur les <b>${n}</b> jours d'avant pareils, ensuite <b>${esc(NEXT[ks[0]])}</b> (${fois(p)}).</p>`+
-  (ks.length>1?`<ul class="alt">${ks.slice(1,3).map(k=>`<li>Sinon ${esc(NEXT[k])} : ${pct(c[k]/n)}</li>`).join('')}</ul>`:'')+
-  (n<30?'<p class="warn">Moins de 30 jours comparables : ne te fie pas trop à ce chiffre.</p>':'');
-}
-function tradeTxt(days,L,T){
- if(!days.length)return '<p class="mute">Pas assez de jours.</p>';
- return [1,-1].map(d=>{const t=tstats(days,L,d,T);return `<p><b>${d>0?'Acheter':'Vendre'} ici</b> : l'objectif ${String(T).replace('.',',')}R a été atteint <b>${pct(t.wr)}</b> du temps. En moyenne <b class="${t.exp>0?'ok':'ko'}">${fR(t.exp)}</b> par trade (${t.n} trades).</p>`}).join('')+'<p class="mute">Stop derrière l\'extrême depuis 06h, sortie le soir sinon. Sans frais.</p>';
-}
-
-/* ---------- rejouer un jour ---------- */
-const fmt=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'});
-const fmtD=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
-const tPar=(s,k)=>fmt.format(new Date((S.start[s]+5*k)*60000));
-const validIdx=()=>D.filter(d=>d.st).map(d=>d.s);
-function setDay(s){const v=validIdx();if(!v.length)return;if(!v.includes(s))s=v[v.length-1];st.s=s;st.k=BOX-1;$('day').value=S.date[s];renderJour()}
-function drawChart(){
- const svg=$('chart'),w=svg.clientWidth||600,hgt=300,pad=22,s=st.s,d=D[s],k=st.k;
- let hi=d.bh,lo=d.bl;for(let i=0;i<=k;i++){const H=P(s,i,1);if(H===H){hi=Math.max(hi,H);lo=Math.min(lo,P(s,i,2))}}
- const m=(hi-lo)*.1||1;hi+=m;lo-=m;const y=v=>pad+(hi-v)/(hi-lo)*(hgt-2*pad),bw=(w-8)/N,x=i=>4+i*bw+bw/2;
- let g=`<rect x="${x(0)-bw/2}" y="${y(d.bh)}" width="${bw*BOX}" height="${Math.max(1,y(d.bl)-y(d.bh))}" fill="var(--box)" stroke="var(--acc)"/>`;
- g+=`<text x="${x(2)}" y="${y(d.bh)-5}" font-size="11" fill="var(--acc)">box asiatique</text>`;
- for(const v of [d.bh,d.bl])g+=`<line x1="${x(BOX)-bw/2}" x2="${w}" y1="${y(v)}" y2="${y(v)}" stroke="var(--acc)" stroke-dasharray="4 4"/>`;
- for(let i=0;i<N;i+=w<500?72:36)g+=`<line x1="${x(i)}" x2="${x(i)}" y1="${pad}" y2="${hgt-pad}" stroke="var(--line)"/><text x="${x(i)}" y="${hgt-5}" font-size="11" fill="var(--mute)" text-anchor="${i?'middle':'start'}">${tPar(s,i)}</text>`;
- for(let i=0;i<=k;i++){const o=P(s,i,0),H=P(s,i,1),L=P(s,i,2),c=P(s,i,3);if(H!==H)continue;const col=c>=o?'var(--up)':'var(--dn)';
-  g+=`<line x1="${x(i)}" x2="${x(i)}" y1="${y(H)}" y2="${y(L)}" stroke="${col}"/><rect x="${x(i)-bw*.35}" y="${y(Math.max(o,c))}" width="${Math.max(1,bw*.7)}" height="${Math.max(1,Math.abs(y(o)-y(c)))}" fill="${col}"/>`}
- d.ev.filter(e=>e.k<=k).forEach((e,j)=>{const up=e.c.endsWith('H'),py=up?y(P(s,e.k,1)):y(P(s,e.k,2)),ty=up?py-8-(j%2)*12:py+16+(j%2)*12;
-  g+=`<circle cx="${x(e.k)}" cy="${py}" r="3.5" fill="var(--ink)"/><text x="${Math.min(w-30,Math.max(24,x(e.k)))}" y="${Math.max(12,Math.min(hgt-18,ty))}" font-size="11" font-weight="600" fill="var(--ink)" text-anchor="middle">${esc(SHORT[e.c])}</text>`});
- g+=`<line x1="${x(k)+bw/2}" x2="${x(k)+bw/2}" y1="${pad}" y2="${hgt-pad}" stroke="var(--ink)" opacity=".4"/>`;
- svg.setAttribute('viewBox',`0 0 ${w} ${hgt}`);svg.innerHTML=g;
-}
-function renderJour(){
- if(st.s<0)return setDay(-1);
- const s=st.s,d=D[s],k=st.k,seen=d.ev.filter(e=>e.k<=k),seq=seen.map(e=>e.c);
- $('rTitle').textContent=cap(fmtD.format(new Date(d.date+'T12:00:00Z')));
- $('rCtx').innerHTML=`Contexte : <b>${esc(ctxTxt(d.st))}</b>.`;
- drawChart();
- $('kPrev').disabled=k<=BOX-1;$('kNext').disabled=k>=N-1;
- const story=[`<li class="${seen.length?'':'now'}"><b>06:00</b>La box est finie. Le marché peut maintenant prendre son haut ou son bas.</li>`,...seen.map((e,i)=>`<li class="${i===seen.length-1?'now':''}"><b>${tPar(s,e.k+1)}</b>${esc(NOW[e.c])}.</li>`)];
- if(k>=N-1&&seen.length===d.ev.length)story.push('<li><b>23:00</b>Fin de la journée.</li>');
- $('rStory').innerHTML=story.join('');
- const f={t:'*',b:'*',v:'*'};['t','b','v'].forEach(x=>{if(st.dims[x])f[x]=d.st[x]});
- const past=D.filter(p=>p.s<s&&matchSt(p,f)&&matchSeq(p,seq));
- const where=seen.length?`<p class="ctx" style="margin-top:4px"><b>${tPar(s,seen[seen.length-1].k+1)}</b> : ${esc(NOW[seen[seen.length-1].c].toLowerCase())}.</p>`:'<p class="ctx" style="margin-top:4px"><b>06:00</b> : la box vient de se finir.</p>';
- $('rPast').innerHTML=where+pastHTML(past,seq.length);
- $('rTrade').innerHTML=tradeTxt(past,seq.length,st.T);
- $('rDims').innerHTML=['t','b','v'].map(x=>`<button class="chip${st.dims[x]?' on':''}" data-x="${x}">${st.dims[x]?'✓ ':''}${esc(DIMS[x].n)}</button>`).join('');
-}
-
-/* ---------- ce qui revient ---------- */
-function stTxt(f){const p=['t','b','v'].filter(x=>f[x]!=='*').map(x=>DIMS[x].v[f[x]]);return p.length?'Quand '+p.join(' et '):'Tous les jours'}
-function seqTxt(q){return q.length?', après : '+q.map((c,i)=>(i?'':'')+NOW[c].toLowerCase()).join(', puis '):', juste après la box'}
-function renderPistes(){
- if(!AUTO||AUTO.T!==st.T){AUTO=auto();AUTO.T=st.T}
- const freq=AUTO.out.filter(r=>r.fHold&&r.pR>=.6&&r.tp!=='END').sort((a,b)=>b.pR-a.pR||b.nR-a.nR).slice(0,3);
- const gains=AUTO.out.filter(r=>r.rHold).sort((a,b)=>b.tR.exp-a.tR.exp).slice(0,3);
- $('pIntro').textContent=`J'ai testé ${AUTO.tested} situations sur ${S.name} (au moins 30 jours chacune), puis vérifié sur la dernière année (après le ${S.cut.split('-').reverse().join('/')}). Seules celles qui tiennent sont ici.`;
- const card=(r,kind)=>`<div class="sc"><p><b>${esc(stTxt(r.g.f))}${esc(seqTxt(r.g.seq))}</b></p>`+
-  (kind==='f'?`<p><span class="pct">${pct(r.pR)}</span> ensuite ${esc(NEXT[r.tp])} (${r.nR} jours). Sur la dernière année : <b class="ok">${pct(r.pV)}</b> (${r.nV} jours).</p>`
-  :`<p><span class="pct">${fR(r.tR.exp)}</span> par trade en ${r.dir>0?'achetant':'vendant'} à ce moment (objectif ${String(st.T).replace('.',',')}R atteint ${pct(r.tR.wr)}, ${r.tR.n} trades). Dernière année : <b class="ok">${fR(r.tV.exp)}</b> (${r.tV.n} trades).</p>`)+
-  `<button data-i="${AUTO.out.indexOf(r)}" class="ex">Voir un exemple</button></div>`;
- $('pList').innerHTML=`<h3>Ce qui se répète le plus</h3>`+(freq.map(r=>card(r,'f')).join('')||'<p class="mute">Rien qui se répète au moins 6 fois sur 10 et qui tienne sur la dernière année.</p>')+
-  `<h3 style="margin-top:18px">Les trades qui ont gagné</h3>`+(gains.map(r=>card(r,'r')).join('')||'<p class="mute">Aucun trade gagnant à la fois avant et sur la dernière année.</p>');
- $('pWarn').textContent=`Attention : avec ${AUTO.tested} situations testées, quelques-unes sortent forcément par hasard. Garde celles qui ont un sens pour toi et vérifie-les en replay.`;
-}
-
-/* ---------- navigation ---------- */
-function show(){const v=(location.hash||'#jour').slice(1);st.view=['jour','pistes','aide'].includes(v)?v:'jour';
- ['jour','pistes','aide'].forEach(x=>{$('v-'+x).classList.toggle('hide',x!==st.view);$('n-'+x).classList.toggle('on',x===st.view)});
- if(st.view==='jour')renderJour();if(st.view==='pistes')renderPistes();if(st.view==='aide')renderAide()}
-function renderAide(){
- $('evList').innerHTML=ORD.filter(c=>c!=='RB').map(c=>`<li>${esc(DEF[c])}</li>`).join('');
- $('dList').innerHTML=MK.map(m=>`<p>${esc(m.n)} : ${m.avail?'<span class="ok">disponible</span>':'<span class="mute">pas encore</span>'}</p>`).join('')+`<p class="mute">Affiché : ${esc(S.name)}, ${S.date.length} jours, du ${S.date[0].split('-').reverse().join('/')} au ${S.date[S.date.length-1].split('-').reverse().join('/')}.</p>`;
-}
-async function useMkt(f){
- $('load').classList.remove('hide');$('app').classList.add('hide');
- try{S=await loadMkt(f)}catch(e){$('load').textContent='Impossible de charger ce marché.';return}
- st.mkt=f;save();analyse();AUTO=null;st.s=-1;
- $('load').classList.add('hide');$('app').classList.remove('hide');show();
-}
-function fillMkts(){$('mkt').innerHTML=MK.filter(m=>m.avail).map(m=>`<option value="${m.f}">${esc(m.n)}</option>`).join('')+Object.keys(M).filter(k=>k.startsWith('csv:')).map(k=>`<option value="${esc(k)}">${esc(M[k].name)}</option>`).join('');$('mkt').value=st.mkt}
-
-$('mkt').onchange=e=>useMkt(e.target.value);
-addEventListener('hashchange',show);
-$('day').onchange=e=>{const v=e.target.value;let j=S.date.indexOf(v);if(j<0)j=S.date.findIndex(d=>d>=v);setDay(j<0?S.date.length-1:j)};
-const mv=n=>{const v=validIdx(),i=v.indexOf(st.s);setDay(v[Math.max(0,Math.min(v.length-1,i+n))])};
-$('dPrev').onclick=()=>mv(-1);$('dNext').onclick=()=>mv(1);
-$('dRnd').onclick=()=>{const v=validIdx();setDay(v[Math.floor(Math.random()*v.length)])};
-$('kNext').onclick=()=>{const e=D[st.s].ev.find(e=>e.k>st.k);st.k=e?e.k:N-1;renderJour()};
-$('kPrev').onclick=()=>{const ev=D[st.s].ev.filter(e=>e.k<st.k);st.k=ev.length?ev[ev.length-1].k:BOX-1;renderJour()};
-$('kAll').onclick=()=>{st.k=N-1;renderJour()};
-$('chart').onclick=e=>{const r=$('chart').getBoundingClientRect();st.k=Math.max(BOX-1,Math.min(N-1,Math.floor((e.clientX-r.left-4)/((r.width-8)/N))));renderJour()};
-$('rDims').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.dims[b.dataset.x]^=1;save();renderJour()};
-addEventListener('keydown',e=>{if(st.view!=='jour'||/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')$('kNext').click();if(e.key==='ArrowLeft')$('kPrev').click()});
-$('pList').onclick=e=>{const b=e.target.closest('button.ex');if(!b)return;const r=AUTO.out[+b.dataset.i],L=r.g.seq.length;
- const ex=[...r.g.V,...r.g.R].sort((a,b)=>b.s-a.s)[0];if(!ex)return;
- st.dims={t:+(r.g.f.t!=='*'),b:+(r.g.f.b!=='*'),v:+(r.g.f.v!=='*')};save();
- st.s=ex.s;$('day').value=S.date[ex.s];st.k=L?ex.ev[L-1].k:BOX-1;location.hash='#jour'};
-$('tgt').onchange=e=>{st.T=+e.target.value;save()};
-$('csv').onchange=async e=>{const file=e.target.files[0];if(!file)return;$('csvMsg').textContent='Lecture…';
- try{const f=importCSV(await file.text(),$('csvTz').value,($('csvName').value||file.name.replace(/\.\w+$/,'')).slice(0,30));st.mkt=f;fillMkts();$('csvMsg').textContent='Importé : '+M[f].date.length+' jours.';await useMkt(f)}
- catch(err){$('csvMsg').textContent=err.message}};
-new ResizeObserver(()=>{if(st.view==='jour'&&D.length&&st.s>=0)drawChart()}).observe($('chart'));
-$('tgt').value=String(st.T);
-
-(async()=>{
- await Promise.all(MK.map(async m=>{try{const r=await fetch('data/'+m.f+'.json');m.avail=r.ok&&Array.isArray((await r.json()).date)}catch(e){m.avail=false}}));
- if(!MK.find(m=>m.f===st.mkt&&m.avail))st.mkt=MK.find(m=>m.avail)?.f;
- fillMkts();
- if(!st.mkt){$('load').textContent='Aucune donnée : va dans « Aide » pour importer un fichier.';$('app').classList.remove('hide');location.hash='#aide';return}
- await useMkt(st.mkt);
-})();
+$('mk').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;render()};
+fetch('data/strategie.json').then(r=>r.json()).then(d=>{DATA=d;render()}).catch(()=>{$('app').innerHTML='<p id="err">Impossible de charger les résultats.</p>'});
 }
 </script>
 </body>

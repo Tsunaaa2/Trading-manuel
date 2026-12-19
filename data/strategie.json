@@ -1,0 +1,490 @@
+{
+ "cible": {
+  "wr": 0.55,
+  "R": 1.5
+ },
+ "marches": [
+  {
+   "sym": "BTCUSDT",
+   "nom": "Bitcoin",
+   "du": "2019-01-29",
+   "au": "2026-11-30",
+   "coupure": "2025-11-30",
+   "observations": {
+    "jours": 2041,
+    "haut": 0.485,
+    "bas": 0.489,
+    "avant9": 0.571,
+    "9a14": 0.289,
+    "retour": 0.826,
+    "autre": 0.359
+   },
+   "strategies": [
+    {
+     "code": "F1",
+     "titre": "Retour dans la box (fade)",
+     "regles": [
+      "Attends que le prix prenne le haut ou le bas de la box asiatique (00h-06h Paris).",
+      "Si une bougie 5 min clôture de nouveau DANS la box moins d'1 h après, entre à la clôture de cette bougie, dans le sens du retour (haut pris = vente, bas pris = achat).",
+      "Stop : derrière la mèche qui a pris la liquidité, plus 10 % de la hauteur de la box.",
+      "Objectif : 1,5 fois le risque (1,5R)."
+     ],
+     "pas": [
+      "Pas de trade si la box n'est pas cassée avant 14h (Paris).",
+      "Un seul trade par jour : seulement la première prise de liquidité.",
+      "Si ni le stop ni l'objectif ne sont touchés, sors à 23h (Paris)."
+     ],
+     "recherche": {
+      "n": 1242,
+      "wr": 0.386,
+      "avg": -0.047,
+      "total": -58.8,
+      "pertes_max": 15,
+      "par_mois": 15.0
+     },
+     "verif": {
+      "n": 180,
+      "wr": 0.361,
+      "avg": -0.1,
+      "total": -18.0,
+      "pertes_max": 11
+     },
+     "verdict": "ko"
+    },
+    {
+     "code": "F2",
+     "titre": "Retour dans la box, dans le sens de la tendance",
+     "regles": [
+      "Attends que le prix prenne le haut ou le bas de la box asiatique (00h-06h Paris).",
+      "Si une bougie 5 min clôture de nouveau DANS la box moins d'1 h après, entre à la clôture de cette bougie, dans le sens du retour (haut pris = vente, bas pris = achat).",
+      "Stop : derrière la mèche qui a pris la liquidité, plus 10 % de la hauteur de la box.",
+      "Objectif : 1,5 fois le risque (1,5R).",
+      "Seulement si le trade va dans le sens de la tendance (prix d'hier au-dessus de sa moyenne 20 jours = haussière)."
+     ],
+     "pas": [
+      "Pas de trade si la box n'est pas cassée avant 14h (Paris).",
+      "Un seul trade par jour : seulement la première prise de liquidité.",
+      "Si ni le stop ni l'objectif ne sont touchés, sors à 23h (Paris)."
+     ],
+     "recherche": {
+      "n": 628,
+      "wr": 0.398,
+      "avg": -0.017,
+      "total": -10.6,
+      "pertes_max": 12,
+      "par_mois": 7.6
+     },
+     "verif": {
+      "n": 94,
+      "wr": 0.298,
+      "avg": -0.246,
+      "total": -23.2,
+      "pertes_max": 12
+     },
+     "verdict": "ko"
+    },
+    {
+     "code": "F3",
+     "titre": "Retour dans la box après avoir pris le haut/bas d'hier",
+     "regles": [
+      "Attends que le prix prenne le haut ou le bas de la box asiatique (00h-06h Paris).",
+      "Si une bougie 5 min clôture de nouveau DANS la box moins d'1 h après, entre à la clôture de cette bougie, dans le sens du retour (haut pris = vente, bas pris = achat).",
+      "Stop : derrière la mèche qui a pris la liquidité, plus 10 % de la hauteur de la box.",
+      "Objectif : 1,5 fois le risque (1,5R).",
+      "Seulement si la mèche a aussi pris le plus haut d'hier (ou le plus bas d'hier)."
+     ],
+     "pas": [
+      "Pas de trade si la box n'est pas cassée avant 14h (Paris).",
+      "Un seul trade par jour : seulement la première prise de liquidité.",
+      "Si ni le stop ni l'objectif ne sont touchés, sors à 23h (Paris)."
+     ],
+     "recherche": {
+      "n": 316,
+      "wr": 0.405,
+      "avg": -0.007,
+      "total": -2.2,
+      "pertes_max": 10,
+      "par_mois": 3.8
+     },
+     "verif": {
+      "n": 52,
+      "wr": 0.385,
+      "avg": -0.024,
+      "total": -1.2,
+      "pertes_max": 5
+     },
+     "verdict": "ko"
+    },
+    {
+     "code": "F4",
+     "titre": "Retour dans la box, box large",
+     "regles": [
+      "Attends que le prix prenne le haut ou le bas de la box asiatique (00h-06h Paris).",
+      "Si une bougie 5 min clôture de nouveau DANS la box moins d'1 h après, entre à la clôture de cette bougie, dans le sens du retour (haut pris = vente, bas pris = achat).",
+      "Stop : derrière la mèche qui a pris la liquidité, plus 10 % de la hauteur de la box.",
+      "Objectif : 1,5 fois le risque (1,5R).",
+      "Seulement si la box est large (au moins 1,2 fois sa taille habituelle sur 20 jours)."
+     ],
+     "pas": [
+      "Pas de trade si la box n'est pas cassée avant 14h (Paris).",
+      "Un seul trade par jour : seulement la première prise de liquidité.",
+      "Si ni le stop ni l'objectif ne sont touchés, sors à 23h (Paris)."
+     ],
+     "recherche": {
+      "n": 405,
+      "wr": 0.385,
+      "avg": -0.059,
+      "total": -23.9,
+      "pertes_max": 10,
+      "par_mois": 4.9
+     },
+     "verif": {
+      "n": 66,
+      "wr": 0.318,
+      "avg": -0.224,
+      "total": -14.8,
+      "pertes_max": 7
+     },
+     "verdict": "ko"
+    },
+    {
+     "code": "C1",
+     "titre": "Cassure de la box (continuation)",
+     "regles": [
+      "Attends que le prix sorte de la box asiatique (00h-06h Paris).",
+      "Entre quand 3 bougies 5 min d'affilée clôturent dehors, dans le sens de la sortie.",
+      "Stop : au milieu de la box.",
+      "Objectif : 1,5 fois le risque (1,5R)."
+     ],
+     "pas": [
+      "Pas de trade si la box n'est pas cassée avant 14h (Paris).",
+      "Un seul trade par jour : seulement la première prise de liquidité.",
+      "Si ni le stop ni l'objectif ne sont touchés, sors à 23h (Paris)."
+     ],
+     "recherche": {
+      "n": 1236,
+      "wr": 0.436,
+      "avg": 0.035,
+      "total": 42.8,
+      "pertes_max": 11,
+      "par_mois": 14.9
+     },
+     "verif": {
+      "n": 193,
+      "wr": 0.409,
+      "avg": -0.036,
+      "total": -6.9,
+      "pertes_max": 11
+     },
+     "verdict": "ko"
+    },
+    {
+     "code": "C2",
+     "titre": "Cassure dans le sens de la tendance",
+     "regles": [
+      "Attends que le prix sorte de la box asiatique (00h-06h Paris).",
+      "Entre quand 3 bougies 5 min d'affilée clôturent dehors, dans le sens de la sortie.",
+      "Stop : au milieu de la box.",
+      "Objectif : 1,5 fois le risque (1,5R).",
+      "Seulement si la cassure va dans le sens de la tendance."
+     ],
+     "pas": [
+      "Pas de trade si la box n'est pas cassée avant 14h (Paris).",
+      "Un seul trade par jour : seulement la première prise de liquidité.",
+      "Si ni le stop ni l'objectif ne sont touchés, sors à 23h (Paris)."
+     ],
+     "recherche": {
+      "n": 631,
+      "wr": 0.442,
+      "avg": 0.058,
+      "total": 36.4,
+      "pertes_max": 9,
+      "par_mois": 7.6
+     },
+     "verif": {
+      "n": 84,
+      "wr": 0.393,
+      "avg": -0.05,
+      "total": -4.2,
+      "pertes_max": 9
+     },
+     "verdict": "ko"
+    },
+    {
+     "code": "C3",
+     "titre": "Cassure d'une box serrée",
+     "regles": [
+      "Attends que le prix sorte de la box asiatique (00h-06h Paris).",
+      "Entre quand 3 bougies 5 min d'affilée clôturent dehors, dans le sens de la sortie.",
+      "Stop : au milieu de la box.",
+      "Objectif : 1,5 fois le risque (1,5R).",
+      "Seulement si la box est serrée (moins de 0,8 fois sa taille habituelle)."
+     ],
+     "pas": [
+      "Pas de trade si la box n'est pas cassée avant 14h (Paris).",
+      "Un seul trade par jour : seulement la première prise de liquidité.",
+      "Si ni le stop ni l'objectif ne sont touchés, sors à 23h (Paris)."
+     ],
+     "recherche": {
+      "n": 471,
+      "wr": 0.427,
+      "avg": 0.033,
+      "total": 15.6,
+      "pertes_max": 11,
+      "par_mois": 5.7
+     },
+     "verif": {
+      "n": 71,
+      "wr": 0.423,
+      "avg": 0.008,
+      "total": 0.6,
+      "pertes_max": 8
+     },
+     "verdict": "moyen"
+    }
+   ],
+   "retenue": "C2"
+  },
+  {
+   "sym": "ETHUSDT",
+   "nom": "Ethereum",
+   "du": "2019-01-29",
+   "au": "2026-11-30",
+   "coupure": "2025-11-30",
+   "observations": {
+    "jours": 2041,
+    "haut": 0.488,
+    "bas": 0.476,
+    "avant9": 0.563,
+    "9a14": 0.293,
+    "retour": 0.789,
+    "autre": 0.319
+   },
+   "strategies": [
+    {
+     "code": "F1",
+     "titre": "Retour dans la box (fade)",
+     "regles": [
+      "Attends que le prix prenne le haut ou le bas de la box asiatique (00h-06h Paris).",
+      "Si une bougie 5 min clôture de nouveau DANS la box moins d'1 h après, entre à la clôture de cette bougie, dans le sens du retour (haut pris = vente, bas pris = achat).",
+      "Stop : derrière la mèche qui a pris la liquidité, plus 10 % de la hauteur de la box.",
+      "Objectif : 1,5 fois le risque (1,5R)."
+     ],
+     "pas": [
+      "Pas de trade si la box n'est pas cassée avant 14h (Paris).",
+      "Un seul trade par jour : seulement la première prise de liquidité.",
+      "Si ni le stop ni l'objectif ne sont touchés, sors à 23h (Paris)."
+     ],
+     "recherche": {
+      "n": 1150,
+      "wr": 0.367,
+      "avg": -0.09,
+      "total": -103.3,
+      "pertes_max": 16,
+      "par_mois": 13.9
+     },
+     "verif": {
+      "n": 174,
+      "wr": 0.374,
+      "avg": -0.061,
+      "total": -10.5,
+      "pertes_max": 9
+     },
+     "verdict": "ko"
+    },
+    {
+     "code": "F2",
+     "titre": "Retour dans la box, dans le sens de la tendance",
+     "regles": [
+      "Attends que le prix prenne le haut ou le bas de la box asiatique (00h-06h Paris).",
+      "Si une bougie 5 min clôture de nouveau DANS la box moins d'1 h après, entre à la clôture de cette bougie, dans le sens du retour (haut pris = vente, bas pris = achat).",
+      "Stop : derrière la mèche qui a pris la liquidité, plus 10 % de la hauteur de la box.",
+      "Objectif : 1,5 fois le risque (1,5R).",
+      "Seulement si le trade va dans le sens de la tendance (prix d'hier au-dessus de sa moyenne 20 jours = haussière)."
+     ],
+     "pas": [
+      "Pas de trade si la box n'est pas cassée avant 14h (Paris).",
+      "Un seul trade par jour : seulement la première prise de liquidité.",
+      "Si ni le stop ni l'objectif ne sont touchés, sors à 23h (Paris)."
+     ],
+     "recherche": {
+      "n": 579,
+      "wr": 0.361,
+      "avg": -0.099,
+      "total": -57.3,
+      "pertes_max": 10,
+      "par_mois": 7.0
+     },
+     "verif": {
+      "n": 92,
+      "wr": 0.38,
+      "avg": -0.038,
+      "total": -3.5,
+      "pertes_max": 7
+     },
+     "verdict": "ko"
+    },
+    {
+     "code": "F3",
+     "titre": "Retour dans la box après avoir pris le haut/bas d'hier",
+     "regles": [
+      "Attends que le prix prenne le haut ou le bas de la box asiatique (00h-06h Paris).",
+      "Si une bougie 5 min clôture de nouveau DANS la box moins d'1 h après, entre à la clôture de cette bougie, dans le sens du retour (haut pris = vente, bas pris = achat).",
+      "Stop : derrière la mèche qui a pris la liquidité, plus 10 % de la hauteur de la box.",
+      "Objectif : 1,5 fois le risque (1,5R).",
+      "Seulement si la mèche a aussi pris le plus haut d'hier (ou le plus bas d'hier)."
+     ],
+     "pas": [
+      "Pas de trade si la box n'est pas cassée avant 14h (Paris).",
+      "Un seul trade par jour : seulement la première prise de liquidité.",
+      "Si ni le stop ni l'objectif ne sont touchés, sors à 23h (Paris)."
+     ],
+     "recherche": {
+      "n": 305,
+      "wr": 0.416,
+      "avg": 0.021,
+      "total": 6.3,
+      "pertes_max": 9,
+      "par_mois": 3.7
+     },
+     "verif": {
+      "n": 43,
+      "wr": 0.256,
+      "avg": -0.338,
+      "total": -14.5,
+      "pertes_max": 8
+     },
+     "verdict": "ko"
+    },
+    {
+     "code": "F4",
+     "titre": "Retour dans la box, box large",
+     "regles": [
+      "Attends que le prix prenne le haut ou le bas de la box asiatique (00h-06h Paris).",
+      "Si une bougie 5 min clôture de nouveau DANS la box moins d'1 h après, entre à la clôture de cette bougie, dans le sens du retour (haut pris = vente, bas pris = achat).",
+      "Stop : derrière la mèche qui a pris la liquidité, plus 10 % de la hauteur de la box.",
+      "Objectif : 1,5 fois le risque (1,5R).",
+      "Seulement si la box est large (au moins 1,2 fois sa taille habituelle sur 20 jours)."
+     ],
+     "pas": [
+      "Pas de trade si la box n'est pas cassée avant 14h (Paris).",
+      "Un seul trade par jour : seulement la première prise de liquidité.",
+      "Si ni le stop ni l'objectif ne sont touchés, sors à 23h (Paris)."
+     ],
+     "recherche": {
+      "n": 375,
+      "wr": 0.408,
+      "avg": 0.008,
+      "total": 3.1,
+      "pertes_max": 9,
+      "par_mois": 4.5
+     },
+     "verif": {
+      "n": 53,
+      "wr": 0.358,
+      "avg": -0.086,
+      "total": -4.5,
+      "pertes_max": 9
+     },
+     "verdict": "ko"
+    },
+    {
+     "code": "C1",
+     "titre": "Cassure de la box (continuation)",
+     "regles": [
+      "Attends que le prix sorte de la box asiatique (00h-06h Paris).",
+      "Entre quand 3 bougies 5 min d'affilée clôturent dehors, dans le sens de la sortie.",
+      "Stop : au milieu de la box.",
+      "Objectif : 1,5 fois le risque (1,5R)."
+     ],
+     "pas": [
+      "Pas de trade si la box n'est pas cassée avant 14h (Paris).",
+      "Un seul trade par jour : seulement la première prise de liquidité.",
+      "Si ni le stop ni l'objectif ne sont touchés, sors à 23h (Paris)."
+     ],
+     "recherche": {
+      "n": 1241,
+      "wr": 0.454,
+      "avg": 0.052,
+      "total": 64.4,
+      "pertes_max": 14,
+      "par_mois": 15.0
+     },
+     "verif": {
+      "n": 180,
+      "wr": 0.367,
+      "avg": -0.109,
+      "total": -19.6,
+      "pertes_max": 11
+     },
+     "verdict": "ko"
+    },
+    {
+     "code": "C2",
+     "titre": "Cassure dans le sens de la tendance",
+     "regles": [
+      "Attends que le prix sorte de la box asiatique (00h-06h Paris).",
+      "Entre quand 3 bougies 5 min d'affilée clôturent dehors, dans le sens de la sortie.",
+      "Stop : au milieu de la box.",
+      "Objectif : 1,5 fois le risque (1,5R).",
+      "Seulement si la cassure va dans le sens de la tendance."
+     ],
+     "pas": [
+      "Pas de trade si la box n'est pas cassée avant 14h (Paris).",
+      "Un seul trade par jour : seulement la première prise de liquidité.",
+      "Si ni le stop ni l'objectif ne sont touchés, sors à 23h (Paris)."
+     ],
+     "recherche": {
+      "n": 627,
+      "wr": 0.455,
+      "avg": 0.044,
+      "total": 27.6,
+      "pertes_max": 10,
+      "par_mois": 7.6
+     },
+     "verif": {
+      "n": 81,
+      "wr": 0.37,
+      "avg": -0.125,
+      "total": -10.1,
+      "pertes_max": 8
+     },
+     "verdict": "ko"
+    },
+    {
+     "code": "C3",
+     "titre": "Cassure d'une box serrée",
+     "regles": [
+      "Attends que le prix sorte de la box asiatique (00h-06h Paris).",
+      "Entre quand 3 bougies 5 min d'affilée clôturent dehors, dans le sens de la sortie.",
+      "Stop : au milieu de la box.",
+      "Objectif : 1,5 fois le risque (1,5R).",
+      "Seulement si la box est serrée (moins de 0,8 fois sa taille habituelle)."
+     ],
+     "pas": [
+      "Pas de trade si la box n'est pas cassée avant 14h (Paris).",
+      "Un seul trade par jour : seulement la première prise de liquidité.",
+      "Si ni le stop ni l'objectif ne sont touchés, sors à 23h (Paris)."
+     ],
+     "recherche": {
+      "n": 473,
+      "wr": 0.482,
+      "avg": 0.153,
+      "total": 72.5,
+      "pertes_max": 8,
+      "par_mois": 5.7
+     },
+     "verif": {
+      "n": 77,
+      "wr": 0.338,
+      "avg": -0.137,
+      "total": -10.6,
+      "pertes_max": 9
+     },
+     "verdict": "ko"
+    }
+   ],
+   "retenue": "C3"
+  }
+ ]
+}
