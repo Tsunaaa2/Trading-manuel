@@ -35,6 +35,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .tsep{width:24px;height:1px;background:var(--line);margin:4px 0}
 .stage{position:relative;min-height:0}
 #chart{position:absolute;inset:0}
+.recenter{position:absolute;right:76px;bottom:38px;z-index:4;width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--panel);opacity:.85}
+.txtin{position:absolute;z-index:6;min-height:32px;font-size:14px;width:200px;border-color:var(--acc)}
+.selbar{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:5;display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.selbar button{min-height:32px;font-size:13px;border:0;background:none;white-space:nowrap}.selbar button:hover{background:var(--card)}
 .hint{position:absolute;left:10px;top:8px;z-index:3;font-size:13px;color:var(--acc);background:rgba(15,16,18,.85);border-radius:6px;padding:3px 8px;pointer-events:none;max-width:70%}
 .hint:empty{display:none}
 .pop{position:absolute;left:10px;bottom:34px;z-index:4;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.4);max-width:calc(100% - 80px)}
@@ -62,6 +66,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .sub{color:var(--mute);font-size:13px}
 .next{margin:10px 0 0;padding:10px;border-radius:10px;background:var(--card);font-size:14px}
 .good{color:var(--acc)}.bad{color:var(--dn)}.mid{color:var(--warn)}
+.learn{list-style:none;padding:0;margin:0}.learn li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.learn li:last-child{border:0}
 .new{margin-top:10px}.new summary{cursor:pointer;color:var(--acc);font-weight:600;min-height:36px;display:flex;align-items:center}
 .new input{width:100%;margin:6px 0}
 .opts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.opts button{min-height:32px;font-size:13px;font-weight:500}
@@ -83,6 +88,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 <header class="top">
 <b class="brand">Trading <span>manuel</span></b>
 <select id="mkt" aria-label="Marché"></select>
+<select id="ana" aria-label="Analyse"></select>
 <span id="tfs" class="tfs"></span>
 <input id="day" type="date" aria-label="Aller au jour">
 <button id="auto" class="chip" title="Aide : affiche la structure calculée (swings, BOS, CHoCH)">Aide</button>
@@ -92,7 +98,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 <button id="panelBtn" class="chip on" title="Ouvrir / fermer l'analyse" aria-label="Ouvrir ou fermer l'analyse"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg></button>
 </header>
 <aside class="tools" role="toolbar" aria-label="Outils de dessin">
-<button data-t="long" title="Position longue" aria-label="Position longue"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><text x="12" y="10" font-size="7" fill="currentColor" stroke="none" text-anchor="middle">L</text></svg></button><button data-t="short" title="Position courte" aria-label="Position courte"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><text x="12" y="16" font-size="7" fill="currentColor" stroke="none" text-anchor="middle">S</text></svg></button><button data-t="fib" title="Fibo" aria-label="Fibo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 10h18M3 14h18M3 19h18"/></svg></button><button data-t="ob" title="Rectangle (OB)" aria-label="Rectangle (OB)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14"/><circle cx="5" cy="5" r="1.5"/><circle cx="19" cy="19" r="1.5"/></svg></button><button data-t="path" title="Chemin" aria-label="Chemin"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 4 4-7 5 3"/></svg></button><button data-t="ray" title="Rayon horizontal" aria-label="Rayon horizontal"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="1.8"/><path d="M10 12h11"/></svg></button><button data-t="pt" title="Swing" aria-label="Swing"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg></button><button data-t="trend" title="Ligne de tendance" aria-label="Ligne de tendance"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="19" r="1.8"/><circle cx="19" cy="5" r="1.8"/><path d="M6.3 17.7L17.7 6.3"/></svg></button><button data-t="brush" title="Crayon" aria-label="Crayon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c2-1 3-3 5-3s2 2 4 1M14 13l6-6-2-2-6 6z"/></svg></button><button data-t="ellipse" title="Ovale" aria-label="Ovale"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="6"/></svg></button><button data-t="mark" title="Flèche de repère" aria-label="Flèche de repère"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 6 5-6"/></svg></button><button data-t="arrow" title="Flèche" aria-label="Flèche"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L19 5M11 5h8v8"/></svg></button>
+<button data-t="long" title="Position longue" aria-label="Position longue"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><text x="12" y="10" font-size="7" fill="currentColor" stroke="none" text-anchor="middle">L</text></svg></button><button data-t="short" title="Position courte" aria-label="Position courte"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><text x="12" y="16" font-size="7" fill="currentColor" stroke="none" text-anchor="middle">S</text></svg></button><button data-t="fib" title="Fibo" aria-label="Fibo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 10h18M3 14h18M3 19h18"/></svg></button><button data-t="ob" title="Rectangle (OB)" aria-label="Rectangle (OB)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14"/><circle cx="5" cy="5" r="1.5"/><circle cx="19" cy="19" r="1.5"/></svg></button><button data-t="path" title="Chemin" aria-label="Chemin"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 4 4-7 5 3"/></svg></button><button data-t="ray" title="Rayon horizontal" aria-label="Rayon horizontal"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="1.8"/><path d="M10 12h11"/></svg></button><button data-t="pt" title="Swing" aria-label="Swing"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg></button><button data-t="trend" title="Ligne de tendance" aria-label="Ligne de tendance"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="19" r="1.8"/><circle cx="19" cy="5" r="1.8"/><path d="M6.3 17.7L17.7 6.3"/></svg></button><button data-t="brush" title="Crayon" aria-label="Crayon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c2-1 3-3 5-3s2 2 4 1M14 13l6-6-2-2-6 6z"/></svg></button><button data-t="ellipse" title="Ovale" aria-label="Ovale"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="6"/></svg></button><button data-t="text" title="Texte" aria-label="Texte"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 6h14M12 6v13"/></svg></button><button data-t="mark" title="Flèche de repère" aria-label="Flèche de repère"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 6 5-6"/></svg></button><button data-t="arrow" title="Flèche" aria-label="Flèche"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L19 5M11 5h8v8"/></svg></button>
 <button data-t="bos:BOS" title="BOS" aria-label="BOS"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h18" stroke-dasharray="2 3"/><text x="12" y="11" font-size="7.5" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle">BOS</text></svg></button>
 <button data-t="bos:CHoCH" title="CHoCH" aria-label="CHoCH"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h18" stroke-dasharray="2 3"/><text x="12" y="11" font-size="7.5" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle">CHoCH</text></svg></button>
 <span class="tsep"></span>
@@ -103,6 +109,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 <section class="stage">
 <div id="chart"></div>
 <div id="hint" class="hint"></div>
+<button id="recenter" class="recenter" title="Recentrer" aria-label="Recentrer le graphique"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+<input id="txtIn" class="txtin hide" placeholder="Ton texte puis Entrée" maxlength="60">
+<div id="selbar" class="selbar hide"><button id="selTxt" class="hide">✏️ Texte</button><button id="selLock" title="Verrouiller">🔒 Verrouiller</button><button id="selStyle" title="Couleur et trait">🎨 Style</button><button id="selDel" title="Supprimer">🗑 Supprimer</button><button id="selX" aria-label="Désélectionner">✕</button></div>
 <div id="style" class="pop hide">
 <div class="sw" id="swatches"></div>
 <div class="prow"><label>Opacité <input id="sOp" type="range" min="10" max="100" step="5"></label>
@@ -113,8 +122,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 </div>
 </section>
 <aside class="side">
-<nav class="tabs" role="tablist"><button class="on" data-tab="pSetup" role="tab">Analyse</button><button data-tab="pPos" role="tab">Positions</button></nav>
+<nav class="tabs" role="tablist"><button class="on" data-tab="pSetup" role="tab">Analyse</button><button data-tab="pPos" role="tab">Positions</button><button data-tab="pLearn" role="tab">Appris</button></nav>
 <div id="pSetup" class="panel"><div id="note" class="hide"></div><p id="noteEmpty" class="empty">Trace ton fibo : le 1, puis le 0.<br>Pose ton OB dans la golden.<br>Je te dis si ton setup est complet.</p></div>
+<div id="pLearn" class="panel hide"><p class="sub" style="margin:0 0 6px">Ce que Claude a compris de ta façon de trader.</p><ul class="learn" id="learn"></ul></div>
 <div id="pPos" class="panel hide"><ul class="pos" id="poss"></ul></div>
 
 <textarea id="out" class="hide" readonly></textarea>
@@ -141,13 +151,14 @@ const DEFST={bos:{c:null,o:1,d:'points',w:2},ob:{c:'#9c5fd6',o:.35,d:'plein',w:1
 const colOf=m=>m.st?.c||COL[m.tf]||'#9aa39d';
 const DASH={plein:[],points:[2,4],tirets:[8,5]};
 const rgba=(hex,o)=>{const n=parseInt(hex.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${o})`};
-const curSt=()=>{const k=(tool||'').split(':')[0];return S.styles?.[k]||DEFST[k]||{c:null,o:1,d:'plein',w:2}};
+const curSt=()=>{if(!tool&&selM>=0&&M()[selM])return M()[selM].st||{c:null,o:1,d:'plein',w:2};const k=(tool||'').split(':')[0];return S.styles?.[k]||DEFST[k]||{c:null,o:1,d:'plein',w:2}};
 
 /* ---------- état (marques gardées par marché, en temps UTC) ---------- */
 let S={mkt:'BTCUSDT',tf:240,auto:false,center:0,marks:{},styles:{},presets:[{nom:'BOS pointillé',tool:'bos:BOS',st:{c:'#f2f4f1',o:1,d:'points',w:2}},{nom:'OB violet',tool:'ob',st:{c:'#9c5fd6',o:.35,d:'plein',w:1}}]};
 try{Object.assign(S,JSON.parse(localStorage.getItem('structure1')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('structure1',JSON.stringify(S))}catch(e){}};
-const M=()=>{const a=S.marks[S.mkt]=S.marks[S.mkt]||[];if(!a.__p){a.__p=1;const push=a.push.bind(a);Object.defineProperty(a,'push',{value:(...x)=>{x.forEach(m=>{if(!m.st)m.st={...curSt()}});return push(...x)},enumerable:false})}return a};
+const AKEY=()=>{const i=S.ana?.[S.mkt]||0;return i?S.mkt+'#'+i:S.mkt};
+const M=()=>{const k=AKEY(),a=S.marks[k]=S.marks[k]||[];if(!a.__p){a.__p=1;const push=a.push.bind(a);Object.defineProperty(a,'push',{value:(...x)=>{x.forEach(m=>{if(!m.st)m.st={...curSt()}});return push(...x)},enumerable:false})}return a};
 let SETUP=null,H1=null,H1s=0,M5={},M5months=[],V=[],tool=null,pend=null,METH=null,sel=-1;
 
 /* ---------- heure de Paris ---------- */
@@ -218,12 +229,14 @@ class Draws{
   const all=[...M(),...(pend?[pend]:[])];
   const line=(x1,y1,x2,y2,col,w=2,dash,o=1)=>{c.strokeStyle=col;c.globalAlpha=o;c.lineWidth=w;if(dash)c.setLineDash(dash);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.setLineDash([]);c.lineWidth=1;c.globalAlpha=1};
    const S2=m=>[m.st?.w??2,DASH[m.st?.d||'plein'],m.st?.o??1];
+  if(selM>=0&&M()[selM]){const m=M()[selM];const A=(m.k==='brush')?[]:anchors(m);c.strokeStyle=m.lock?'#ff5c8a':'#fff';c.lineWidth=1.5;A.forEach(a=>{const[ax,ay]=aXY(m,a);if(ax==null||ay==null)return;c.fillStyle='#0f1012';c.beginPath();c.arc(ax,ay,5,0,7);c.fill();c.stroke()});c.lineWidth=1}
   all.forEach((m,n)=>{
    const col=colOf(m);
+   if(m.k==='text'){const x=xOf(m.t),yy=y(m.p);if(x===null||yy===null)return;c.font=`600 ${m.st?.w===3?17:m.st?.w===1?12:14}px Inter`;c.textAlign='left';c.fillStyle=col;c.globalAlpha=m.st?.o??1;c.fillText(m.txt,x,yy);c.globalAlpha=1}
    if(m.k==='ray'){const x=xOf(m.t),yy=y(m.p);if(x===null||yy===null)return;dot(x,yy,col,3);line(x,yy,ms.width,yy,col,...S2(m))}
-   if(m.k==='mark'){const x=xOf(m.t),yy=y(m.p);if(x===null||yy===null)return;const s=m.hi?-1:1,y0=yy+s*8;c.fillStyle=col;c.beginPath();c.moveTo(x,y0);c.lineTo(x-7,y0+s*10);c.lineTo(x-2.5,y0+s*10);c.lineTo(x-2.5,y0+s*20);c.lineTo(x+2.5,y0+s*20);c.lineTo(x+2.5,y0+s*10);c.lineTo(x+7,y0+s*10);c.closePath();c.fill()}
+   if(m.k==='mark'){const x=xOf(m.t),yy=y(m.p);if(x===null||yy===null)return;const s=m.hi?-1:1,y0=yy+s*6;c.fillStyle=col;c.beginPath();c.moveTo(x,y0);c.lineTo(x-11,y0+s*15);c.lineTo(x-4,y0+s*15);c.lineTo(x-4,y0+s*32);c.lineTo(x+4,y0+s*32);c.lineTo(x+4,y0+s*15);c.lineTo(x+11,y0+s*15);c.closePath();c.fill()}
    if((m.k==='trend'||m.k==='arrow')){const x1=xOf(m.t),y1=y(m.p);if(x1===null||y1===null)return;if(m.t2==null){dot(x1,y1,col,3);return}const x2=xOf(m.t2),y2=y(m.p2);if(x2===null||y2===null)return;line(x1,y1,x2,y2,col,...S2(m));
-    if(m.k==='arrow'){const a=Math.atan2(y2-y1,x2-x1);c.fillStyle=col;c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-11*Math.cos(a-.45),y2-11*Math.sin(a-.45));c.lineTo(x2-11*Math.cos(a+.45),y2-11*Math.sin(a+.45));c.closePath();c.fill()}}
+    if(m.k==='arrow'){const a=Math.atan2(y2-y1,x2-x1);c.fillStyle=col;c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-18*Math.cos(a-.42),y2-18*Math.sin(a-.42));c.lineTo(x2-18*Math.cos(a+.42),y2-18*Math.sin(a+.42));c.closePath();c.fill()}}
    if(m.k==='path'||m.k==='brush'){const P=m.pts.map(([tt,pp])=>[xOf(tt),y(pp)]).filter(q=>q[0]!==null&&q[1]!==null);const[w,ds,o]=S2(m);c.strokeStyle=col;c.globalAlpha=o;c.lineWidth=w;c.setLineDash(ds);c.beginPath();P.forEach(([x,yy],i)=>i?c.lineTo(x,yy):c.moveTo(x,yy));c.stroke();c.setLineDash([]);c.lineWidth=1;c.globalAlpha=1;if(m.k==='path')P.forEach(([x,yy])=>dot(x,yy,col,3))}
    if(m.k==='ellipse'){const x1=xOf(m.t),y1=y(m.p);if(x1===null||y1===null)return;if(m.t2==null){dot(x1,y1,col,3);return}const x2=xOf(m.t2),y2=y(m.p2);if(x2===null||y2===null)return;const[w,ds,o]=S2(m);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(ds);c.globalAlpha=o;c.beginPath();c.ellipse((x1+x2)/2,(y1+y2)/2,Math.abs(x2-x1)/2,Math.abs(y2-y1)/2,0,0,7);c.stroke();c.globalAlpha=o*.25;c.fillStyle=col;c.fill();c.globalAlpha=1;c.setLineDash([]);c.lineWidth=1}
    if(m.k==='pos'){const x1=xOf(m.t),ye=y(m.e);if(x1===null||ye===null)return;const R=posRes(m);const x2=Math.min(ms.width,R&&R.tx!=null?Math.max(xOf(R.tx)??x1+60,x1+40):x1+90);
@@ -235,7 +248,7 @@ class Draws{
    if(m.k==='bos'&&m.t2!=null){const x1=xOf(m.t),x2=xOf(m.t2);if(x1===null||x2===null)return;dotted(x1,x2,y(m.p),colOf(m),m.lab,m.st)}
    if(m.k==='bos'&&m.t2==null){const x=xOf(m.t);if(x!==null)dot(x,y(m.p),'#f2f4f1',4)}
    if(m.k==='fib'){const x1=xOf(m.t),yy1=y(m.p);if(x1===null)return;if(m.t2==null){dot(x1,yy1,'#3fd0e0',4);return}
-    const x2=xOf(m.t2),xe=Math.min(ms.width,Math.max(x1,x2)+(Math.abs(x2-x1)+120));const L=Math.min(x1,x2);
+    const x2=xOf(m.t2),xe=Math.min(ms.width,Math.max(x1,x2)+Math.max(30,Math.abs(x2-x1)*.25));const L=Math.min(x1,x2);
     const Yf=f=>y(m.p2+(m.p-m.p2)*f),band=(f1,f2,col)=>{const a=Yf(f1),b=Yf(f2);c.fillStyle=col;c.fillRect(L,Math.min(a,b),xe-L,Math.abs(b-a))};
     const up=m.p2>m.p;band(.5,1,up?'rgba(38,166,154,.06)':'rgba(239,83,80,.06)');band(0,.5,up?'rgba(239,83,80,.05)':'rgba(38,166,154,.05)');
     band(GOLD[0],GOLD[1],n===sel?'rgba(255,200,60,.26)':'rgba(255,200,60,.16)');band(SILV[0],SILV[1],n===sel?'rgba(200,205,215,.22)':'rgba(200,205,215,.13)');
@@ -250,9 +263,54 @@ class Draws{
 }
 const drawP=new Draws();ser.attachPrimitive(drawP);
 
+/* ---------- texte ---------- */
+let txtM=null;
+function openTxt(m,pt){txtM=m;const i=$('txtIn');i.value=m.txt||'';i.style.left=Math.max(4,pt.x-10)+'px';i.style.top=Math.max(4,pt.y-40)+'px';i.classList.remove('hide');setTimeout(()=>i.focus(),0)}
+function closeTxt(ok){const i=$('txtIn');if(!txtM)return;const v=i.value.trim();i.classList.add('hide');if(ok&&v){if(M().includes(txtM))txtM.txt=v;else{txtM.txt=v;M().push(txtM)}}txtM=null;done()}
+$('txtIn').addEventListener('keydown',e=>{if(e.key==='Enter')closeTxt(true);if(e.key==='Escape')closeTxt(false)});
+$('txtIn').addEventListener('blur',()=>closeTxt(true));
+/* ---------- sélection : supprimer, verrouiller, déplacer, éditer ---------- */
+let selM=-1;const elS=$('chart');
+const TK=['t','t2'],PK=['p','p2','e','sl','tp'];
+function anchors(m){// points d'accroche [champ temps, champ prix]
+ if(m.k==='pos')return[['t','e'],['t','sl'],['t','tp']];
+ if(m.k==='path'||m.k==='brush')return m.k==='path'?m.pts.map((_,i)=>['pts',i]):[];
+ if(m.k==='bos')return[['t','p'],['t2','p']];
+ if(m.t2!=null&&m.p2!=null)return[['t','p'],['t2','p2']];
+ return[['t','p']]}
+function aXY(m,a){if(a[0]==='pts'){const[tt,pp]=m.pts[a[1]];return[xOf(tt),ser.priceToCoordinate(pp)]}return[xOf(m[a[0]]),ser.priceToCoordinate(m[a[1]])]}
+function segD(px,py,x1,y1,x2,y2){const dx=x2-x1,dy=y2-y1,l=dx*dx+dy*dy;let u=l?((px-x1)*dx+(py-y1)*dy)/l:0;u=Math.max(0,Math.min(1,u));return Math.hypot(px-x1-u*dx,py-y1-u*dy)}
+function hit(x,y){const ms=M();for(let n=ms.length-1;n>=0;n--){const m=ms[n];const P=(m.k==='path'||m.k==='brush')?m.pts.map(([tt,pp])=>[xOf(tt),ser.priceToCoordinate(pp)]):anchors(m).map(a=>aXY(m,a));if(P.some(q=>q[0]==null||q[1]==null))continue;
+  if(m.k==='pt'||m.k==='mark'){if(Math.hypot(P[0][0]-x,P[0][1]-y)<22)return n;continue}
+  if(m.k==='text'){const w=(m.txt||'').length*8+10;if(x>=P[0][0]-6&&x<=P[0][0]+w&&y>=P[0][1]-18&&y<=P[0][1]+6)return n;continue}
+  if(m.k==='ray'){if(Math.abs(P[0][1]-y)<8&&x>=P[0][0]-8)return n;continue}
+  if(m.k==='bos'||m.k==='trend'||m.k==='arrow'||m.k==='path'||m.k==='brush'){for(let i=1;i<P.length;i++)if(segD(x,y,...P[i-1],...P[i])<9)return n;continue}
+  const xs=P.map(q=>q[0]),ys=P.map(q=>q[1]);let x2=Math.max(...xs);if(m.k==='ob'||m.k==='fib'||m.k==='pos')x2=Math.max(x2,Math.min(...xs)+60);
+  if(x>=Math.min(...xs)-6&&x<=x2+6&&y>=Math.min(...ys)-6&&y<=Math.max(...ys)+6)return n}
+ return -1}
+function select(n){selM=n;const m=M()[n];$('selbar').classList.toggle('hide',n<0);$('selTxt').classList.toggle('hide',!(m&&m.k==='text'));$('style').classList.toggle('hide',n<0&&!tool);if(n>=0)paintStyle();if(n>=0){$('selLock').textContent=m.lock?'🔓 Déverrouiller':'🔒 Verrouiller';if(m.k==='fib'){sel=n;showNote()}}drawP.req()}
+$('selX').onclick=()=>select(-1);
+$('selTxt').onclick=()=>{const m=M()[selM];if(!m)return;const x=xOf(m.t),y=ser.priceToCoordinate(m.p);openTxt(m,{x:x??60,y:(y??60)+20})};
+$('selDel').onclick=()=>{if(selM<0)return;const m=M()[selM];if(m.lock)return toast('Dessin verrouillé : déverrouille-le d\'abord.');M().splice(selM,1);if(sel===selM){sel=-1;hideNote()}else if(sel>selM)sel--;select(-1);done()};
+$('selLock').onclick=()=>{if(selM<0)return;const m=M()[selM];m.lock=!m.lock;save();select(selM)};
+$('selStyle').onclick=()=>{if(selM<0)return;$('style').classList.toggle('hide');paintStyle()};
+// glisser : un point d'accroche ou le dessin entier
+let drag=null;
+elS.addEventListener('pointerdown',e=>{if(tool||selM<0)return;const m=M()[selM];if(!m||m.lock)return;const r=elS.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ const A=anchors(m);let ai=-1;A.forEach((a,i)=>{const[ax,ay]=aXY(m,a);if(ax!=null&&Math.hypot(ax-x,ay-y)<14)ai=i});
+ if(ai<0&&hit(x,y)!==selM)return;
+ const lg=chart.timeScale().coordinateToLogical(x),p=ser.coordinateToPrice(y);if(lg===null||p===null)return;
+ drag={x0:x,y0:y,lg0:lg,p0:p,ai,orig:JSON.parse(JSON.stringify(m)),moved:false};chart.applyOptions({handleScroll:false,handleScale:false});elS.setPointerCapture?.(e.pointerId);e.stopPropagation()},true);
+elS.addEventListener('pointermove',e=>{if(!drag)return;const r=elS.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(Math.hypot(x-drag.x0,y-drag.y0)>4)drag.moved=true;if(!drag.moved)return;
+ const lg=chart.timeScale().coordinateToLogical(x),p=ser.coordinateToPrice(y);if(lg===null||p===null)return;const dt=Math.round((lg-drag.lg0))*S.tf*60,dp=p-drag.p0,m=M()[selM],o=drag.orig;
+ if(drag.ai>=0){const a=anchors(o)[drag.ai];if(a[0]==='pts'){m.pts[a[1]]=[o.pts[a[1]][0]+dt,o.pts[a[1]][1]+dp]}else{m[a[0]]=o[a[0]]+dt;m[a[1]]=o[a[1]]+dp}}
+ else{TK.forEach(k=>{if(o[k]!=null)m[k]=o[k]+dt});PK.forEach(k=>{if(o[k]!=null)m[k]=o[k]+dp});if(o.pts)m.pts=o.pts.map(([tt,pp])=>[tt+dt,pp+dp])}
+ drawP.req();e.stopPropagation()},true);
+elS.addEventListener('pointerup',e=>{if(!drag)return;const mv=drag.moved;drag=null;chart.applyOptions({handleScroll:true,handleScale:true});if(mv){down=null;done();if(sel>=0)showNote()}},true);
+
 /* ---------- outils ---------- */
-const HINT={fib:'Fibo : touche le 1 (départ de la jambe), puis le 0 (l\'extrême). Golden 0,618-0,786, silver 0,786-0,886.',brush:'Crayon : dessine avec le doigt. Le graphique ne bouge plus tant que le crayon est actif.',ellipse:'Ovale : touche un coin, puis le coin opposé.',long:'Position longue : touche l\'entrée, puis le stop, puis l\'objectif.',short:'Position courte : touche l\'entrée, puis le stop, puis l\'objectif.',path:'Chemin : touche chaque point, puis retouche le bouton Chemin pour finir.',ray:'Rayon : touche le niveau (il se colle à la mèche).',trend:'Ligne : touche le départ, puis l\'arrivée.',arrow:'Flèche : touche le départ, puis la pointe.',mark:'Repère : touche au-dessus ou en dessous d\'une bougie.',pt:'Touche la mèche : le point se colle au plus haut ou au plus bas. Sa couleur suit l\'unité de temps.',bos:'Touche le swing cassé, puis la bougie qui clôture au-delà.',fib:'Touche le 1 (départ de la jambe), puis le 0 (l\'extrême).',ob:'Touche un coin de l\'OB, puis le coin opposé.'};
-function toolChanged(){const k=(tool||'').split(':')[0];if(!tool)$('style').classList.add('hide');chart.applyOptions({handleScroll:k!=='brush',handleScale:k!=='brush'});$('chart').style.touchAction=k==='brush'?'none':'';if(tool)paintStyle()}
+const HINT={text:'Texte : touche l\'endroit, écris, puis Entrée.',fib:'Fibo : touche le 1 (départ de la jambe), puis le 0 (l\'extrême). Golden 0,618-0,786, silver 0,786-0,886.',brush:'Crayon : dessine avec le doigt. Le graphique ne bouge plus tant que le crayon est actif.',ellipse:'Ovale : touche un coin, puis le coin opposé.',long:'Position longue : touche l\'entrée, puis le stop, puis l\'objectif.',short:'Position courte : touche l\'entrée, puis le stop, puis l\'objectif.',path:'Chemin : touche chaque point, puis retouche le bouton Chemin pour finir.',ray:'Rayon : touche le niveau (il se colle à la mèche).',trend:'Ligne : touche le départ, puis l\'arrivée.',arrow:'Flèche : touche le départ, puis la pointe.',mark:'Repère : touche au-dessus ou en dessous d\'une bougie.',pt:'Touche la mèche : le point se colle au plus haut ou au plus bas. Sa couleur suit l\'unité de temps.',bos:'Touche le swing cassé, puis la bougie qui clôture au-delà.',fib:'Touche le 1 (départ de la jambe), puis le 0 (l\'extrême).',ob:'Touche un coin de l\'OB, puis le coin opposé.'};
+function toolChanged(){if(tool&&selM>=0){selM=-1;$('selbar').classList.add('hide')}const k=(tool||'').split(':')[0];$('style').classList.toggle('hide',!tool);chart.applyOptions({handleScroll:k!=='brush',handleScale:k!=='brush'});$('chart').style.touchAction=k==='brush'?'none':'';if(tool)paintStyle()}
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{if(pend&&pend.k==='path'&&pend.pts.length>=2){M().push(pend);pend=null;done()}tool=tool===b.dataset.t?null:b.dataset.t;pend=null;document.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x.dataset.t===tool));$('hint').textContent=tool?HINT[tool.split(':')[0]]:'';toolChanged();drawP.req()});
 function snap(param){// clic -> bougie la plus proche, prix collé au plus haut / plus bas
  const lg=chart.timeScale().coordinateToLogical(param.point.x),p=ser.coordinateToPrice(param.point.y);if(lg===null||p===null||!V.length)return null;
@@ -264,12 +322,13 @@ el.addEventListener('pointerup',e=>{if(!down||down.id!==e.pointerId)return;const
  if(d>10||dt>600)return;const r=el.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(x>chart.timeScale().width()||y>r.height-28)return;onTap({point:{x,y}})},true);
 function onTap(param){
  if(!param.point)return;const s=snap(param);if(!s)return;
- if(!tool){// toucher un fibo le sélectionne et affiche sa note
+ if(!tool){const n=hit(param.point.x,param.point.y);select(n);if(n>=0)return;// sinon : ancien comportement (fibo touché dans sa zone)
   const ms=M();let best=-1;ms.forEach((m,n)=>{if(m.k==='fib'&&m.t2!=null){const a=Math.min(m.t,m.t2),b=Math.max(m.t,m.t2);const lo=Math.min(m.p,m.p2),hi=Math.max(m.p,m.p2);if(s.t>=a&&s.raw>=lo&&s.raw<=hi)best=n}});
   if(best>=0){sel=best;showNote();drawP.req()}return}
  const [k,v]=tool.split(':');if(k==='brush')return;
  if(k==='pt'){M().push({k:'pt',t:s.t,p:s.p,hi:s.hi,tf:S.tf});return done()}
  if(k==='ray'){M().push({k:'ray',t:s.t,p:s.p,tf:S.tf});return done()}
+ if(k==='text'){openTxt({k:'text',t:s.t,p:s.raw,tf:S.tf,txt:''},param.point);return}
  if(k==='mark'){M().push({k:'mark',t:s.t,p:s.p,hi:s.hi,tf:S.tf});return done()}
  if(k==='path'){if(!pend)pend={k:'path',pts:[],tf:S.tf};pend.pts.push([s.t,s.raw]);$('hint').textContent=`${pend.pts.length} point(s). Retouche le bouton Chemin pour finir.`;drawP.req();return}
  if(k==='trend'||k==='arrow'||k==='ellipse'){if(!pend){pend={k,t:s.t,p:s.raw,tf:S.tf};$('hint').textContent=k==='arrow'?'Touche la pointe.':'Touche l\'arrivée.';drawP.req();return}
@@ -285,17 +344,18 @@ function onTap(param){
  M().push(pend);pend=null;if(k==='fib')sel=M().length-1;done();
 }
 function done(){save();drawP.req();if(sel>=0&&M()[sel])showNote();else renderSetups();$('hint').textContent=tool?HINT[tool.split(':')[0]]:''}
-$('undo').onclick=()=>{if(pend){pend=null}else{M().pop()}sel=-1;hideNote();done()};
+$('undo').onclick=()=>{select(-1);if(pend){pend=null}else{M().pop()}sel=-1;hideNote();done()};
 function hideNote(){$('note').classList.add('hide');$('noteEmpty').classList.remove('hide')}
-function tab(id){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));['pSetup','pPos'].forEach(x=>$(x).classList.toggle('hide',x!==id))}
+function tab(id){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));['pSetup','pPos','pLearn'].forEach(x=>$(x).classList.toggle('hide',x!==id))}
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)tab(b.dataset.tab)};
-let arm=0;$('wipe').onclick=()=>{if(!arm){arm=1;$('wipe').classList.add('arm');toast('Touche encore la corbeille pour tout effacer.');setTimeout(()=>{arm=0;$('wipe').classList.remove('arm')},3000);return}S.marks[S.mkt]=[];sel=-1;hideNote();arm=0;$('wipe').classList.remove('arm');done()};
-$('styleBtn').onclick=()=>{if(!tool)return toast('Choisis d\'abord un outil.');$('style').classList.toggle('hide');$('styleBtn').classList.toggle('on',!$('style').classList.contains('hide'));paintStyle()};
+let arm=0;$('wipe').onclick=()=>{if(!arm){arm=1;$('wipe').classList.add('arm');toast('Touche encore la corbeille pour tout effacer.');setTimeout(()=>{arm=0;$('wipe').classList.remove('arm')},3000);return}S.marks[AKEY()]=[];sel=-1;hideNote();arm=0;$('wipe').classList.remove('arm');done()};
+$('styleBtn').onclick=()=>{if(!tool&&selM<0)return toast('Choisis un outil ou touche un dessin.');$('style').classList.toggle('hide');$('styleBtn').classList.toggle('on',!$('style').classList.contains('hide'));paintStyle()};
+$('recenter').onclick=()=>{chart.priceScale('right').applyOptions({autoScale:true});const i=V.length-1,w=S.tf>=1440?120:S.tf>=240?150:180;chart.timeScale().setVisibleLogicalRange({from:i-w*.85,to:i+w*.15})};
 $('panelBtn').onclick=()=>{const c=document.querySelector('.app').classList.toggle('closed');$('panelBtn').classList.toggle('on',!c);S.closed=c;save()};
 $('auto').onclick=()=>{S.auto=!S.auto;$('auto').classList.toggle('on',S.auto);if(S.closed){document.querySelector('.app').classList.add('closed');$('panelBtn').classList.remove('on')}save();drawP.req()};
 
 /* ---------- style (couleur, opacité, trait) et presets ---------- */
-function setSt(ch){const k=tool.split(':')[0];S.styles[k]={...curSt(),...ch};save();paintStyle()}
+function setSt(ch){if(!tool&&selM>=0){const m=M()[selM];m.st={...(m.st||{c:null,o:1,d:'plein',w:2}),...ch};save();paintStyle();drawP.req();return}const k=tool.split(':')[0];S.styles[k]={...curSt(),...ch};save();paintStyle()}
 function paintStyle(){const st=curSt();$('swatches').innerHTML=SW.map((c,i)=>`<button data-c="${i}" class="${(st.c||null)===c?'on':''}" style="background:${c||'conic-gradient(#2f6fdf 0 25%,#c0392b 0 50%,#3f9f4f 0 75%,#d0a020 0)'}" aria-label="${c?'Couleur '+c:'Couleur de l\'unité de temps'}"></button>`).join('');$('sOp').value=Math.round(st.o*100);$('sDash').value=st.d;$('sW').value=String(st.w)}
 $('swatches').onclick=e=>{const b=e.target.closest('[data-c]');if(b)setSt({c:SW[+b.dataset.c]})};
 $('sOp').oninput=e=>setSt({o:+e.target.value/100});$('sDash').onchange=e=>setSt({d:e.target.value});$('sW').onchange=e=>setSt({w:+e.target.value});
@@ -370,7 +430,7 @@ function evalFib(m){
  const C=OBg?ltfConf(m,d,OBg):{txt:'Pas d\'OB dans la golden zone.'};
  const F={htf:hd===d,bos:myB||auB,ob,lq,propre:er>=.3,hache:er<.3,obg:!!OBg,choch:C.conf==='choch',pin:C.conf==='pin'};
  // suite : limite au 0,786, stop derrière le 1 (+2 %), objectif le 0
- const e=lvl(.786),st=m.p-.02*leg,rr=Math.abs(m.p2-e)/Math.abs(e-st);let out='Pas rempli à 0,786 (ou le 1 a cassé avant).',res=null;
+ const e=lvl(.786),st=m.p-.02*leg;let rr=Math.abs(m.p2-e)/Math.abs(e-st);let out='Pas rempli à 0,786 (ou le 1 a cassé avant).',res=null;
  let fill=-1;for(let q=i0+1;q<Bv.length;q++){const b=Bv[q];if(d>0?b.l<=m.p:b.h>=m.p)break;if(d>0?b.l<=e:b.h>=e){fill=q;break}if(d>0?b.h>m.p2:b.l<m.p2)break}
  if(fill>=0){out='Rempli le '+fmtP(Bv[fill].t)+', encore en cours.';
   for(let q=fill;q<Bv.length;q++){const b=Bv[q],hs=d>0?b.l<=st:b.h>=st,ht=q>fill&&(d>0?b.h>=m.p2:b.l<=m.p2);if(hs){out=`❌ Stop touché le ${fmtP(b.t)} : −1R`;res=-1;break}if(ht){out=`✅ Objectif (le 0) atteint le ${fmtP(b.t)} : ${fR(rr)}`;res=rr;break}}}
@@ -415,8 +475,8 @@ function renderSetups(){renderPos()}
 
 /* ---------- export ---------- */
 $('copy').onclick=async()=>{const r=n=>+(+n).toPrecision(7),ut=m=>TF.find(x=>x[0]===m)?.[1]||m+'m';
- const data={structure:1,marche:S.mkt,heure:'Paris',marques:M().map(m=>({type:m.k==='pt'?'swing':m.k==='pos'?(m.d>0?'long':'short'):['ray','trend','arrow','mark','path','brush','ellipse'].includes(m.k)?{ray:'rayon',trend:'ligne',arrow:'flèche',mark:'repère',path:'chemin',brush:'crayon',ellipse:'ovale'}[m.k]:m.k==='bos'?m.lab:m.k==='fib'?'fibo':'OB',ut:ut(m.tf),
-  ...(m.k==='pos'?{entree:fmtP(m.t),prix:r(m.e),stop:m.sl!=null?r(m.sl):null,objectif:m.tp!=null?r(m.tp):null,resultat:posRes(m)?.r??null,setup:posSetup(m).ok}:m.k==='path'||m.k==='brush'?{points:m.pts.map(([tt,pp])=>[fmtP(tt),r(pp)])}:m.k==='ray'||m.k==='mark'?{bougie:fmtP(m.t),prix:r(m.p)}:m.k==='trend'||m.k==='arrow'||m.k==='ellipse'?{debut:fmtP(m.t),prix:r(m.p),fin:m.t2!=null?fmtP(m.t2):null,prix2:m.p2!=null?r(m.p2):null}:m.k==='fib'?{un:fmtP(m.t),prix1:r(m.p),zero:fmtP(m.t2),prix0:r(m.p2)}:m.k==='bos'?{swing:fmtP(m.t),prix:r(m.p),cassure:m.t2!=null?fmtP(m.t2):null}:m.k==='ob'?{debut:fmtP(m.t),fin:fmtP(m.t2),haut:r(Math.max(m.p,m.p2)),bas:r(Math.min(m.p,m.p2))}:{bougie:fmtP(m.t),prix:r(m.p),cote:m.hi?'haut':'bas'})}))};
+ const data={structure:1,marche:S.mkt,analyse:(S.anas?.[S.mkt]||[]).find(a=>a.id===(S.ana?.[S.mkt]||0))?.nom||'Analyse 1',heure:'Paris',marques:M().map(m=>({type:m.k==='text'?'texte':m.k==='pt'?'swing':m.k==='pos'?(m.d>0?'long':'short'):['ray','trend','arrow','mark','path','brush','ellipse'].includes(m.k)?{ray:'rayon',trend:'ligne',arrow:'flèche',mark:'repère',path:'chemin',brush:'crayon',ellipse:'ovale'}[m.k]:m.k==='bos'?m.lab:m.k==='fib'?'fibo':'OB',ut:ut(m.tf),
+  ...(m.k==='pos'?{entree:fmtP(m.t),prix:r(m.e),stop:m.sl!=null?r(m.sl):null,objectif:m.tp!=null?r(m.tp):null,resultat:posRes(m)?.r??null,setup:posSetup(m).ok}:m.k==='path'||m.k==='brush'?{points:m.pts.map(([tt,pp])=>[fmtP(tt),r(pp)])}:m.k==='text'?{bougie:fmtP(m.t),prix:r(m.p),texte:m.txt}:m.k==='ray'||m.k==='mark'?{bougie:fmtP(m.t),prix:r(m.p)}:m.k==='trend'||m.k==='arrow'||m.k==='ellipse'?{debut:fmtP(m.t),prix:r(m.p),fin:m.t2!=null?fmtP(m.t2):null,prix2:m.p2!=null?r(m.p2):null}:m.k==='fib'?{un:fmtP(m.t),prix1:r(m.p),zero:fmtP(m.t2),prix0:r(m.p2)}:m.k==='bos'?{swing:fmtP(m.t),prix:r(m.p),cassure:m.t2!=null?fmtP(m.t2):null}:m.k==='ob'?{debut:fmtP(m.t),fin:fmtP(m.t2),haut:r(Math.max(m.p,m.p2)),bas:r(Math.min(m.p,m.p2))}:{bougie:fmtP(m.t),prix:r(m.p),cote:m.hi?'haut':'bas'})}))};
  data.setups=S.setups;data.fibos=M().filter(m=>m.k==='fib'&&m.t2!=null).map(m=>{const E=evalFib(m);return E?{un:fmtP(m.t),zero:fmtP(m.t2),conditions:Object.keys(E.F).filter(k=>E.F[k]),efficience:+E.er.toFixed(2),resultat:E.res}:null});
  const txt=JSON.stringify(data);$('out').value=txt;
  try{await navigator.clipboard.writeText(txt);toast('Copié ! Colle-le dans la conversation avec Claude.')}catch(e){$('out').classList.remove('hide');$('out').select();toast('Sélectionne le texte ci-dessous et copie-le.')}};
@@ -427,10 +487,14 @@ const tfBtns=()=>$('tfs').querySelectorAll('button').forEach(b=>b.classList.togg
 $('tfs').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const c=S.center;S.tf=+b.dataset.m;tfBtns();save();await render(c);if(sel>=0)showNote()};
 $('day').onchange=e=>{if(e.target.value){const t=Date.UTC(+e.target.value.slice(0,4),+e.target.value.slice(5,7)-1,+e.target.value.slice(8,10),12)/1000;S.center=t;render(t)}};
 async function useMkt(f){S.mkt=f;H1B=null;for(const k in BC)delete BC[k];for(const k in HD)delete HD[k];for(const k in AEV)delete AEV[k];sel=-1;hideNote();await loadH1();const last=H1s+(H1.length/4-1)*3600;
- if(!S.center||S.center<H1s||S.center>last)S.center=last-86400*20;await render(S.center);done();renderSetups()}
+ if(!S.center||S.center<H1s||S.center>last)S.center=last-86400*20;await render(S.center);paintAna();done();renderSetups()}
 $('mkt').innerHTML=MK.map(m=>`<option value="${m.f}">${m.n}</option>`).join('');$('mkt').value=S.mkt;
 $('mkt').onchange=e=>{S.center=0;useMkt(e.target.value)};
+function paintAna(){S.anas=S.anas||{};S.ana=S.ana||{};const L=S.anas[S.mkt]=S.anas[S.mkt]||[{id:0,nom:'Analyse 1'}];$('ana').innerHTML=L.map(a=>`<option value="${a.id}">${esc(a.nom)}</option>`).join('')+'<option value="new">+ Nouvelle analyse</option>';$('ana').value=String(S.ana[S.mkt]||0)}
+$('ana').onchange=e=>{const L=S.anas[S.mkt];if(e.target.value==='new'){const id=Math.max(...L.map(a=>a.id))+1;L.push({id,nom:'Analyse '+(L.length+1)});S.ana[S.mkt]=id;toast('Nouvelle analyse : graphique vierge. Les autres restent enregistrées.')}else S.ana[S.mkt]=+e.target.value;
+ sel=-1;select(-1);hideNote();save();paintAna();done()};
 $('auto').classList.toggle('on',S.auto);tfBtns();if(!S.styles)S.styles={};if(!S.presets)S.presets=[];paintPresets();
+fetch('data/appris.json').then(r=>r.json()).then(j=>{$('learn').innerHTML=j.points.map(x=>`<li><span>${x.ok?'✅':'⏳'}</span><span>${esc(x.t)}</span></li>`).join('')}).catch(()=>{});
 fetch('data/setup.json').then(r=>r.json()).then(j=>{SETUP=j;if(H1)renderSetups()}).catch(()=>{});
 fetch('data/methode.json').then(r=>r.json()).then(j=>{METH=j;if(H1)renderSetups()}).catch(()=>{});
 useMkt(S.mkt);
