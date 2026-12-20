@@ -146,7 +146,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 <nav class="tabs" role="tablist"><button class="on" data-tab="pSetup" role="tab">Analyse</button><button data-tab="pPos" role="tab">Positions</button><button data-tab="pLearn" role="tab">Coach</button></nav>
 <div id="focus" class="focusbox hide"></div>
 <div id="pSetup" class="panel"><div id="note" class="hide"></div><p id="noteEmpty" class="empty">Trace ton fibo : le 1, puis le 0.<br>Pose ton OB dans la golden.<br>Je te dis si ton setup est complet.</p></div>
-<div id="pLearn" class="panel hide coach"><h4>Quêtes</h4><button class="qnext" id="qNext">🎲 Lancer une quête</button><p class="sub" id="qInfo" style="margin:4px 0 0"></p><p class="sub hide" id="qSend" style="margin:6px 0 0"><span id="qSendN"></span> <button class="chip" id="qSendAll" style="min-height:30px;margin-left:6px">Tout copier</button></p><h4 id="lecH" class="hide">Leçons</h4><div id="lecons"></div><h4>Ce que j'ai compris de toi</h4><ul class="learn" id="learn"></ul></div>
+<div id="pLearn" class="panel hide coach"><h4>Quêtes</h4><button class="qnext" id="qNext">🎲 Lancer une quête</button><p class="sub" id="qInfo" style="margin:4px 0 0"></p><p class="sub hide" id="qSend" style="margin:6px 0 0"><span id="qSendN"></span> <button class="chip" id="qSendAll" style="min-height:30px;margin-left:6px">Tout copier</button></p><h4>Sans crédit Claude</h4><p class="sub" style="margin:0 0 6px">Envoie ta quête à une autre IA (ChatGPT, Gemini…), puis colle sa réponse ici.</p><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="chip" id="aiCopy">1. Copier pour une autre IA</button><button class="chip" id="aiPaste">2. Coller sa réponse</button><button class="chip hide" id="aiUndo">Annuler</button></div><p class="sub" id="aiInfo" style="margin:6px 0 0"></p>
+<h4 id="lecH" class="hide">Leçons</h4><div id="lecons"></div><h4>Ce que j'ai compris de toi</h4><ul class="learn" id="learn"></ul></div>
 <div id="pPos" class="panel hide"><ul class="pos" id="poss"></ul></div>
 
 <textarea id="out" class="hide" readonly></textarea>
@@ -233,18 +234,21 @@ chart.timeScale().subscribeVisibleLogicalRangeChange(async r=>{if(!r||!V.length)
  clearTimeout(save.h);save.h=setTimeout(()=>{save();situ()},400)});
 
 /* ---------- structure auto (même règle que outils/structure_tsuna.py) ---------- */
+// réglages de la structure (modifiables par Claude ou une autre IA, voir Coach)
+const ALGO_DEF={recul:0.3,reculMin:1.5,pivot:4,poussee:1.5},ALGO_MAX={recul:[0.1,0.7],reculMin:[0,5],pivot:[2,10],poussee:[0,5]};
+const algoP=()=>({...ALGO_DEF,...(S.algo||{})});
 function legs(B,k){// structure façon Tsuna (lue sur ses graphiques) :
  // - un sommet devient « le dernier haut » quand le prix a reculé d'environ 30 % de la jambe (origine -> sommet) ;
  // - BOS = clôture au-dessus de ce haut ; le nouveau point d'origine = le dernier creux avant la cassure ;
  // - CHoCH = clôture sous le point d'origine. Une mèche dessous qui referme au-dessus = prise de liquidité, pas un CHoCH.
  // (symétrique en baisse). ev.lq = les prises de liquidité.
- const n=B.length,ev=[],R=0.3;ev.lq=[];if(n<25)return ev;
+ const PR=algoP(),n=B.length,ev=[],R=PR.recul;ev.lq=[];if(n<25)return ev;
  let atr=0;for(let q=1;q<20&&q<n;q++)atr+=(B[q].h-B[q].l)/19;
- const P=4,isL=q=>{for(let j=q-P;j<=q+P;j++)if(B[j].l<B[q].l)return false;return true},isH=q=>{for(let j=q-P;j<=q+P;j++)if(B[j].h>B[q].h)return false;return true};
+ const P=PR.pivot,isL=q=>{for(let j=q-P;j<=q+P;j++)if(B[j].l<B[q].l)return false;return true},isH=q=>{for(let j=q-P;j<=q+P;j++)if(B[j].h>B[q].h)return false;return true};
  // origine = le dernier creux d'où part une vraie poussée (au moins 1,5 bougie moyenne jusqu'à la cassure)
  const upTo=(q,b)=>{let m=-1e18;for(let j=q;j<=b;j++)m=Math.max(m,B[j].h);return m-B[q].l},dnTo=(q,b)=>{let m=1e18;for(let j=q;j<=b;j++)m=Math.min(m,B[j].l);return B[q].h-m};
- const pivL=(a,b)=>{for(let q=b-P;q>=Math.max(a,P);q--)if(isL(q)&&upTo(q,b)>=1.5*atr)return q;let m=a;for(let q=a;q<=b;q++)if(B[q].l<B[m].l)m=q;return m};
- const pivH=(a,b)=>{for(let q=b-P;q>=Math.max(a,P);q--)if(isH(q)&&dnTo(q,b)>=1.5*atr)return q;let m=a;for(let q=a;q<=b;q++)if(B[q].h>B[m].h)m=q;return m};
+ const pivL=(a,b)=>{for(let q=b-P;q>=Math.max(a,P);q--)if(isL(q)&&upTo(q,b)>=PR.poussee*atr)return q;let m=a;for(let q=a;q<=b;q++)if(B[q].l<B[m].l)m=q;return m};
+ const pivH=(a,b)=>{for(let q=b-P;q>=Math.max(a,P);q--)if(isH(q)&&dnTo(q,b)>=PR.poussee*atr)return q;let m=a;for(let q=a;q<=b;q++)if(B[q].h>B[m].h)m=q;return m};
  let d=0,o=0,ix=0,cf=-1,lo=0,hi=0;for(let q=0;q<20;q++){if(B[q].l<B[lo].l)lo=q;if(B[q].h>B[hi].h)hi=q}
  for(let i=20;i<n;i++){const b=B[i];atr+=(b.h-b.l-atr)/14;// recul trop petit (< 1,5 bougie moyenne) = structure intermédiaire, elle se lit en LTF
   if(d===0){if(b.c>B[hi].h){o=pivL(hi,i);ev.push({d:1,kind:'BOS',piv:hi,lvl:B[hi].h,i,st:o});d=1;ix=i;cf=-1}
@@ -253,13 +257,13 @@ function legs(B,k){// structure façon Tsuna (lue sur ses graphiques) :
   if(d===1){
    if(b.c<B[o].l){const s=pivH(o,i);ev.push({d:-1,kind:'CHoCH',piv:o,lvl:B[o].l,i,st:s});d=-1;o=s;ix=i;cf=-1;continue}
    if(b.l<B[o].l)ev.lq.push({d:-1,i,lvl:B[o].l});
-   if(cf<0){if(b.h>=B[ix].h)ix=i;else if(B[ix].h-b.l>=Math.max(R*(B[ix].h-B[o].l),1.5*atr))cf=ix}
+   if(cf<0){if(b.h>=B[ix].h)ix=i;else if(B[ix].h-b.l>=Math.max(R*(B[ix].h-B[o].l),PR.reculMin*atr))cf=ix}
    else if(b.c>B[cf].h){const s=pivL(cf,i);ev.push({d:1,kind:'BOS',piv:cf,lvl:B[cf].h,i,st:s});o=s;ix=i;cf=-1}
    else if(b.h>B[cf].h)ev.lq.push({d:1,i,lvl:B[cf].h});
   }else{
    if(b.c>B[o].h){const s=pivL(o,i);ev.push({d:1,kind:'CHoCH',piv:o,lvl:B[o].h,i,st:s});d=1;o=s;ix=i;cf=-1;continue}
    if(b.h>B[o].h)ev.lq.push({d:1,i,lvl:B[o].h});
-   if(cf<0){if(b.l<=B[ix].l)ix=i;else if(b.h-B[ix].l>=Math.max(R*(B[o].h-B[ix].l),1.5*atr))cf=ix}
+   if(cf<0){if(b.l<=B[ix].l)ix=i;else if(b.h-B[ix].l>=Math.max(R*(B[o].h-B[ix].l),PR.reculMin*atr))cf=ix}
    else if(b.c<B[cf].l){const s=pivH(cf,i);ev.push({d:-1,kind:'BOS',piv:cf,lvl:B[cf].l,i,st:s});o=s;ix=i;cf=-1}
    else if(b.l<B[cf].l)ev.lq.push({d:-1,i,lvl:B[cf].l});
   }}
@@ -620,6 +624,38 @@ $('qPlay').onclick=()=>{if(PLAY){clearInterval(PLAY);PLAY=null;$('qPlay').classL
 $('qEnd').onclick=async()=>{const a=curAna(),q=a?.q;if(!q)return;if(PLAY){clearInterval(PLAY);PLAY=null;$('qPlay').classList.remove('on')}
  if(q.done){nextQuest();return}
  q.done=true;const end=H1s+H1.length/4*3600;q.cut=Math.min(end,q.cut+86400*20);CUT=q.cut;save();applyCut(false);questUI();toast('✅ Quête terminée. Clique « Envoyer à Claude » et colle-le dans le fil : j\'apprends de ta lecture.')};
+function ecarts(){// algo vs Tsuna sur l'analyse ouverte (4h)
+ const out=[],B=barsFor(240),ev=legs(B,5),q=curAna()?.q,t1=q?q.cut:1e12;
+ const mine=M().filter(m=>m.k==='bos'&&m.t2!=null),near=(a,b)=>Math.abs(a-b)<=14400;const T=M().map(m=>m.t).filter(x=>x!=null);const t0=T.length?Math.min(...T):1e12;// seulement la partie que Tsuna a analysée
+ for(const e of ev){const tb=B[e.i].t;if(tb<t0||tb>t1)continue;const ok=mine.some(m=>near(m.t2,tb));if(!ok)out.push(`L'algo a tracé un ${e.kind} ${e.d>0?'haussier':'baissier'} le ${fmtP(tb).slice(0,16).replace('T',' ')} (cassure de ${rN(e.lvl)}, origine ${rN(e.d>0?B[e.st].l:B[e.st].h)}) : Tsuna ne l'a pas marqué.`)}
+ for(const m of mine){if(m.t2<t0||m.t2>t1)continue;if(!ev.some(e=>near(B[e.i].t,m.t2)))out.push(`Tsuna a marqué un ${m.lab} le ${fmtP(m.t2).slice(0,16).replace('T',' ')} (niveau ${rN(m.p)}) : l'algo ne l'a pas vu.`)}
+ for(const [mk,As] of Object.entries(S.anas||{}))for(const a of As)for(const v of (a.q?.votes||[]))if(v.reponse!=='oui')out.push(`${mk} ${v.bougie} : l'algo a proposé « ${v.type} ${v.sens} à ${v.niveau} », Tsuna a répondu ${v.reponse==='non'?'NON':'AILLEURS'}.`);
+ return out}
+$('aiCopy').onclick=async()=>{const P=algoP(),E=ecarts();const rules=[...$('learn').querySelectorAll('li')].map(li=>'- '+li.innerText.replace(/^[✅⏳]\s*/,'')).join('\n');
+ const txt=`Tu aides à régler un algorithme qui trace la structure de marché (bougies 4h) comme un trader manuel, Tsuna.
+Règles de Tsuna :
+${rules}
+
+Réglages actuels de l'algorithme (JSON) :
+${JSON.stringify(P)}
+- recul : part de la jambe dont le prix doit reculer pour valider un haut/bas (${ALGO_MAX.recul.join(' à ')})
+- reculMin : recul minimum en nombre de bougies moyennes (ATR 14) ; plus grand = ignore les structures intermédiaires (${ALGO_MAX.reculMin.join(' à ')})
+- pivot : nombre de bougies de chaque côté pour qu'un creux/sommet compte comme point d'origine (${ALGO_MAX.pivot.join(' à ')})
+- poussee : taille minimum (en ATR) de la poussée qui part du point d'origine (${ALGO_MAX.poussee.join(' à ')})
+
+Écarts entre l'algorithme et Tsuna :
+${E.length?E.map(x=>'- '+x).join('\n'):'- (aucun écart relevé)'}
+
+Propose de nouveaux réglages qui réduisent ces écarts sans casser le reste. Réponds UNIQUEMENT avec un JSON de cette forme :
+{"recul":0.3,"reculMin":1.5,"pivot":4,"poussee":1.5,"pourquoi":"une phrase simple en français"}`;
+ await copyTxt(txt,`Copié (${E.length} écart${E.length>1?'s':''}). Colle-le dans l'autre IA, puis copie sa réponse.`)};
+$('aiPaste').onclick=async()=>{let s='';try{s=await navigator.clipboard.readText()}catch(e){}if(!/\{[\s\S]*\}/.test(s))s=prompt('Colle ici la réponse de l\'autre IA :')||'';
+ const m=s.match(/\{[\s\S]*\}/);if(!m){toast('Je ne trouve pas de réglages dans ce texte.');return}let j;try{j=JSON.parse(m[0])}catch(e){toast('Réponse illisible : demande-lui seulement le JSON.');return}
+ const nv={};for(const k in ALGO_DEF){const v=+j[k];if(j[k]==null||isNaN(v))continue;const [lo,hi]=ALGO_MAX[k];nv[k]=Math.min(hi,Math.max(lo,v));if(k==='pivot')nv[k]=Math.round(nv[k])}
+ if(!Object.keys(nv).length){toast('Aucun réglage reconnu.');return}S.algoPrev=algoP();S.algo={...algoP(),...nv};save();AUTO=null;for(const k in AEV)delete AEV[k];for(const k in HD)delete HD[k];
+ $('aiUndo').classList.remove('hide');$('aiInfo').textContent='Appliqué : '+Object.entries(nv).map(([k,v])=>k+' '+v).join(', ')+(j.pourquoi?' · '+j.pourquoi:'');drawP.req&&drawP.req();situ();toast('Nouveaux réglages appliqués. Regarde avec Aide.')};
+$('aiUndo').onclick=()=>{if(!S.algoPrev)return;S.algo=S.algoPrev;S.algoPrev=null;save();AUTO=null;for(const k in AEV)delete AEV[k];for(const k in HD)delete HD[k];$('aiUndo').classList.add('hide');$('aiInfo').textContent='Réglages précédents remis.';drawP.req&&drawP.req();situ()};
+if(S.algoPrev)$('aiUndo').classList.remove('hide');
 useMkt(S.mkt).then(()=>{if(CUT!=null)applyCut(true);questUI()});
 }
 </script>
