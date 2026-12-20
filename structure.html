@@ -30,6 +30,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .tv{display:flex;gap:1px;background:#1b1d21;border:1px solid var(--line);border-radius:10px;padding:3px;margin-top:6px;scrollbar-width:none}
 .tv button{min-width:0;min-height:42px;flex:1 1 0;max-width:52px;padding:0;border:0;background:none;color:#c9cfca;display:flex;align-items:center;justify-content:center;border-radius:8px}
 .tv button.on{background:#2a3a24;color:var(--acc)}
+.stl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.stl select,.stl button{min-height:38px;font-size:14px}
+.sw{display:flex;gap:4px}.sw button{width:30px;min-height:30px;height:30px;padding:0;border-radius:50%;border:2px solid var(--line)}.sw button.on{border-color:#fff}
+#presets button{min-height:36px;font-size:14px;font-weight:500}
 .pos{list-style:none;padding:0;margin:6px 0 0}.pos li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:6px 0;border-bottom:1px solid var(--line)}
 .bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
 .sep{width:1px;height:28px;background:var(--line);margin:0 2px}
@@ -54,7 +57,15 @@ footer{max-width:1200px;margin:auto;padding:0 12px 20px;font-size:12px;color:var
 </div></header>
 <main>
 <div class="bar"><span id="tfs" class="row"></span><span class="sep"></span><button id="auto">Structure auto</button></div>
-<div class="tv" role="toolbar" aria-label="Outils de dessin"><button data-t="long" title="Position longue" aria-label="Position longue"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><text x="12" y="10" font-size="7" fill="currentColor" stroke="none" text-anchor="middle">L</text></svg></button><button data-t="short" title="Position courte" aria-label="Position courte"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><text x="12" y="16" font-size="7" fill="currentColor" stroke="none" text-anchor="middle">S</text></svg></button><button data-t="fib" title="Fibo" aria-label="Fibo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 10h18M3 14h18M3 19h18"/></svg></button><button data-t="ob" title="Rectangle (OB)" aria-label="Rectangle (OB)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14"/><circle cx="5" cy="5" r="1.5"/><circle cx="19" cy="19" r="1.5"/></svg></button><button data-t="path" title="Chemin" aria-label="Chemin"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 4 4-7 5 3"/></svg></button><button data-t="ray" title="Rayon horizontal" aria-label="Rayon horizontal"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="1.8"/><path d="M10 12h11"/></svg></button><button data-t="pt" title="Swing" aria-label="Swing"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg></button><button data-t="trend" title="Ligne de tendance" aria-label="Ligne de tendance"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="19" r="1.8"/><circle cx="19" cy="5" r="1.8"/><path d="M6.3 17.7L17.7 6.3"/></svg></button><button data-t="mark" title="Flèche de repère" aria-label="Flèche de repère"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 6 5-6"/></svg></button><button data-t="arrow" title="Flèche" aria-label="Flèche"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L19 5M11 5h8v8"/></svg></button></div>
+<div class="tv" role="toolbar" aria-label="Outils de dessin"><button data-t="long" title="Position longue" aria-label="Position longue"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><text x="12" y="10" font-size="7" fill="currentColor" stroke="none" text-anchor="middle">L</text></svg></button><button data-t="short" title="Position courte" aria-label="Position courte"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><text x="12" y="16" font-size="7" fill="currentColor" stroke="none" text-anchor="middle">S</text></svg></button><button data-t="fib" title="Fibo" aria-label="Fibo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 10h18M3 14h18M3 19h18"/></svg></button><button data-t="ob" title="Rectangle (OB)" aria-label="Rectangle (OB)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14"/><circle cx="5" cy="5" r="1.5"/><circle cx="19" cy="19" r="1.5"/></svg></button><button data-t="path" title="Chemin" aria-label="Chemin"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 4 4-7 5 3"/></svg></button><button data-t="ray" title="Rayon horizontal" aria-label="Rayon horizontal"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="1.8"/><path d="M10 12h11"/></svg></button><button data-t="pt" title="Swing" aria-label="Swing"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg></button><button data-t="trend" title="Ligne de tendance" aria-label="Ligne de tendance"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="19" r="1.8"/><circle cx="19" cy="5" r="1.8"/><path d="M6.3 17.7L17.7 6.3"/></svg></button><button data-t="brush" title="Crayon" aria-label="Crayon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c2-1 3-3 5-3s2 2 4 1M14 13l6-6-2-2-6 6z"/></svg></button><button data-t="ellipse" title="Ovale" aria-label="Ovale"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="6"/></svg></button><button data-t="mark" title="Flèche de repère" aria-label="Flèche de repère"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 6 5-6"/></svg></button><button data-t="arrow" title="Flèche" aria-label="Flèche"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L19 5M11 5h8v8"/></svg></button></div>
+<div id="style" class="stl hide">
+<span class="sw" id="swatches"></span>
+<label class="mute">Opacité <input id="sOp" type="range" min="10" max="100" step="5"></label>
+<select id="sDash" aria-label="Trait"><option value="plein">Trait plein</option><option value="points">Pointillés</option><option value="tirets">Tirets</option></select>
+<select id="sW" aria-label="Épaisseur"><option value="1">Fin</option><option value="2">Moyen</option><option value="3">Épais</option></select>
+<button id="sSave">+ Preset</button>
+</div>
+<div class="row" id="presets" style="margin-top:6px"></div>
 <div id="chart"></div>
 <div id="hint">Glisse pour naviguer, pince pour zoomer. Choisis un outil puis touche le graphique.</div>
 <div class="bar">
@@ -105,13 +116,18 @@ const TF=[[15,'15m'],[60,'1h'],[240,'4h'],[1440,'1D']];
 const HTF={15:240,60:240,240:1440,1440:10080};
 const FIB=[[0,'0'],[.5,'0,5'],[.618,'0,618'],[.71,'0,71'],[.786,'0,786'],[.886,'0,886'],[1,'1']];
 const COL={15:'#2f6fdf',60:'#c0392b',240:'#3f9f4f',1440:'#d0a020'};// une couleur par unité de temps
-const colOf=m=>COL[m.tf]||'#9aa39d';
+const SW=[null,'#f2f4f1','#9BE15D','#26a69a','#ef5350','#2f6fdf','#9c5fd6','#e0703f','#ffd166'];// null = couleur de l'unité de temps
+const DEFST={bos:{c:null,o:1,d:'points',w:2},ob:{c:'#9c5fd6',o:.35,d:'plein',w:1},fib:{c:null,o:1,d:'points',w:1}};
+const colOf=m=>m.st?.c||COL[m.tf]||'#9aa39d';
+const DASH={plein:[],points:[2,4],tirets:[8,5]};
+const rgba=(hex,o)=>{const n=parseInt(hex.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${o})`};
+const curSt=()=>{const k=(tool||'').split(':')[0];return S.styles?.[k]||DEFST[k]||{c:null,o:1,d:'plein',w:2}};
 
 /* ---------- état (marques gardées par marché, en temps UTC) ---------- */
-let S={mkt:'BTCUSDT',tf:240,auto:false,center:0,marks:{}};
+let S={mkt:'BTCUSDT',tf:240,auto:false,center:0,marks:{},styles:{},presets:[{nom:'BOS pointillé',tool:'bos:BOS',st:{c:'#f2f4f1',o:1,d:'points',w:2}},{nom:'OB violet',tool:'ob',st:{c:'#9c5fd6',o:.35,d:'plein',w:1}}]};
 try{Object.assign(S,JSON.parse(localStorage.getItem('structure1')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('structure1',JSON.stringify(S))}catch(e){}};
-const M=()=>S.marks[S.mkt]=S.marks[S.mkt]||[];
+const M=()=>{const a=S.marks[S.mkt]=S.marks[S.mkt]||[];if(!a.__p){a.__p=1;const push=a.push.bind(a);Object.defineProperty(a,'push',{value:(...x)=>{x.forEach(m=>{if(!m.st)m.st={...curSt()}});return push(...x)},enumerable:false})}return a};
 let H1=null,H1s=0,M5={},M5months=[],V=[],tool=null,pend=null,METH=null,sel=-1;
 
 /* ---------- heure de Paris ---------- */
@@ -173,35 +189,37 @@ class Draws{
  draw(tg){tg.useMediaCoordinateSpace(({context:c,mediaSize:ms})=>{
   const y=p=>ser.priceToCoordinate(p);
   const dot=(x,yy,col,r)=>{c.fillStyle=col;c.globalAlpha=.85;c.beginPath();c.arc(x,yy,r,0,7);c.fill();c.globalAlpha=1};
-  const dotted=(x1,x2,yy,col,lab)=>{c.strokeStyle=col;c.lineWidth=2;c.setLineDash([2,4]);c.beginPath();c.moveTo(x1,yy);c.lineTo(x2,yy);c.stroke();c.setLineDash([]);c.lineWidth=1;
+  const dotted=(x1,x2,yy,col,lab,st)=>{c.strokeStyle=col;c.globalAlpha=st?.o??1;c.lineWidth=st?.w??2;c.setLineDash(DASH[st?.d||'points']);c.beginPath();c.moveTo(x1,yy);c.lineTo(x2,yy);c.stroke();c.setLineDash([]);c.lineWidth=1;c.globalAlpha=1;
    if(lab){c.font='italic 700 11px Inter';c.fillStyle=col;c.textAlign='right';c.fillText(lab,x2,yy-4)}};
   if(S.auto){const ev=autoEv(),x0=chart.timeScale().getVisibleLogicalRange();
    for(const e of ev){if(x0&&(e.i<x0.from-50||e.piv>x0.to+5))continue;const xp=xOf(V[e.piv].t),xi=xOf(V[e.i].t),xs=xOf(V[e.st].t);
     const col=e.d>0?'rgba(155,225,93,.8)':'rgba(255,79,163,.8)';dotted(xp,xi,y(e.lvl),col,e.kind);
     const sp=e.d>0?V[e.st].l:V[e.st].h;dot(xs,y(sp)+(e.d>0?10:-10),col,5)}}
   const all=[...M(),...(pend?[pend]:[])];
-  const line=(x1,y1,x2,y2,col,w=2,dash)=>{c.strokeStyle=col;c.lineWidth=w;if(dash)c.setLineDash(dash);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.setLineDash([]);c.lineWidth=1};
+  const line=(x1,y1,x2,y2,col,w=2,dash,o=1)=>{c.strokeStyle=col;c.globalAlpha=o;c.lineWidth=w;if(dash)c.setLineDash(dash);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.setLineDash([]);c.lineWidth=1;c.globalAlpha=1};
+   const S2=m=>[m.st?.w??2,DASH[m.st?.d||'plein'],m.st?.o??1];
   all.forEach((m,n)=>{
    const col=colOf(m);
-   if(m.k==='ray'){const x=xOf(m.t),yy=y(m.p);if(x===null||yy===null)return;dot(x,yy,col,3);line(x,yy,ms.width,yy,col,1.5)}
+   if(m.k==='ray'){const x=xOf(m.t),yy=y(m.p);if(x===null||yy===null)return;dot(x,yy,col,3);line(x,yy,ms.width,yy,col,...S2(m))}
    if(m.k==='mark'){const x=xOf(m.t),yy=y(m.p);if(x===null||yy===null)return;const s=m.hi?-1:1,y0=yy+s*8;c.fillStyle=col;c.beginPath();c.moveTo(x,y0);c.lineTo(x-7,y0+s*10);c.lineTo(x-2.5,y0+s*10);c.lineTo(x-2.5,y0+s*20);c.lineTo(x+2.5,y0+s*20);c.lineTo(x+2.5,y0+s*10);c.lineTo(x+7,y0+s*10);c.closePath();c.fill()}
-   if((m.k==='trend'||m.k==='arrow')){const x1=xOf(m.t),y1=y(m.p);if(x1===null||y1===null)return;if(m.t2==null){dot(x1,y1,col,3);return}const x2=xOf(m.t2),y2=y(m.p2);if(x2===null||y2===null)return;line(x1,y1,x2,y2,col);
+   if((m.k==='trend'||m.k==='arrow')){const x1=xOf(m.t),y1=y(m.p);if(x1===null||y1===null)return;if(m.t2==null){dot(x1,y1,col,3);return}const x2=xOf(m.t2),y2=y(m.p2);if(x2===null||y2===null)return;line(x1,y1,x2,y2,col,...S2(m));
     if(m.k==='arrow'){const a=Math.atan2(y2-y1,x2-x1);c.fillStyle=col;c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-11*Math.cos(a-.45),y2-11*Math.sin(a-.45));c.lineTo(x2-11*Math.cos(a+.45),y2-11*Math.sin(a+.45));c.closePath();c.fill()}}
-   if(m.k==='path'){const P=m.pts.map(([tt,pp])=>[xOf(tt),y(pp)]).filter(q=>q[0]!==null&&q[1]!==null);c.strokeStyle=col;c.lineWidth=2;c.beginPath();P.forEach(([x,yy],i)=>i?c.lineTo(x,yy):c.moveTo(x,yy));c.stroke();c.lineWidth=1;P.forEach(([x,yy])=>dot(x,yy,col,3))}
+   if(m.k==='path'||m.k==='brush'){const P=m.pts.map(([tt,pp])=>[xOf(tt),y(pp)]).filter(q=>q[0]!==null&&q[1]!==null);const[w,ds,o]=S2(m);c.strokeStyle=col;c.globalAlpha=o;c.lineWidth=w;c.setLineDash(ds);c.beginPath();P.forEach(([x,yy],i)=>i?c.lineTo(x,yy):c.moveTo(x,yy));c.stroke();c.setLineDash([]);c.lineWidth=1;c.globalAlpha=1;if(m.k==='path')P.forEach(([x,yy])=>dot(x,yy,col,3))}
+   if(m.k==='ellipse'){const x1=xOf(m.t),y1=y(m.p);if(x1===null||y1===null)return;if(m.t2==null){dot(x1,y1,col,3);return}const x2=xOf(m.t2),y2=y(m.p2);if(x2===null||y2===null)return;const[w,ds,o]=S2(m);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(ds);c.globalAlpha=o;c.beginPath();c.ellipse((x1+x2)/2,(y1+y2)/2,Math.abs(x2-x1)/2,Math.abs(y2-y1)/2,0,0,7);c.stroke();c.globalAlpha=o*.25;c.fillStyle=col;c.fill();c.globalAlpha=1;c.setLineDash([]);c.lineWidth=1}
    if(m.k==='pos'){const x1=xOf(m.t),ye=y(m.e);if(x1===null||ye===null)return;const R=posRes(m);const x2=Math.min(ms.width,R&&R.tx!=null?Math.max(xOf(R.tx)??x1+60,x1+40):x1+90);
     if(m.sl!=null){const ys=y(m.sl);c.fillStyle='rgba(239,83,80,.22)';c.fillRect(x1,Math.min(ye,ys),x2-x1,Math.abs(ys-ye))}
     if(m.tp!=null){const yt=y(m.tp);c.fillStyle='rgba(38,166,154,.22)';c.fillRect(x1,Math.min(ye,yt),x2-x1,Math.abs(yt-ye))}
     line(x1,ye,x2,ye,'#c9cfca',1.5);
     if(m.tp!=null&&m.sl!=null){const rr=Math.abs(m.tp-m.e)/Math.abs(m.e-m.sl);c.font='600 11px Inter';c.textAlign='left';c.fillStyle='#f2f4f1';c.fillText(`${m.d>0?'Long':'Short'} ${rr.toFixed(2).replace('.',',')}R${R&&R.r!=null?(R.r>0?' ✅ ':' ❌ ')+fR(R.r):''}`,x1+3,ye+(m.d>0?14:-6))}}
    if(m.k==='pt'){const x=xOf(m.t),yy=y(m.p);if(x===null||yy===null)return;const r=m.tf>=1440?10:m.tf>=240?9:m.tf>=60?7:5;dot(x,yy+(m.hi?-r-4:r+4),colOf(m),r)}
-   if(m.k==='bos'&&m.t2!=null){const x1=xOf(m.t),x2=xOf(m.t2);if(x1===null||x2===null)return;dotted(x1,x2,y(m.p),colOf(m),m.lab)}
+   if(m.k==='bos'&&m.t2!=null){const x1=xOf(m.t),x2=xOf(m.t2);if(x1===null||x2===null)return;dotted(x1,x2,y(m.p),colOf(m),m.lab,m.st)}
    if(m.k==='bos'&&m.t2==null){const x=xOf(m.t);if(x!==null)dot(x,y(m.p),'#f2f4f1',4)}
    if(m.k==='fib'){const x1=xOf(m.t),yy1=y(m.p);if(x1===null)return;if(m.t2==null){dot(x1,yy1,'#3fd0e0',4);return}
     const x2=xOf(m.t2),xe=Math.min(ms.width,Math.max(x1,x2)+(Math.abs(x2-x1)+120));const L=Math.min(x1,x2);
     const zt=y(m.p2+(m.p-m.p2)*.618),zb=y(m.p2+(m.p-m.p2)*.886);c.fillStyle=n===sel?'rgba(63,208,224,.13)':'rgba(63,208,224,.07)';c.fillRect(L,Math.min(zt,zb),xe-L,Math.abs(zb-zt));
-    let ly=-99;for(const[f,lab]of FIB){const yy=y(m.p2+(m.p-m.p2)*f);const col=f===.618||f===.886?'#e0703f':f===.5?'#ffd166':'#3fd0e0';c.strokeStyle=col;c.setLineDash([2,3]);c.beginPath();c.moveTo(L,yy);c.lineTo(xe,yy);c.stroke();c.setLineDash([]);if(Math.abs(yy-ly)>=12||f===0||f===1){c.font='600 11px Inter';c.fillStyle=col;c.textAlign='right';c.fillText(lab,xe-2,yy-3);ly=yy}}}
+    let ly=-99;for(const[f,lab]of FIB){const yy=y(m.p2+(m.p-m.p2)*f);const col=m.st?.c||(f===.618||f===.886?'#e0703f':f===.5?'#ffd166':'#3fd0e0');c.strokeStyle=col;c.globalAlpha=m.st?.o??1;c.setLineDash(DASH[m.st?.d||'points']);c.beginPath();c.moveTo(L,yy);c.lineTo(xe,yy);c.stroke();c.setLineDash([]);c.globalAlpha=1;if(Math.abs(yy-ly)>=12||f===0||f===1){c.font='600 11px Inter';c.fillStyle=col;c.textAlign='right';c.fillText(lab,xe-2,yy-3);ly=yy}}}
    if(m.k==='ob'){const x1=xOf(m.t),yy1=y(m.p);if(x1===null)return;if(m.t2==null){dot(x1,yy1,'#b06bd6',4);return}
-    const x2=Math.max(xOf(m.t2)??ms.width,x1+8),yy2=y(m.p2);c.fillStyle='rgba(150,70,170,.28)';c.strokeStyle='rgba(176,107,214,.8)';c.fillRect(x1,Math.min(yy1,yy2),x2-x1,Math.abs(yy2-yy1));c.strokeRect(x1,Math.min(yy1,yy2),x2-x1,Math.abs(yy2-yy1));
+    const x2=Math.max(xOf(m.t2)??ms.width,x1+8),yy2=y(m.p2),oc=m.st?.c||'#9c5fd6',oo=m.st?.o??.35;c.fillStyle=rgba(oc,oo);c.strokeStyle=rgba(oc,Math.min(1,oo+.4));c.fillRect(x1,Math.min(yy1,yy2),x2-x1,Math.abs(yy2-yy1));c.strokeRect(x1,Math.min(yy1,yy2),x2-x1,Math.abs(yy2-yy1));
     c.font='italic 700 11px Inter';c.fillStyle='#f2f4f1';c.textAlign='right';c.fillText('OB',x2-3,Math.min(yy1,yy2)+12)}
   });
  })}
@@ -209,8 +227,9 @@ class Draws{
 const drawP=new Draws();ser.attachPrimitive(drawP);
 
 /* ---------- outils ---------- */
-const HINT={long:'Position longue : touche l\'entrée, puis le stop, puis l\'objectif.',short:'Position courte : touche l\'entrée, puis le stop, puis l\'objectif.',path:'Chemin : touche chaque point, puis retouche le bouton Chemin pour finir.',ray:'Rayon : touche le niveau (il se colle à la mèche).',trend:'Ligne : touche le départ, puis l\'arrivée.',arrow:'Flèche : touche le départ, puis la pointe.',mark:'Repère : touche au-dessus ou en dessous d\'une bougie.',pt:'Touche la mèche : le point se colle au plus haut ou au plus bas. Sa couleur suit l\'unité de temps.',bos:'Touche le swing cassé, puis la bougie qui clôture au-delà.',fib:'Touche le 1 (départ de la jambe), puis le 0 (l\'extrême).',ob:'Touche un coin de l\'OB, puis le coin opposé.'};
-document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{if(pend&&pend.k==='path'&&pend.pts.length>=2){M().push(pend);pend=null;done()}tool=tool===b.dataset.t?null:b.dataset.t;pend=null;document.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x.dataset.t===tool));$('hint').textContent=tool?HINT[tool.split(':')[0]]:'Glisse pour naviguer, pince pour zoomer.';drawP.req()});
+const HINT={brush:'Crayon : dessine avec le doigt. Le graphique ne bouge plus tant que le crayon est actif.',ellipse:'Ovale : touche un coin, puis le coin opposé.',long:'Position longue : touche l\'entrée, puis le stop, puis l\'objectif.',short:'Position courte : touche l\'entrée, puis le stop, puis l\'objectif.',path:'Chemin : touche chaque point, puis retouche le bouton Chemin pour finir.',ray:'Rayon : touche le niveau (il se colle à la mèche).',trend:'Ligne : touche le départ, puis l\'arrivée.',arrow:'Flèche : touche le départ, puis la pointe.',mark:'Repère : touche au-dessus ou en dessous d\'une bougie.',pt:'Touche la mèche : le point se colle au plus haut ou au plus bas. Sa couleur suit l\'unité de temps.',bos:'Touche le swing cassé, puis la bougie qui clôture au-delà.',fib:'Touche le 1 (départ de la jambe), puis le 0 (l\'extrême).',ob:'Touche un coin de l\'OB, puis le coin opposé.'};
+function toolChanged(){const k=(tool||'').split(':')[0];$('style').classList.toggle('hide',!tool);chart.applyOptions({handleScroll:k!=='brush',handleScale:k!=='brush'});$('chart').style.touchAction=k==='brush'?'none':'';if(tool)paintStyle()}
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{if(pend&&pend.k==='path'&&pend.pts.length>=2){M().push(pend);pend=null;done()}tool=tool===b.dataset.t?null:b.dataset.t;pend=null;document.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x.dataset.t===tool));$('hint').textContent=tool?HINT[tool.split(':')[0]]:'Glisse pour naviguer, pince pour zoomer.';toolChanged();drawP.req()});
 function snap(param){// clic -> bougie la plus proche, prix collé au plus haut / plus bas
  const lg=chart.timeScale().coordinateToLogical(param.point.x),p=ser.coordinateToPrice(param.point.y);if(lg===null||p===null||!V.length)return null;
  const i=Math.max(0,Math.min(V.length-1,Math.round(lg))),b=V[i],hi=p>(b.h+b.l)/2;return{t:b.t,raw:p,p:hi?b.h:b.l,hi,i}}
@@ -224,12 +243,12 @@ function onTap(param){
  if(!tool){// toucher un fibo le sélectionne et affiche sa note
   const ms=M();let best=-1;ms.forEach((m,n)=>{if(m.k==='fib'&&m.t2!=null){const a=Math.min(m.t,m.t2),b=Math.max(m.t,m.t2);const lo=Math.min(m.p,m.p2),hi=Math.max(m.p,m.p2);if(s.t>=a&&s.raw>=lo&&s.raw<=hi)best=n}});
   if(best>=0){sel=best;showNote();drawP.req()}return}
- const [k,v]=tool.split(':');
+ const [k,v]=tool.split(':');if(k==='brush')return;
  if(k==='pt'){M().push({k:'pt',t:s.t,p:s.p,hi:s.hi,tf:S.tf});return done()}
  if(k==='ray'){M().push({k:'ray',t:s.t,p:s.p,tf:S.tf});return done()}
  if(k==='mark'){M().push({k:'mark',t:s.t,p:s.p,hi:s.hi,tf:S.tf});return done()}
  if(k==='path'){if(!pend)pend={k:'path',pts:[],tf:S.tf};pend.pts.push([s.t,s.raw]);$('hint').textContent=`${pend.pts.length} point(s). Retouche le bouton Chemin pour finir.`;drawP.req();return}
- if(k==='trend'||k==='arrow'){if(!pend){pend={k,t:s.t,p:s.raw,tf:S.tf};$('hint').textContent=k==='arrow'?'Touche la pointe.':'Touche l\'arrivée.';drawP.req();return}
+ if(k==='trend'||k==='arrow'||k==='ellipse'){if(!pend){pend={k,t:s.t,p:s.raw,tf:S.tf};$('hint').textContent=k==='arrow'?'Touche la pointe.':'Touche l\'arrivée.';drawP.req();return}
   pend.t2=s.t;pend.p2=s.raw;M().push(pend);pend=null;return done()}
  if(k==='long'||k==='short'){const d=k==='long'?1:-1;
   if(!pend){pend={k:'pos',d,t:s.t,e:s.raw,tf:S.tf};$('hint').textContent=`Entrée ${fp(s.raw)}. Touche le stop (${d>0?'en dessous':'au-dessus'}).`;drawP.req();return}
@@ -245,6 +264,25 @@ function done(){save();drawP.req();if(sel>=0&&M()[sel])showNote();else renderSet
 $('undo').onclick=()=>{if(pend){pend=null}else{M().pop()}sel=-1;$('note').classList.add('hide');done()};
 let arm=0;$('wipe').onclick=()=>{if(!arm){arm=1;$('wipe').textContent='Sûr ? Touche encore';setTimeout(()=>{arm=0;$('wipe').textContent='Tout effacer'},3000);return}S.marks[S.mkt]=[];sel=-1;$('note').classList.add('hide');arm=0;$('wipe').textContent='Tout effacer';done()};
 $('auto').onclick=()=>{S.auto=!S.auto;$('auto').classList.toggle('on',S.auto);save();drawP.req()};
+
+/* ---------- style (couleur, opacité, trait) et presets ---------- */
+function setSt(ch){const k=tool.split(':')[0];S.styles[k]={...curSt(),...ch};save();paintStyle()}
+function paintStyle(){const st=curSt();$('swatches').innerHTML=SW.map((c,i)=>`<button data-c="${i}" class="${(st.c||null)===c?'on':''}" style="background:${c||'conic-gradient(#2f6fdf 0 25%,#c0392b 0 50%,#3f9f4f 0 75%,#d0a020 0)'}" aria-label="${c?'Couleur '+c:'Couleur de l\'unité de temps'}"></button>`).join('');$('sOp').value=Math.round(st.o*100);$('sDash').value=st.d;$('sW').value=String(st.w)}
+$('swatches').onclick=e=>{const b=e.target.closest('[data-c]');if(b)setSt({c:SW[+b.dataset.c]})};
+$('sOp').oninput=e=>setSt({o:+e.target.value/100});$('sDash').onchange=e=>setSt({d:e.target.value});$('sW').onchange=e=>setSt({w:+e.target.value});
+function paintPresets(){$('presets').innerHTML=(S.presets||[]).map((p,i)=>`<button data-p="${i}"><span class="dot" style="background:${p.st.c||'#9aa39d'};opacity:${p.st.o}"></span> ${esc(p.nom)}</button>`).join('')+(S.presets?.length?'<button id="pDel" aria-label="Supprimer un preset">✕</button>':'')}
+let delMode=false;
+$('presets').onclick=e=>{if(e.target.closest('#pDel')){delMode=!delMode;toast(delMode?'Touche le preset à supprimer.':'Suppression annulée.');return}const b=e.target.closest('[data-p]');if(!b)return;const p=S.presets[+b.dataset.p];
+ if(delMode){S.presets.splice(+b.dataset.p,1);delMode=false;save();paintPresets();return}
+ tool=p.tool;pend=null;S.styles[p.tool.split(':')[0]]={...p.st};save();document.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x.dataset.t===tool));$('hint').textContent=HINT[tool.split(':')[0]];toolChanged();drawP.req()};
+$('sSave').onclick=()=>{if(!tool)return;const nom=prompt('Nom du preset (ex. BOS pointillé) :');if(!nom)return;S.presets=S.presets||[];S.presets.push({nom:nom.slice(0,30),tool,st:{...curSt()}});save();paintPresets();toast('Preset enregistré.')};
+// crayon : dessin à main levée
+function ptAt(e){const r=el.getBoundingClientRect(),x=e.clientX-r.left,yy=e.clientY-r.top,lg=chart.timeScale().coordinateToLogical(x),p=ser.coordinateToPrice(yy);if(lg===null||p===null||!V.length)return null;
+ const i=Math.max(0,Math.min(V.length-1,Math.floor(lg))),tf=S.tf*60;return[V[i].t+(lg-i)*tf,p]}
+let brush=null;
+el.addEventListener('pointerdown',e=>{if(tool!=='brush')return;const q=ptAt(e);if(!q)return;brush={k:'brush',pts:[q],tf:S.tf};pend=brush;el.setPointerCapture?.(e.pointerId);e.preventDefault()},true);
+el.addEventListener('pointermove',e=>{if(!brush)return;const q=ptAt(e);if(q){brush.pts.push(q);drawP.req()}e.preventDefault()},true);
+el.addEventListener('pointerup',()=>{if(!brush)return;if(brush.pts.length>1)M().push(brush);brush=null;pend=null;done()},true);
 
 /* ---------- évaluation d'un fibo : contexte, conditions, note, suite ---------- */
 const CONDS={htf:'Biais dans le sens (H4 en 15m/1h, jour en 4h)',bos:'BOS dans la jambe',ob:'OB dans 0,618-0,886',lq:'Le 1 a pris de la liquidité',propre:'Marché propre (efficience ≥ 0,3)',hache:'Marché haché (efficience < 0,3)'};
@@ -319,8 +357,8 @@ $('nadd').onclick=()=>{const nom=$('nname').value.trim();if(!nom||!newC.length)r
 
 /* ---------- export ---------- */
 $('copy').onclick=async()=>{const r=n=>+(+n).toPrecision(7),ut=m=>TF.find(x=>x[0]===m)?.[1]||m+'m';
- const data={structure:1,marche:S.mkt,heure:'Paris',marques:M().map(m=>({type:m.k==='pt'?'swing':m.k==='pos'?(m.d>0?'long':'short'):['ray','trend','arrow','mark','path'].includes(m.k)?{ray:'rayon',trend:'ligne',arrow:'flèche',mark:'repère',path:'chemin'}[m.k]:m.k==='bos'?m.lab:m.k==='fib'?'fibo':'OB',ut:ut(m.tf),
-  ...(m.k==='pos'?{entree:fmtP(m.t),prix:r(m.e),stop:m.sl!=null?r(m.sl):null,objectif:m.tp!=null?r(m.tp):null,resultat:posRes(m)?.r??null,setup:posSetup(m).ok}:m.k==='path'?{points:m.pts.map(([tt,pp])=>[fmtP(tt),r(pp)])}:m.k==='ray'||m.k==='mark'?{bougie:fmtP(m.t),prix:r(m.p)}:m.k==='trend'||m.k==='arrow'?{debut:fmtP(m.t),prix:r(m.p),fin:m.t2!=null?fmtP(m.t2):null,prix2:m.p2!=null?r(m.p2):null}:m.k==='fib'?{un:fmtP(m.t),prix1:r(m.p),zero:fmtP(m.t2),prix0:r(m.p2)}:m.k==='bos'?{swing:fmtP(m.t),prix:r(m.p),cassure:m.t2!=null?fmtP(m.t2):null}:m.k==='ob'?{debut:fmtP(m.t),fin:fmtP(m.t2),haut:r(Math.max(m.p,m.p2)),bas:r(Math.min(m.p,m.p2))}:{bougie:fmtP(m.t),prix:r(m.p),cote:m.hi?'haut':'bas'})}))};
+ const data={structure:1,marche:S.mkt,heure:'Paris',marques:M().map(m=>({type:m.k==='pt'?'swing':m.k==='pos'?(m.d>0?'long':'short'):['ray','trend','arrow','mark','path','brush','ellipse'].includes(m.k)?{ray:'rayon',trend:'ligne',arrow:'flèche',mark:'repère',path:'chemin',brush:'crayon',ellipse:'ovale'}[m.k]:m.k==='bos'?m.lab:m.k==='fib'?'fibo':'OB',ut:ut(m.tf),
+  ...(m.k==='pos'?{entree:fmtP(m.t),prix:r(m.e),stop:m.sl!=null?r(m.sl):null,objectif:m.tp!=null?r(m.tp):null,resultat:posRes(m)?.r??null,setup:posSetup(m).ok}:m.k==='path'||m.k==='brush'?{points:m.pts.map(([tt,pp])=>[fmtP(tt),r(pp)])}:m.k==='ray'||m.k==='mark'?{bougie:fmtP(m.t),prix:r(m.p)}:m.k==='trend'||m.k==='arrow'||m.k==='ellipse'?{debut:fmtP(m.t),prix:r(m.p),fin:m.t2!=null?fmtP(m.t2):null,prix2:m.p2!=null?r(m.p2):null}:m.k==='fib'?{un:fmtP(m.t),prix1:r(m.p),zero:fmtP(m.t2),prix0:r(m.p2)}:m.k==='bos'?{swing:fmtP(m.t),prix:r(m.p),cassure:m.t2!=null?fmtP(m.t2):null}:m.k==='ob'?{debut:fmtP(m.t),fin:fmtP(m.t2),haut:r(Math.max(m.p,m.p2)),bas:r(Math.min(m.p,m.p2))}:{bougie:fmtP(m.t),prix:r(m.p),cote:m.hi?'haut':'bas'})}))};
  data.setups=S.setups;data.fibos=M().filter(m=>m.k==='fib'&&m.t2!=null).map(m=>{const E=evalFib(m);return E?{un:fmtP(m.t),zero:fmtP(m.t2),conditions:Object.keys(E.F).filter(k=>E.F[k]),efficience:+E.er.toFixed(2),resultat:E.res}:null});
  const txt=JSON.stringify(data);$('out').value=txt;
  try{await navigator.clipboard.writeText(txt);toast('Copié ! Colle-le dans la conversation avec Claude.')}catch(e){$('out').classList.remove('hide');$('out').select();toast('Sélectionne le texte ci-dessous et copie-le.')}};
@@ -334,7 +372,7 @@ async function useMkt(f){S.mkt=f;H1B=null;for(const k in BC)delete BC[k];for(con
  if(!S.center||S.center<H1s||S.center>last)S.center=last-86400*20;await render(S.center);done();renderSetups()}
 $('mkt').innerHTML=MK.map(m=>`<option value="${m.f}">${m.n}</option>`).join('');$('mkt').value=S.mkt;
 $('mkt').onchange=e=>{S.center=0;useMkt(e.target.value)};
-$('auto').classList.toggle('on',S.auto);tfBtns();
+$('auto').classList.toggle('on',S.auto);tfBtns();if(!S.styles)S.styles={};if(!S.presets)S.presets=[];paintPresets();
 fetch('data/methode.json').then(r=>r.json()).then(j=>{METH=j;if(H1)renderSetups()}).catch(()=>{});
 useMkt(S.mkt);
 }
