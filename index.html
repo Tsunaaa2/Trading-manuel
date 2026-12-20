@@ -232,11 +232,13 @@ function legs(B,k){// structure façon Tsuna (lue sur ses graphiques) :
  // - CHoCH = clôture sous le point d'origine. Une mèche dessous qui referme au-dessus = prise de liquidité, pas un CHoCH.
  // (symétrique en baisse). ev.lq = les prises de liquidité.
  const n=B.length,ev=[],R=0.3;ev.lq=[];if(n<25)return ev;
+ let atr=0;for(let q=1;q<20&&q<n;q++)atr+=(B[q].h-B[q].l)/19;
  const P=4,isL=q=>{for(let j=q-P;j<=q+P;j++)if(B[j].l<B[q].l)return false;return true},isH=q=>{for(let j=q-P;j<=q+P;j++)if(B[j].h>B[q].h)return false;return true};
- const pivL=(a,b)=>{for(let q=b-P;q>=Math.max(a,P);q--)if(isL(q))return q;let m=a;for(let q=a;q<=b;q++)if(B[q].l<B[m].l)m=q;return m};
- const pivH=(a,b)=>{for(let q=b-P;q>=Math.max(a,P);q--)if(isH(q))return q;let m=a;for(let q=a;q<=b;q++)if(B[q].h>B[m].h)m=q;return m};
+ // origine = le dernier creux d'où part une vraie poussée (au moins 1,5 bougie moyenne jusqu'à la cassure)
+ const upTo=(q,b)=>{let m=-1e18;for(let j=q;j<=b;j++)m=Math.max(m,B[j].h);return m-B[q].l},dnTo=(q,b)=>{let m=1e18;for(let j=q;j<=b;j++)m=Math.min(m,B[j].l);return B[q].h-m};
+ const pivL=(a,b)=>{for(let q=b-P;q>=Math.max(a,P);q--)if(isL(q)&&upTo(q,b)>=1.5*atr)return q;let m=a;for(let q=a;q<=b;q++)if(B[q].l<B[m].l)m=q;return m};
+ const pivH=(a,b)=>{for(let q=b-P;q>=Math.max(a,P);q--)if(isH(q)&&dnTo(q,b)>=1.5*atr)return q;let m=a;for(let q=a;q<=b;q++)if(B[q].h>B[m].h)m=q;return m};
  let d=0,o=0,ix=0,cf=-1,lo=0,hi=0;for(let q=0;q<20;q++){if(B[q].l<B[lo].l)lo=q;if(B[q].h>B[hi].h)hi=q}
- let atr=0;for(let q=1;q<20;q++)atr+=(B[q].h-B[q].l)/19;
  for(let i=20;i<n;i++){const b=B[i];atr+=(b.h-b.l-atr)/14;// recul trop petit (< 1,5 bougie moyenne) = structure intermédiaire, elle se lit en LTF
   if(d===0){if(b.c>B[hi].h){o=pivL(hi,i);ev.push({d:1,kind:'BOS',piv:hi,lvl:B[hi].h,i,st:o});d=1;ix=i;cf=-1}
    else if(b.c<B[lo].l){o=pivH(lo,i);ev.push({d:-1,kind:'BOS',piv:lo,lvl:B[lo].l,i,st:o});d=-1;ix=i;cf=-1}
