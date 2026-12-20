@@ -14,7 +14,7 @@ Outils pour le trading manuel de Tsuna.
 ## Structure libre (`structure.html`)
 
 Graphique navigable sur tout l'historique (15m, 1h, 4h, 1D). Tu poses tes marques comme sur TradingView :
-gros swings verts / rouges, swings internes bleus, BOS / CHoCH, fibo (le 1 puis le 0), OB. « Structure auto »
+points de swing (couleur = unité de temps : 15m bleu, 1h rouge, 4h vert, 1D jaune), BOS / CHoCH, fibo (le 1 puis le 0), OB. « Structure auto »
 superpose la structure calculée (pivots 5 bougies, BOS à la clôture). Chaque fibo est évalué : conditions de chaque
 setup de « Mes setups » (biais, BOS, OB dans 0,618-0,886, liquidité, efficience de Kaufman), étoiles d'après
 l'historique de la méthode auto avec les mêmes conditions, et ce qui s'est passé ensuite (limite 0,786, stop derrière
