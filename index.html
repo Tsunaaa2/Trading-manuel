@@ -45,6 +45,21 @@ ol,ul{margin:0;padding-left:22px}li{margin:6px 0}
 .mute{color:var(--mute);font-size:14px}
 .next{border:1px dashed var(--line);border-radius:16px;padding:16px}
 #err{color:var(--dn)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl th{color:var(--mute);font-weight:600;font-size:13px}
+.tbl tr.me td{background:rgba(155,225,93,.07)}
+.exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px}
+.ex{border:1px solid var(--line);border-radius:12px;padding:10px}
+.ex svg{width:100%;height:auto;display:block}
+.ex .top{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tags span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--mute)}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute);margin:4px 0 10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+
 </style>
 </head>
 <body>
@@ -54,7 +69,7 @@ ol,ul{margin:0;padding-left:22px}li{margin:6px 0}
 <div id="app"><p class="mute">Chargement…</p></div>
 <div class="next">
 <b>Et ensuite ?</b>
-<p class="mute" style="margin:6px 0 0">La crypto tourne 24 h/24 : la session asiatique y compte peu. Le vrai test, ce sont les futures (NQ, ES, or). Envoie à Claude un export CSV de bougies 5 min et elles apparaissent ici. Pour tester TA façon de trader, utilise l'<a href="atelier.html" style="color:var(--acc)">atelier de replay</a>.</p>
+<p class="mute" style="margin:6px 0 0">La crypto tourne 24 h/24 : la session asiatique y compte peu. Le vrai test, ce sont les futures (NQ, ES, or). Elles arrivent ici dès que les données sont chargées. Pour tester TA façon de trader, utilise l'<a href="atelier.html" style="color:var(--acc)">atelier de replay</a>.</p>
 </div>
 </main>
 <script>
@@ -65,16 +80,58 @@ const pct=x=>x==null?'—':Math.round(x*100)+' %';
 const fR=x=>x==null?'—':(x>=0?'+':'−')+Math.abs(x).toFixed(2).replace('.',',')+' R';
 const dfr=d=>d.split('-').reverse().join('/');
 const ICON={ok:'✅',moyen:'🟡',ko:'❌'};
+const KIND={fade:'Retour dans la box',cont:'Cassure de la box'};
+const STOP={fade:{'serré':'derrière la mèche','normal':'mèche + 10 % de box','large':'mèche + 50 % de box'},
+ cont:{'serré':'25 % dans la box','normal':'milieu de la box','large':"autre côté de la box"}};
+const ST={H:'haussière',B:'baissière',R:'en range'};
+const hm=t=>new Date(t*1000).toLocaleString('fr-FR',{timeZone:'Europe/Paris',weekday:'short',hour:'2-digit',minute:'2-digit'});
+const col=(v,good)=>v==null?'':good?'good':'bad';
 let DATA=null,cur=0;
+
+/* Mini-graphique 1h : box, swings marqués HH/HL/LH/LL, entrée, stop, objectif, sortie */
+function chart(e){
+ const W=600,H=270,P={l:6,r:58,t:14,b:22},B=e.bars,n=B.length;
+ let lo=Math.min(...B.map(b=>b[3]),e.stop,e.obj),hi=Math.max(...B.map(b=>b[2]),e.stop,e.obj);
+ const pad=(hi-lo)*.06;lo-=pad;hi+=pad;
+ const cw=(W-P.l-P.r)/n,t0=B[0][0];
+ const X=t=>P.l+((t-t0)/3600+.5)*cw, Y=p=>P.t+(hi-p)/(hi-lo)*(H-P.t-P.b);
+ const dig=hi>1000?0:hi>10?2:4,fp=p=>p.toFixed(dig);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Exemple du ${esc(dfr(e.date))}">`;
+ const[bs,be,bh,bl]=e.box;
+ s+=`<rect x="${X(bs)-cw/2}" y="${Y(bh)}" width="${X(be)-X(bs)}" height="${Y(bl)-Y(bh)}" fill="rgba(120,160,255,.12)" stroke="rgba(120,160,255,.6)" stroke-dasharray="4 3"/>`;
+ s+=`<text x="${X(bs)-cw/2+3}" y="${Y(bh)-4}" fill="#8fb0ff" font-size="11">box</text>`;
+ B.forEach(b=>{const x=X(b[0]),up=b[4]>=b[1],c=up?'#9BE15D':'#ff4fa3';
+  s+=`<line x1="${x}" x2="${x}" y1="${Y(b[2])}" y2="${Y(b[3])}" stroke="${c}"/>`;
+  const y1=Y(Math.max(b[1],b[4])),y2=Y(Math.min(b[1],b[4]));
+  s+=`<rect x="${x-cw*.35}" y="${y1}" width="${cw*.7}" height="${Math.max(1,y2-y1)}" fill="${c}"/>`});
+ // swings façon marqueurs TradingView
+ let lh=null,ll=null;
+ e.swings.forEach(([t,p,k])=>{if(t<t0)return;const x=X(t);
+  let lab;if(k==='h'){lab=lh==null?'H':p>lh?'HH':'LH';lh=p}else{lab=ll==null?'L':p>ll?'HL':'LL';ll=p}
+  const up=k==='h',y=Y(p)+(up?-8:8),c=lab==='HH'||lab==='HL'?'#9BE15D':lab==='LH'||lab==='LL'?'#ff4fa3':'#9aa39d';
+  s+=`<circle cx="${x}" cy="${y}" r="3" fill="${c}"/><text x="${x}" y="${y+(up?-6:14)}" fill="${c}" font-size="10" font-weight="700" text-anchor="middle">${lab}</text>`});
+ const[te,pe]=e.entree,ts=e.sortie||B[n-1][0],xe=X(te),xs=X(ts);
+ const ln=(p,c,lab)=>`<line x1="${xe}" x2="${Math.max(xs,xe+20)}" y1="${Y(p)}" y2="${Y(p)}" stroke="${c}" stroke-width="1.5"/><text x="${W-P.r+4}" y="${Y(p)+4}" fill="${c}" font-size="11">${lab}</text>`;
+ s+=ln(e.obj,'#9BE15D','objectif')+ln(e.stop,'#ff4fa3','stop')+ln(pe,'#f2f4f1','entrée');
+ s+=`<path d="M${xe} ${Y(pe)+(e.sens>0?14:-14)} l-6 ${e.sens>0?8:-8} h12 z" fill="#f2f4f1"/>`;
+ s+=`<line x1="${xs}" x2="${xs}" y1="${P.t}" y2="${H-P.b}" stroke="#9aa39d" stroke-dasharray="2 3"/>`;
+ [0,Math.floor(n/2),n-1].forEach(i=>{s+=`<text x="${X(B[i][0])}" y="${H-6}" fill="#9aa39d" font-size="10" text-anchor="${i?i===n-1?'end':'middle':'start'}">${esc(hm(B[i][0]))}</text>`});
+ return s+'</svg>';
+}
+
 function render(){
- const m=DATA.marches[cur],c=DATA.cible,s=m.strategies.find(x=>x.code===m.retenue),R=s.recherche,V=s.verif||{};
- const ok=s.verdict;
+ const m=DATA.marches[cur],c=DATA.cible,s=m.retenue,R=s.recherche,V=s.verif||{},ok=s.verdict,nT=m.testees;
+ const rr=String(c.R).replace('.',',');
  const head=ok==='ok'?`✅ Stratégie à appliquer sur ${esc(m.nom)}`:ok==='moyen'?`🟡 Gagnante, mais loin de la cible`:`❌ Rien à trader sur ${esc(m.nom)}`;
- const why=ok==='ok'?`Elle gagne ${pct(R.wr)} des trades à ${String(c.R).replace('.',',')}R sur la recherche et ${pct(V.wr)} sur la dernière année, gardée de côté.`
-  :ok==='moyen'?`La meilleure des ${m.strategies.length} reste à peine positive sur la dernière année (${fR(V.avg)} par trade, ${pct(V.wr)} de gagnants). La cible est ${pct(c.wr)} à ${String(c.R).replace('.',',')}R. Ne mets pas d'argent dessus.`
-  :`Aucune des ${m.strategies.length} stratégies testées ne tient la cible (${pct(c.wr)} de gagnants à ${String(c.R).replace('.',',')}R). La meilleure sur ${m.du.slice(0,4)}-${m.coupure.slice(0,4)} perd sur la dernière année : ${fR(V.avg)} par trade. Ne la trade pas.`;
- const col=(v,good)=>v==null?'':good?'good':'bad';
+ const why=ok==='ok'?`Elle gagne ${pct(R.wr)} des trades à ${rr}R sur la recherche et ${pct(V.wr)} sur la dernière année, gardée de côté.`
+  :ok==='moyen'?`La meilleure des ${nT} variantes reste à peine positive sur la dernière année (${fR(V.avg)} par trade, ${pct(V.wr)} de gagnants). La cible est ${pct(c.wr)} à ${rr}R. Ne mets pas d'argent dessus.`
+  :`Aucune des ${nT} variantes testées ne tient. La meilleure sur la recherche fait ${fR(V.avg)} par trade sur la dernière année. Ne la trade pas.`;
  const o=m.observations;
+ const same=m.combos.filter(x=>x.kind===s.kind&&x.stop===s.stop);
+ const row=x=>`<tr class="${x.cond===s.cond?'me':''}"><td>${esc(x.cond_txt)}</td><td>${x.recherche?.n??0}</td><td class="${col(x.recherche?.avg,(x.recherche?.avg??0)>0)}">${fR(x.recherche?.avg)}</td><td class="${col(x.verif?.avg,(x.verif?.avg??0)>0)}">${fR(x.verif?.avg)}</td></tr>`;
+ const exs=(s.exemples||[]).map(e=>`<div class="ex"><div class="top"><span>${e.res>0?'✅ Gagné':'❌ Perdu'} · ${esc(dfr(e.date))}</span><span class="${e.res>0?'good':'bad'}">${fR(e.res)}</span></div>
+  ${chart(e)}
+  <div class="tags"><span>${e.sens>0?'Achat':'Vente'}</span><span>4h ${ST[e.s4]}</span><span>1h ${ST[e.s1]}</span><span>${esc(e.ev||'aucun BOS/CHoCH')}</span><span>${e.pd==='P'?'premium':'discount'}</span></div></div>`).join('');
  $('app').innerHTML=`
  <div class="verdict ${ok}"><div class="t">${head}</div><p>${why}</p></div>
  <div class="card">
@@ -87,11 +144,24 @@ function render(){
    <div class="h"></div><div class="h">Recherche<br>${m.du.slice(0,4)} → ${dfr(m.coupure)}</div><div class="h">Dernière année<br>gardée de côté</div>
    <div>Trades gagnants <span class="mute">(cible ${pct(c.wr)})</span></div><div class="v ${col(R.wr,R.wr>=c.wr)}">${pct(R.wr)}</div><div class="v ${col(V.wr,V.wr>=c.wr)}">${pct(V.wr)}</div>
    <div>Gain moyen par trade</div><div class="v ${col(R.avg,R.avg>0)}">${fR(R.avg)}</div><div class="v ${col(V.avg,V.avg>0)}">${fR(V.avg)}</div>
-   <div>Total</div><div class="v ${col(R.total,R.total>0)}">${fR(R.total).replace(',00','')}</div><div class="v ${col(V.total,V.total>0)}">${V.total==null?'—':fR(V.total)}</div>
+   <div>Total</div><div class="v ${col(R.total,R.total>0)}">${fR(R.total)}</div><div class="v ${col(V.total,V.total>0)}">${fR(V.total)}</div>
    <div>Nombre de trades</div><div class="v">${R.n}</div><div class="v">${V.n??'—'}</div>
    <div>Pire série de pertes</div><div class="v">${R.pertes_max}</div><div class="v">${V.pertes_max??'—'}</div>
   </div>
   <p class="mute">Environ ${String(R.par_mois).replace('.',',')} trades par mois. Sans frais ni spread : en réel, c'est un peu moins bien.</p>
+ </div>
+ <div class="card">
+  <h2>Des exemples, avec la structure</h2>
+  <p class="mute" style="margin:0 0 4px">Bougies 1h, la dernière année. Les points marquent les sommets et creux (HH, HL, LH, LL).</p>
+  <div class="legend"><span><i style="background:rgba(120,160,255,.5)"></i>box asiatique</span><span><i style="background:#f2f4f1"></i>entrée</span><span><i style="background:#ff4fa3"></i>stop</span><span><i style="background:#9BE15D"></i>objectif</span><span>pointillé gris = sortie</span></div>
+  <div class="exs">${exs||'<p class="mute">Pas d\'exemple.</p>'}</div>
+ </div>
+ <div class="card">
+  <h2>Ce que la structure change</h2>
+  <p class="mute" style="margin:0 0 6px">${esc(KIND[s.kind])}, stop ${esc(STOP[s.kind][s.stop])}. Gain moyen par trade selon la structure au moment de l'entrée.</p>
+  <table class="tbl"><thead><tr><th>Condition</th><th>Trades</th><th>Recherche</th><th>Dernière année</th></tr></thead><tbody>${same.map(row).join('')}</tbody></table>
+  <h3>Structure 4h le matin</h3>
+  <table class="tbl"><thead><tr><th>Structure 4h</th><th>Jours</th><th>Haut pris d'abord</th><th>Les 2 côtés pris</th></tr></thead><tbody>${m.structure.map(x=>`<tr><td>${esc(x.s4)}</td><td>${x.jours}</td><td>${pct(x.haut)}</td><td>${pct(x.autre)}</td></tr>`).join('')}</tbody></table>
  </div>
  <div class="card">
   <h2>Ce qu'on observe sur ${esc(m.nom)}</h2>
@@ -103,11 +173,10 @@ function render(){
   </div>
   <p class="mute">${o.jours} jours de bourse, du ${dfr(m.du)} au ${dfr(m.au)}.</p>
  </div>
- <div class="card">
-  <h2>Les ${m.strategies.length} stratégies testées</h2>
-  <p class="mute" style="margin:0 0 6px">Toutes à 1,5R, un trade par jour maximum. Celle du haut a été choisie sur la recherche seulement, puis jugée sur la dernière année.</p>
-  <div class="list">${m.strategies.map(x=>`<div><span class="ic">${ICON[x.verdict]}</span><span>${esc(x.titre)}${x.code===m.retenue?' <span class="mute">(la meilleure)</span>':''}<br><span class="mute">Gagnants : ${pct(x.recherche?.wr)} puis ${pct(x.verif?.wr)} · ${x.verif?.n??0} trades la dernière année</span></span><b class="${(x.verif?.avg??-1)>0?'good':'bad'}">${fR(x.verif?.avg)}</b></div>`).join('')}</div>
- </div>`;
+ <div class="card"><details><summary>Les ${nT} variantes testées</summary>
+  <p class="mute" style="margin:0 0 6px">2 entrées × 3 stops × 7 conditions, toutes à ${rr}R. La retenue est choisie sur la recherche seulement, puis jugée sur la dernière année.</p>
+  <div class="list">${[...m.combos].sort((a,b)=>(b.verif?.avg??-9)-(a.verif?.avg??-9)).map(x=>`<div><span class="ic">${ICON[x.verdict]}</span><span>${esc(KIND[x.kind])} · stop ${esc(STOP[x.kind][x.stop])}<br><span class="mute">${esc(x.cond_txt)} · ${x.verif?.n??0} trades la dernière année</span></span><b class="${(x.verif?.avg??-1)>0?'good':'bad'}">${fR(x.verif?.avg)}</b></div>`).join('')}</div>
+ </details></div>`;
  $('mk').innerHTML=DATA.marches.map((x,i)=>`<button class="${i===cur?'on':''}" data-i="${i}">${esc(x.nom)}</button>`).join('');
 }
 $('mk').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;render()};
