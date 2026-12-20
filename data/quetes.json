@@ -27,6 +27,15 @@
  ],
  "lecons": [
   {
+   "titre": "Pourquoi ton stop saute juste avant que ça parte",
+   "texte": [
+    "Le 1 de ton fibo est un sommet (ou un creux) que tout le monde voit. Beaucoup de stops sont posés juste derrière : c'est de la liquidité.",
+    "Le prix va souvent la chercher d'une mèche, puis repart dans ton sens. C'est ce qui t'est arrivé 3 fois d'affilée sur ETH.",
+    "Mais attention : sur 7 marchés depuis 2019, attendre cette mèche pour entrer ne gagne pas plus en moyenne (≈ 0R). Ça arrive souvent, pas toujours.",
+    "À tester dans tes quêtes : quand la mèche prend le 1 et referme en dessous, est-ce que TOI tu sais reconnaître les bonnes fois ? Pose une 2e position après la mèche et on comptera."
+   ]
+  },
+  {
    "titre": "Pourquoi le point d'origine compte",
    "texte": [
     "Ton fibo part du dernier high ou low qui a lancé la cassure, pas d'un swing plus ancien.",
