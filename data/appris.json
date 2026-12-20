@@ -34,6 +34,14 @@
    "ok": true
   },
   {
+   "t": "Un petit recul (moins d'une bougie et demie moyenne) est une structure intermédiaire : elle ne compte pas en 4h, elle se lit en LTF.",
+   "ok": true
+  },
+  {
+   "t": "Ta quête 1 (BTC nov.-déc. 2024) : l'Aide retrouve 6 de tes 7 cassures, avec 4 en trop. On affine avec les prochaines quêtes.",
+   "ok": false
+  },
+  {
    "t": "Ton stop et ton objectif exacts : à confirmer avec tes positions.",
    "ok": false
   },
