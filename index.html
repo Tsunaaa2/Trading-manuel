@@ -564,7 +564,7 @@ function applyCut(view){for(const k in BC)delete BC[k];AUTO=null;V=barsOf(S.tf);
  if(view)chart.timeScale().setVisibleLogicalRange({from:V.length-140,to:V.length+12});chart.timeScale().applyOptions({});drawP.req&&drawP.req();situ();renderPos();if(sel>=0)showNote()}
 function questUI(){const q=curAna()?.q;$('qbar').classList.toggle('hide',!q);$('day').classList.toggle('hide',!!(q&&!q.done));
  const left=QUETES.filter(x=>!(S.qdone||[]).includes(x.id));$('qInfo').textContent=left.length?`${left.length} quête${left.length>1?'s':''} préparée${left.length>1?'s':''} par Claude.`:'Sinon : un marché et une date au hasard.';
- if(!q)return;$('qStep').disabled=$('qPlay').disabled=!!q.done;$('qEnd').textContent=q.done?'Fermer':'Terminer';
+ if(!q)return;$('qStep').disabled=$('qPlay').disabled=!!q.done;$('qEnd').textContent=q.done?'Quête suivante ▸':'Terminer';
  if(q.done){const R=M().filter(m=>m.k==='pos').map(posRes).filter(r=>r&&r.r!=null);const tot=R.reduce((a,r)=>a+r.r,0);
   $('qtxt').textContent=`C'était le ${fmtP(q.cut0).slice(0,16).replace('T',' ')} (Paris) · ${R.length?`${R.length} position${R.length>1?'s':''} : ${tot>=0?'+':''}${tot.toFixed(1)}R`:'aucune position'}`}
  else $('qtxt').textContent=q.nom||'Quête'}
@@ -582,9 +582,8 @@ async function stepQ(n){const q=curAna()?.q;if(!q||q.done)return;const end=H1s+H
 $('qStep').onclick=()=>stepQ(1);
 $('qPlay').onclick=()=>{if(PLAY){clearInterval(PLAY);PLAY=null;$('qPlay').classList.remove('on');return}$('qPlay').classList.add('on');PLAY=setInterval(()=>stepQ(1),450)};
 $('qEnd').onclick=async()=>{const a=curAna(),q=a?.q;if(!q)return;if(PLAY){clearInterval(PLAY);PLAY=null;$('qPlay').classList.remove('on')}
- if(q.done){// fermer : retour à l'analyse 1
-  S.ana[S.mkt]=0;paintAna();syncCut();applyCut(true);questUI();save();done();return}
- q.done=true;const end=H1s+H1.length/4*3600;q.cut=Math.min(end,q.cut+86400*20);CUT=q.cut;save();applyCut(false);questUI();toast('Quête finie : la date est dévoilée. « Envoyer à Claude » pour que je la regarde.')};
+ if(q.done){nextQuest();return}
+ q.done=true;const end=H1s+H1.length/4*3600;q.cut=Math.min(end,q.cut+86400*20);CUT=q.cut;save();applyCut(false);questUI();toast('✅ Quête terminée. Clique « Envoyer à Claude » et colle-le dans le fil : j\'apprends de ta lecture.')};
 useMkt(S.mkt).then(()=>{if(CUT!=null)applyCut(true);questUI()});
 }
 </script>
