@@ -26,7 +26,11 @@ button.p{background:var(--acc);color:#121417;border-color:var(--acc)}
 button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px}
 .mute{color:var(--mute);font-size:14px}
-#chart{height:min(64vh,600px);min-height:320px;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:8px 0}
+#chart{height:min(64vh,600px);min-height:320px;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:4px 0 8px}
+.tv{display:flex;gap:1px;background:#1b1d21;border:1px solid var(--line);border-radius:10px;padding:3px;margin-top:6px;scrollbar-width:none}
+.tv button{min-width:0;min-height:42px;flex:1 1 0;max-width:52px;padding:0;border:0;background:none;color:#c9cfca;display:flex;align-items:center;justify-content:center;border-radius:8px}
+.tv button.on{background:#2a3a24;color:var(--acc)}
+.pos{list-style:none;padding:0;margin:6px 0 0}.pos li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:6px 0;border-bottom:1px solid var(--line)}
 .bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
 .sep{width:1px;height:28px;background:var(--line);margin:0 2px}
 #hint{min-height:22px;color:var(--acc);font-size:14px}
@@ -50,17 +54,22 @@ footer{max-width:1200px;margin:auto;padding:0 12px 20px;font-size:12px;color:var
 </div></header>
 <main>
 <div class="bar"><span id="tfs" class="row"></span><span class="sep"></span><button id="auto">Structure auto</button></div>
+<div class="tv" role="toolbar" aria-label="Outils de dessin"><button data-t="long" title="Position longue" aria-label="Position longue"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><text x="12" y="10" font-size="7" fill="currentColor" stroke="none" text-anchor="middle">L</text></svg></button><button data-t="short" title="Position courte" aria-label="Position courte"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><text x="12" y="16" font-size="7" fill="currentColor" stroke="none" text-anchor="middle">S</text></svg></button><button data-t="fib" title="Fibo" aria-label="Fibo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 10h18M3 14h18M3 19h18"/></svg></button><button data-t="ob" title="Rectangle (OB)" aria-label="Rectangle (OB)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14"/><circle cx="5" cy="5" r="1.5"/><circle cx="19" cy="19" r="1.5"/></svg></button><button data-t="path" title="Chemin" aria-label="Chemin"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 4 4-7 5 3"/></svg></button><button data-t="ray" title="Rayon horizontal" aria-label="Rayon horizontal"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="1.8"/><path d="M10 12h11"/></svg></button><button data-t="pt" title="Swing" aria-label="Swing"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg></button><button data-t="trend" title="Ligne de tendance" aria-label="Ligne de tendance"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="19" r="1.8"/><circle cx="19" cy="5" r="1.8"/><path d="M6.3 17.7L17.7 6.3"/></svg></button><button data-t="mark" title="Flèche de repère" aria-label="Flèche de repère"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 6 5-6"/></svg></button><button data-t="arrow" title="Flèche" aria-label="Flèche"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L19 5M11 5h8v8"/></svg></button></div>
 <div id="chart"></div>
 <div id="hint">Glisse pour naviguer, pince pour zoomer. Choisis un outil puis touche le graphique.</div>
 <div class="bar">
-<button data-t="pt">● Swing</button>
-<span class="sep"></span>
-<button data-t="bos:BOS">BOS</button><button data-t="bos:CHoCH">CHoCH</button><button data-t="fib">Fibo</button><button data-t="ob">OB</button>
+<button data-t="bos:BOS">BOS</button><button data-t="bos:CHoCH">CHoCH</button>
 <span class="sep"></span>
 <button id="undo" aria-label="Effacer la dernière marque">↶</button><button id="wipe">Tout effacer</button>
 </div>
 
 <div id="note" class="card hide"></div>
+
+<div class="card">
+<h2>Mes positions</h2>
+<p class="mute" style="margin:0">Chaque position Long / Short est jugée sur la suite du graphique (stop ou objectif) et rangée dans le setup du dernier fibo tracé dans le même sens.</p>
+<ul class="pos" id="poss"></ul>
+</div>
 
 <div class="card">
 <h2>Mes setups</h2>
@@ -89,6 +98,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const fR=x=>isFinite(x)?(x>=0?'+':'−')+Math.abs(x).toFixed(2).replace('.',',')+'R':'—';
 const pct=x=>isFinite(x)?Math.round(x*100)+' %':'—';
+const fp=x=>(+x.toPrecision(6)).toLocaleString('fr-FR');
 const toast=t=>{$('toast').textContent=t;$('toast').classList.remove('hide');clearTimeout(toast.h);toast.h=setTimeout(()=>$('toast').classList.add('hide'),3500)};
 const MK=[{f:'BTCUSDT',n:'Bitcoin'},{f:'ETHUSDT',n:'Ethereum'}];
 const TF=[[15,'15m'],[60,'1h'],[240,'4h'],[1440,'1D']];
@@ -170,7 +180,19 @@ class Draws{
     const col=e.d>0?'rgba(155,225,93,.8)':'rgba(255,79,163,.8)';dotted(xp,xi,y(e.lvl),col,e.kind);
     const sp=e.d>0?V[e.st].l:V[e.st].h;dot(xs,y(sp)+(e.d>0?10:-10),col,5)}}
   const all=[...M(),...(pend?[pend]:[])];
+  const line=(x1,y1,x2,y2,col,w=2,dash)=>{c.strokeStyle=col;c.lineWidth=w;if(dash)c.setLineDash(dash);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.setLineDash([]);c.lineWidth=1};
   all.forEach((m,n)=>{
+   const col=colOf(m);
+   if(m.k==='ray'){const x=xOf(m.t),yy=y(m.p);if(x===null||yy===null)return;dot(x,yy,col,3);line(x,yy,ms.width,yy,col,1.5)}
+   if(m.k==='mark'){const x=xOf(m.t),yy=y(m.p);if(x===null||yy===null)return;const s=m.hi?-1:1,y0=yy+s*8;c.fillStyle=col;c.beginPath();c.moveTo(x,y0);c.lineTo(x-7,y0+s*10);c.lineTo(x-2.5,y0+s*10);c.lineTo(x-2.5,y0+s*20);c.lineTo(x+2.5,y0+s*20);c.lineTo(x+2.5,y0+s*10);c.lineTo(x+7,y0+s*10);c.closePath();c.fill()}
+   if((m.k==='trend'||m.k==='arrow')){const x1=xOf(m.t),y1=y(m.p);if(x1===null||y1===null)return;if(m.t2==null){dot(x1,y1,col,3);return}const x2=xOf(m.t2),y2=y(m.p2);if(x2===null||y2===null)return;line(x1,y1,x2,y2,col);
+    if(m.k==='arrow'){const a=Math.atan2(y2-y1,x2-x1);c.fillStyle=col;c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-11*Math.cos(a-.45),y2-11*Math.sin(a-.45));c.lineTo(x2-11*Math.cos(a+.45),y2-11*Math.sin(a+.45));c.closePath();c.fill()}}
+   if(m.k==='path'){const P=m.pts.map(([tt,pp])=>[xOf(tt),y(pp)]).filter(q=>q[0]!==null&&q[1]!==null);c.strokeStyle=col;c.lineWidth=2;c.beginPath();P.forEach(([x,yy],i)=>i?c.lineTo(x,yy):c.moveTo(x,yy));c.stroke();c.lineWidth=1;P.forEach(([x,yy])=>dot(x,yy,col,3))}
+   if(m.k==='pos'){const x1=xOf(m.t),ye=y(m.e);if(x1===null||ye===null)return;const R=posRes(m);const x2=Math.min(ms.width,R&&R.tx!=null?Math.max(xOf(R.tx)??x1+60,x1+40):x1+90);
+    if(m.sl!=null){const ys=y(m.sl);c.fillStyle='rgba(239,83,80,.22)';c.fillRect(x1,Math.min(ye,ys),x2-x1,Math.abs(ys-ye))}
+    if(m.tp!=null){const yt=y(m.tp);c.fillStyle='rgba(38,166,154,.22)';c.fillRect(x1,Math.min(ye,yt),x2-x1,Math.abs(yt-ye))}
+    line(x1,ye,x2,ye,'#c9cfca',1.5);
+    if(m.tp!=null&&m.sl!=null){const rr=Math.abs(m.tp-m.e)/Math.abs(m.e-m.sl);c.font='600 11px Inter';c.textAlign='left';c.fillStyle='#f2f4f1';c.fillText(`${m.d>0?'Long':'Short'} ${rr.toFixed(2).replace('.',',')}R${R&&R.r!=null?(R.r>0?' ✅ ':' ❌ ')+fR(R.r):''}`,x1+3,ye+(m.d>0?14:-6))}}
    if(m.k==='pt'){const x=xOf(m.t),yy=y(m.p);if(x===null||yy===null)return;const r=m.tf>=1440?10:m.tf>=240?9:m.tf>=60?7:5;dot(x,yy+(m.hi?-r-4:r+4),colOf(m),r)}
    if(m.k==='bos'&&m.t2!=null){const x1=xOf(m.t),x2=xOf(m.t2);if(x1===null||x2===null)return;dotted(x1,x2,y(m.p),colOf(m),m.lab)}
    if(m.k==='bos'&&m.t2==null){const x=xOf(m.t);if(x!==null)dot(x,y(m.p),'#f2f4f1',4)}
@@ -187,8 +209,8 @@ class Draws{
 const drawP=new Draws();ser.attachPrimitive(drawP);
 
 /* ---------- outils ---------- */
-const HINT={pt:'Touche la mèche : le point se colle au plus haut ou au plus bas. Sa couleur suit l\'unité de temps.',bos:'Touche le swing cassé, puis la bougie qui clôture au-delà.',fib:'Touche le 1 (départ de la jambe), puis le 0 (l\'extrême).',ob:'Touche un coin de l\'OB, puis le coin opposé.'};
-document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tool=tool===b.dataset.t?null:b.dataset.t;pend=null;document.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x.dataset.t===tool));$('hint').textContent=tool?HINT[tool.split(':')[0]]:'Glisse pour naviguer, pince pour zoomer.';drawP.req()});
+const HINT={long:'Position longue : touche l\'entrée, puis le stop, puis l\'objectif.',short:'Position courte : touche l\'entrée, puis le stop, puis l\'objectif.',path:'Chemin : touche chaque point, puis retouche le bouton Chemin pour finir.',ray:'Rayon : touche le niveau (il se colle à la mèche).',trend:'Ligne : touche le départ, puis l\'arrivée.',arrow:'Flèche : touche le départ, puis la pointe.',mark:'Repère : touche au-dessus ou en dessous d\'une bougie.',pt:'Touche la mèche : le point se colle au plus haut ou au plus bas. Sa couleur suit l\'unité de temps.',bos:'Touche le swing cassé, puis la bougie qui clôture au-delà.',fib:'Touche le 1 (départ de la jambe), puis le 0 (l\'extrême).',ob:'Touche un coin de l\'OB, puis le coin opposé.'};
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{if(pend&&pend.k==='path'&&pend.pts.length>=2){M().push(pend);pend=null;done()}tool=tool===b.dataset.t?null:b.dataset.t;pend=null;document.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x.dataset.t===tool));$('hint').textContent=tool?HINT[tool.split(':')[0]]:'Glisse pour naviguer, pince pour zoomer.';drawP.req()});
 function snap(param){// clic -> bougie la plus proche, prix collé au plus haut / plus bas
  const lg=chart.timeScale().coordinateToLogical(param.point.x),p=ser.coordinateToPrice(param.point.y);if(lg===null||p===null||!V.length)return null;
  const i=Math.max(0,Math.min(V.length-1,Math.round(lg))),b=V[i],hi=p>(b.h+b.l)/2;return{t:b.t,raw:p,p:hi?b.h:b.l,hi,i}}
@@ -204,6 +226,15 @@ function onTap(param){
   if(best>=0){sel=best;showNote();drawP.req()}return}
  const [k,v]=tool.split(':');
  if(k==='pt'){M().push({k:'pt',t:s.t,p:s.p,hi:s.hi,tf:S.tf});return done()}
+ if(k==='ray'){M().push({k:'ray',t:s.t,p:s.p,tf:S.tf});return done()}
+ if(k==='mark'){M().push({k:'mark',t:s.t,p:s.p,hi:s.hi,tf:S.tf});return done()}
+ if(k==='path'){if(!pend)pend={k:'path',pts:[],tf:S.tf};pend.pts.push([s.t,s.raw]);$('hint').textContent=`${pend.pts.length} point(s). Retouche le bouton Chemin pour finir.`;drawP.req();return}
+ if(k==='trend'||k==='arrow'){if(!pend){pend={k,t:s.t,p:s.raw,tf:S.tf};$('hint').textContent=k==='arrow'?'Touche la pointe.':'Touche l\'arrivée.';drawP.req();return}
+  pend.t2=s.t;pend.p2=s.raw;M().push(pend);pend=null;return done()}
+ if(k==='long'||k==='short'){const d=k==='long'?1:-1;
+  if(!pend){pend={k:'pos',d,t:s.t,e:s.raw,tf:S.tf};$('hint').textContent=`Entrée ${fp(s.raw)}. Touche le stop (${d>0?'en dessous':'au-dessus'}).`;drawP.req();return}
+  if(pend.sl==null){if(d*(pend.e-s.raw)<=0)return toast(`Le stop doit être ${d>0?'sous':'au-dessus de'} l'entrée.`);pend.sl=s.raw;$('hint').textContent='Touche l\'objectif.';drawP.req();return}
+  if(d*(s.raw-pend.e)<=0)return toast(`L'objectif doit être ${d>0?'au-dessus de':'sous'} l'entrée.`);pend.tp=s.raw;M().push(pend);pend=null;return done()}
  if(!pend){pend=k==='bos'?{k,lab:v,t:s.t,p:s.p,tf:S.tf}:k==='fib'?{k,t:s.t,p:s.p,tf:S.tf}:{k,t:s.t,p:s.raw,tf:S.tf};$('hint').textContent=k==='bos'?'Touche la bougie qui casse.':k==='fib'?'Touche le 0 (l\'extrême de la jambe).':'Touche le coin opposé.';drawP.req();return}
  if(k==='bos')pend.t2=Math.max(s.t,pend.t+1);
  if(k==='fib'){pend.t2=s.t;pend.p2=s.p;if(pend.t2<pend.t){toast('Le 0 doit venir après le 1.');return}}
@@ -264,12 +295,22 @@ function showNote(){
  $('note').classList.remove('hide');renderSetups();
 }
 
+/* ---------- positions : résultat et setup ---------- */
+function posRes(m){if(m.tp==null||m.sl==null)return null;const Bv=barsFor(m.tf||S.tf);let a=0,b=Bv.length;while(a<b){const q=(a+b)>>1;if(Bv[q].t<=m.t)a=q+1;else b=q}
+ const rr=Math.abs(m.tp-m.e)/Math.abs(m.e-m.sl);for(let q=a;q<Bv.length;q++){const k=Bv[q],hs=m.d>0?k.l<=m.sl:k.h>=m.sl,ht=m.d>0?k.h>=m.tp:k.l<=m.tp;if(hs)return{r:-1,tx:k.t,rr};if(ht)return{r:rr,tx:k.t,rr}}return{r:null,tx:null,rr}}
+function posSetup(m){// le dernier fibo dans le même sens, terminé avant l'entrée
+ const f=M().filter(x=>x.k==='fib'&&x.t2!=null&&x.t2<=m.t&&(x.p2>x.p?1:-1)===m.d).sort((a,b)=>b.t2-a.t2)[0];if(!f)return{E:null,ok:[]};const E=evalFib(f);if(!E)return{E:null,ok:[]};
+ return{E,ok:S.setups.filter(s=>s.c.every(k=>E.F[k])).map(s=>s.nom)}}
+function renderPos(){const P=M().filter(m=>m.k==='pos'&&m.tp!=null);if(!P.length){$('poss').innerHTML='<li class="mute">Pas encore de position. Utilise les outils Long et Short.</li>';return}
+ const done=P.map(m=>({m,R:posRes(m),S:posSetup(m)}));const fin=done.filter(x=>x.R&&x.R.r!=null),n=fin.length,w=fin.filter(x=>x.R.r>0).length,avg=n?fin.reduce((a,x)=>a+x.R.r,0)/n:NaN;
+ $('poss').innerHTML=`<li><span><b>${P.length} position${P.length>1?'s':''}</b> · ${n} terminée${n>1?'s':''} · ${pct(w/n)} gagnantes · ${fR(avg)} en moyenne</span><span></span></li>`+[...done].reverse().map(x=>`<li><span>${x.m.d>0?'Long':'Short'} · ${fmtP(x.m.t)} · ${TF.find(q=>q[0]===x.m.tf)?.[1]||''}<br><span class="mute">${x.S.ok.length?'Setup : '+esc(x.S.ok.join(', ')):x.S.E?'Aucun setup complet':'Pas de fibo avant'}</span></span><b class="${x.R&&x.R.r!=null?(x.R.r>0?'good':'bad'):''}">${x.R&&x.R.r!=null?fR(x.R.r):'en cours'}</b></li>`).join('')}
+
 /* ---------- mes setups ---------- */
 function renderSetups(){
- const fibs=M().filter(m=>m.k==='fib'&&m.t2!=null).map(m=>({m,E:evalFib(m)})).filter(x=>x.E);
- $('setups').innerHTML=S.setups.map((s,i)=>{const mine=fibs.filter(x=>s.c.every(k=>x.E.F[k])&&x.E.res!==null),n=mine.length,w=mine.filter(x=>x.E.res>0).length,avg=n?mine.reduce((a,x)=>a+x.E.res,0)/n:NaN;
+ renderPos();
+ $('setups').innerHTML=S.setups.map((s,i)=>{const mine=M().filter(m=>m.k==='pos'&&m.tp!=null).map(m=>({m,R:posRes(m),S:posSetup(m)})).filter(x=>x.R&&x.R.r!=null&&x.S.ok.includes(s.nom)),n=mine.length,w=mine.filter(x=>x.R.r>0).length,avg=n?mine.reduce((a,x)=>a+x.R.r,0)/n:NaN;
   const h=hist(null,s.c,'1h'),h4=hist(null,s.c,'4h');
-  return`<li><span><b>${esc(s.nom)}</b> <span style="color:var(--warn);white-space:nowrap">${starTxt(stars(h4))}</span><br><span class="mute">${s.c.map(k=>esc(CONDS[k])).join(' + ')}<br>Tes setups tracés : ${n?`${n}, ${pct(w/n)} gagnants, ${fR(avg)} en moyenne`:'aucun terminé'}</span></span><button data-del="${i}" aria-label="Supprimer ce setup">✕</button></li>`}).join('');
+  return`<li><span><b>${esc(s.nom)}</b> <span style="color:var(--warn);white-space:nowrap">${starTxt(stars(h4))}</span><br><span class="mute">${s.c.map(k=>esc(CONDS[k])).join(' + ')}<br>Tes positions : ${n?`${n}, ${pct(w/n)} gagnantes, ${fR(avg)} en moyenne`:'aucune terminée'}</span></span><button data-del="${i}" aria-label="Supprimer ce setup">✕</button></li>`}).join('');
 }
 $('setups').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;S.setups.splice(+b.dataset.del,1);save();renderSetups();if(sel>=0)showNote()};
 let newC=[];$('ncond').innerHTML=Object.entries(CONDS).map(([k,l])=>`<button data-c="${k}">${esc(l)}</button>`).join('');
@@ -278,8 +319,8 @@ $('nadd').onclick=()=>{const nom=$('nname').value.trim();if(!nom||!newC.length)r
 
 /* ---------- export ---------- */
 $('copy').onclick=async()=>{const r=n=>+(+n).toPrecision(7),ut=m=>TF.find(x=>x[0]===m)?.[1]||m+'m';
- const data={structure:1,marche:S.mkt,heure:'Paris',marques:M().map(m=>({type:m.k==='pt'?'swing':m.k==='bos'?m.lab:m.k==='fib'?'fibo':'OB',ut:ut(m.tf),
-  ...(m.k==='fib'?{un:fmtP(m.t),prix1:r(m.p),zero:fmtP(m.t2),prix0:r(m.p2)}:m.k==='bos'?{swing:fmtP(m.t),prix:r(m.p),cassure:m.t2!=null?fmtP(m.t2):null}:m.k==='ob'?{debut:fmtP(m.t),fin:fmtP(m.t2),haut:r(Math.max(m.p,m.p2)),bas:r(Math.min(m.p,m.p2))}:{bougie:fmtP(m.t),prix:r(m.p),cote:m.hi?'haut':'bas'})}))};
+ const data={structure:1,marche:S.mkt,heure:'Paris',marques:M().map(m=>({type:m.k==='pt'?'swing':m.k==='pos'?(m.d>0?'long':'short'):['ray','trend','arrow','mark','path'].includes(m.k)?{ray:'rayon',trend:'ligne',arrow:'flèche',mark:'repère',path:'chemin'}[m.k]:m.k==='bos'?m.lab:m.k==='fib'?'fibo':'OB',ut:ut(m.tf),
+  ...(m.k==='pos'?{entree:fmtP(m.t),prix:r(m.e),stop:m.sl!=null?r(m.sl):null,objectif:m.tp!=null?r(m.tp):null,resultat:posRes(m)?.r??null,setup:posSetup(m).ok}:m.k==='path'?{points:m.pts.map(([tt,pp])=>[fmtP(tt),r(pp)])}:m.k==='ray'||m.k==='mark'?{bougie:fmtP(m.t),prix:r(m.p)}:m.k==='trend'||m.k==='arrow'?{debut:fmtP(m.t),prix:r(m.p),fin:m.t2!=null?fmtP(m.t2):null,prix2:m.p2!=null?r(m.p2):null}:m.k==='fib'?{un:fmtP(m.t),prix1:r(m.p),zero:fmtP(m.t2),prix0:r(m.p2)}:m.k==='bos'?{swing:fmtP(m.t),prix:r(m.p),cassure:m.t2!=null?fmtP(m.t2):null}:m.k==='ob'?{debut:fmtP(m.t),fin:fmtP(m.t2),haut:r(Math.max(m.p,m.p2)),bas:r(Math.min(m.p,m.p2))}:{bougie:fmtP(m.t),prix:r(m.p),cote:m.hi?'haut':'bas'})}))};
  data.setups=S.setups;data.fibos=M().filter(m=>m.k==='fib'&&m.t2!=null).map(m=>{const E=evalFib(m);return E?{un:fmtP(m.t),zero:fmtP(m.t2),conditions:Object.keys(E.F).filter(k=>E.F[k]),efficience:+E.er.toFixed(2),resultat:E.res}:null});
  const txt=JSON.stringify(data);$('out').value=txt;
  try{await navigator.clipboard.writeText(txt);toast('Copié ! Colle-le dans la conversation avec Claude.')}catch(e){$('out').classList.remove('hide');$('out').select();toast('Sélectionne le texte ci-dessous et copie-le.')}};
