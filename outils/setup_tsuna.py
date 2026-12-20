@@ -1,5 +1,7 @@
 """Le setup de Tsuna, en automatique :
-- Structure 4h (gros swings k=5, BOS à la clôture). La jambe du BOS donne le fibo : 1 = départ, 0 = extrême.
+- Structure 4h façon Tsuna (même règle que legs() dans index.html) : haut validé après un recul d'au moins 30 % de la
+  jambe et 1,5 ATR ; BOS = clôture au-delà ; départ (le 1) = dernier creux pivot (±4 bougies) d'où part une poussée
+  d'au moins 1,5 ATR ; CHoCH = clôture au-delà du départ. La jambe du BOS donne le fibo : 1 = départ, 0 = extrême.
 - Premium / discount coupés à 0,5. Golden zone = 0,618-0,786 ; silver zone = 0,786-0,886.
 - OB : dernière bougie 1h de sens opposé dans la jambe, suivie d'une bougie qui clôture au-delà de son extrême
   (déplacement), dont le corps touche la golden zone. Zone d'attente = le haut/bas de l'OB.
@@ -14,9 +16,51 @@ import sys, json, glob, os
 import numpy as np
 sys.path.insert(0, "outils")
 from strategie import load, resample
-from structure_tsuna import legs, htf_dir, dir_at, stats
+from structure_tsuna import htf_dir, dir_at, stats
 
 GOLD, SILV = (0.618, 0.786), (0.786, 0.886)
+ALGO = dict(recul=0.3, reculMin=1.5, pivot=4, poussee=1.5)  # = ALGO_DEF de index.html
+
+def legs(t4, B4, k=None, p=ALGO):
+    """Structure façon Tsuna. Renvoie (t_confirmation, sens, i_départ, i_cassure, type), état connu à la clôture."""
+    O, H, L, C = B4.T.astype(float); n = len(C); out = []; dt = 14400
+    if n < 25: return out
+    R, A, P, Pu = p["recul"], p["reculMin"], p["pivot"], p["poussee"]
+    atr = float(np.mean(H[1:20] - L[1:20]))
+    isL = lambda q: q >= P and L[q] <= L[q - P:q + P + 1].min()
+    isH = lambda q: q >= P and H[q] >= H[q - P:q + P + 1].max()
+    def pivL(a, b):
+        for q in range(b - P, max(a, P) - 1, -1):
+            if isL(q) and H[q:b + 1].max() - L[q] >= Pu * atr: return q
+        return a + int(np.argmin(L[a:b + 1]))
+    def pivH(a, b):
+        for q in range(b - P, max(a, P) - 1, -1):
+            if isH(q) and H[q] - L[q:b + 1].min() >= Pu * atr: return q
+        return a + int(np.argmax(H[a:b + 1]))
+    d = 0; o = ix = 0; cf = -1; lo = int(np.argmin(L[:20])); hi = int(np.argmax(H[:20]))
+    for i in range(20, n):
+        atr += (H[i] - L[i] - atr) / 14
+        def push(dd, st, kind): out.append((int(t4[i]) + dt, dd, st, i, kind))
+        if d == 0:
+            if C[i] > H[hi]: o = pivL(hi, i); push(1, o, "BOS"); d = 1; ix = i; cf = -1
+            elif C[i] < L[lo]: o = pivH(lo, i); push(-1, o, "BOS"); d = -1; ix = i; cf = -1
+            else:
+                if H[i] > H[hi]: hi = i
+                if L[i] < L[lo]: lo = i
+            continue
+        if d == 1:
+            if C[i] < L[o]: s = pivH(o, i); push(-1, s, "CHoCH"); d = -1; o = s; ix = i; cf = -1; continue
+            if cf < 0:
+                if H[i] >= H[ix]: ix = i
+                elif H[ix] - L[i] >= max(R * (H[ix] - L[o]), A * atr): cf = ix
+            elif C[i] > H[cf]: s = pivL(cf, i); push(1, s, "BOS"); o = s; ix = i; cf = -1
+        else:
+            if C[i] > H[o]: s = pivL(o, i); push(1, s, "CHoCH"); d = 1; o = s; ix = i; cf = -1; continue
+            if cf < 0:
+                if L[i] <= L[ix]: ix = i
+                elif H[i] - L[ix] >= max(R * (H[o] - L[ix]), A * atr): cf = ix
+            elif C[i] < L[cf]: s = pivH(cf, i); push(-1, s, "BOS"); o = s; ix = i; cf = -1
+    return out
 
 def find_ob(t1, B1, t_one, t_bos, one, zero, d):
     """OB 1h dans la jambe, corps dans la golden zone, suivi d'un déplacement."""

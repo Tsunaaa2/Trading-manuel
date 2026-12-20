@@ -164,7 +164,7 @@ const fR=x=>isFinite(x)?(x>=0?'+':'−')+Math.abs(x).toFixed(2).replace('.',',')
 const pct=x=>isFinite(x)?Math.round(x*100)+' %':'—';
 const fp=x=>(+x.toPrecision(6)).toLocaleString('fr-FR');
 const toast=t=>{$('toast').textContent=t;$('toast').classList.remove('hide');clearTimeout(toast.h);toast.h=setTimeout(()=>$('toast').classList.add('hide'),3500)};
-const MK=[{f:'BTCUSDT',n:'Bitcoin'},{f:'ETHUSDT',n:'Ethereum'}];
+const MK=[{f:'US100',n:'Nasdaq 100'},{f:'US500',n:'S&P 500'},{f:'XAUUSD',n:'Or'},{f:'EURUSD',n:'EUR/USD'},{f:'GBPUSD',n:'GBP/USD'},{f:'BTCUSDT',n:'Bitcoin'},{f:'ETHUSDT',n:'Ethereum'}];
 const TF=[[15,'15m'],[60,'1h'],[240,'4h'],[1440,'1D']];
 const HTF={15:240,60:240,240:1440,1440:10080};
 const FIB=[[0,'0'],[.5,'0,5'],[.618,'0,618'],[.71,'0,71'],[.786,'0,786'],[.886,'0,886'],[1,'1']];
@@ -555,7 +555,7 @@ $('tfs').innerHTML=TF.map(([m,l])=>`<button data-m="${m}"><span class="dot" styl
 const tfBtns=()=>$('tfs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.m===S.tf));
 $('tfs').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const c=S.center;S.tf=+b.dataset.m;tfBtns();save();await render(c);if(sel>=0)showNote()};
 $('day').onchange=e=>{if(e.target.value){const t=Date.UTC(+e.target.value.slice(0,4),+e.target.value.slice(5,7)-1,+e.target.value.slice(8,10),12)/1000;S.center=t;render(t)}};
-async function useMkt(f){S.mkt=f;syncCut();H1B=null;for(const k in BC)delete BC[k];for(const k in HD)delete HD[k];for(const k in AEV)delete AEV[k];sel=-1;hideNote();await loadH1();const last=H1s+(H1.length/4-1)*3600;
+async function useMkt(f){S.mkt=f;syncCut();H1B=null;for(const k in BC)delete BC[k];for(const k in HD)delete HD[k];for(const k in AEV)delete AEV[k];sel=-1;hideNote();await loadH1();{let px=0;for(let k=H1.length-4;k>=0;k-=4)if(H1[k]===H1[k]){px=H1[k];break}const pr=px<20?5:2;ser.applyOptions({priceFormat:{type:'price',precision:pr,minMove:10**-pr}})}const last=H1s+(H1.length/4-1)*3600;
  if(!S.center||S.center<H1s||S.center>last)S.center=last-86400*20;await render(S.center);paintAna();done();renderSetups()}
 $('mkt').innerHTML=MK.map(m=>`<option value="${m.f}">${m.n}</option>`).join('');$('mkt').value=S.mkt;
 $('mkt').onchange=e=>{S.center=0;useMkt(e.target.value)};

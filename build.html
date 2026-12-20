@@ -60,7 +60,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const fR=x=>isFinite(x)?(x>=0?'+':'−')+Math.abs(x).toFixed(2).replace('.',',')+'R':'—';
 const pct=x=>isFinite(x)?Math.round(x*100)+' %':'—';
-const NOM={BTCUSDT:'Bitcoin',ETHUSDT:'Ethereum',US100:'Nasdaq',US500:'S&P 500',XAUUSD:'Or'};
+const NOM={BTCUSDT:'Bitcoin',ETHUSDT:'Ethereum',US100:'Nasdaq 100',US500:'S&P 500',XAUUSD:'Or',EURUSD:'EUR/USD',GBPUSD:'GBP/USD'};
 const starsOf=(R,V)=>{const n=R.n+(V.n||0);if(n<20)return null;const all=(R.avg*R.n+(V.avg||0)*(V.n||0))/n;let s=all<0?1:all<.1?2:all<.2?3:all<.35?4:5;if(V.n&&(R.avg>0)!==(V.avg>0))s=Math.min(s,2);return s};
 const st=s=>s?'★'.repeat(s)+'☆'.repeat(5-s):'—';
 fetch('data/setup.json').then(r=>r.json()).then(j=>{

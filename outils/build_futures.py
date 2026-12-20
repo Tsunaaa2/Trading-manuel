@@ -6,6 +6,9 @@ src, sym = sys.argv[1:3]
 out = f"data/atelier/{sym}"; os.makedirs(out, exist_ok=True)
 df = pd.read_csv(src, compression="gzip")
 df.columns = [c.lower() for c in df.columns]
+# Dukascopy remplit les heures de marché fermé par des bougies plates au même prix : on les retire
+flat = (df.open == df.high) & (df.high == df.low) & (df.low == df.close) & (df.close == df.close.shift())
+df = df[~flat]
 t = df["timestamp"].astype("int64").values // 1000
 X = df[["open", "high", "low", "close"]].values.astype("<f4")
 d = pd.to_datetime(t, unit="s", utc=True)
