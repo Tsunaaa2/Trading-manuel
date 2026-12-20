@@ -451,7 +451,7 @@ function effi(B,i,n=20){const a=Math.max(0,i-n);let s=0;for(let q=a+1;q<=i;q++)s
 const AEV={};
 const GOLD=[.618,.786],SILV=[.786,.886];
 let LTF=null,LTFn=-1;
-function ltfBars(){const n=Object.keys(M5).length;if(LTF&&LTFn===n)return LTF;LTFn=n;const save=S.tf;LTF=barsOf(15);return LTF}
+function ltfBars(){const n=Object.keys(M5).length+'|'+CUT;if(LTF&&LTFn===n)return LTF;LTFn=n;LTF=barsOf(15);return LTF}
 async function ensureLtf(m){const ym=ymOf(m.t2);for(const x of [ym,addM(ym,1)])await loadM5(x)}
 function autoOB(m,d){// OB 1h dans la jambe : bougie opposée suivie d'un déplacement, corps dans la golden zone
  const B=barsFor(60),leg=m.p2-m.p,g=[m.p2-GOLD[0]*leg,m.p2-GOLD[1]*leg].sort((a,b)=>a-b);let best=null;
@@ -460,9 +460,11 @@ function autoOB(m,d){// OB 1h dans la jambe : bougie opposée suivie d'un dépla
  return best}
 function ltfConf(m,d,ob){// entrée dans l'OB puis CHoCH 15 min ou pin bar + englobante ; même règle que outils/setup_tsuna.py
  const Q=ltfBars();if(!Q.length)return{txt:'Données 15 min en chargement…'};const edge=d>0?ob.h:ob.l,far=d>0?ob.l:ob.h,hob=ob.h-ob.l;
- let a=0,b=Q.length;while(a<b){const q=(a+b)>>1;if(Q[q].t<m.t2)a=q+1;else b=q}
+ // départ = la bougie qui a fait le 0 (entre le 1 et le 0 tracés), même si le 0 a été posé plus à droite
+ let a=0,b=Q.length;while(a<b){const q=(a+b)>>1;if(Q[q].t<m.t)a=q+1;else b=q}
+ {const tol=0.02*Math.abs(m.p2-m.p);for(let q=a;q<Q.length&&Q[q].t<=m.t2;q++)if(d>0?Q[q].h>=m.p2-tol:Q[q].l<=m.p2+tol){a=q;break}}
  let inside=-1,ext=null,piv=[],pin=-9,zero=m.p2;
- for(let j=a+1;j<Q.length&&Q[j].t<m.t2+10*86400;j++){const k=Q[j];
+ for(let j=a+1;j<Q.length&&Q[j].t<Q[a].t+10*86400;j++){const k=Q[j];
   if(d>0?k.l<=m.p:k.h>=m.p)return{txt:'Le 1 a cassé avant la confirmation.'};
   if(inside<0){if(d>0?k.l<=edge:k.h>=edge){inside=j;ext=d>0?k.l:k.h}continue}
   if(d>0?k.c<far:k.c>far)return{txt:'Le prix a traversé l\'OB sans confirmation.'};
@@ -488,7 +490,8 @@ function evalFib(m){
  let lq=false;for(let q=Math.max(3,i1-60);q<i1-2;q++){const b=Bv[q],w=Bv.slice(q-3,q+4),pv=d>0?w.every(x=>x.l>=b.l):w.every(x=>x.h<=b.h);if(pv&&(d>0?m.p<b.l:m.p>b.h)){lq=true;break}}
  const er=effi(Bv,i0);
  const g=[lvl(GOLD[0]),lvl(GOLD[1])].sort((a,b)=>a-b);
- const myOb=M().find(x=>x.k==='ob'&&x.t2!=null&&Math.max(x.p,x.p2)>=g[0]&&Math.min(x.p,x.p2)<=g[1]&&x.t<=m.t2+tf*60*3);
+ const gs=[lvl(GOLD[0]),lvl(.886)].sort((a,b)=>a-b);// OB accepté dans la golden ou juste au-dessus (silver)
+ const myOb=M().filter(x=>x.k==='ob'&&x.t2!=null&&Math.max(x.p,x.p2)>=gs[0]&&Math.min(x.p,x.p2)<=gs[1]&&x.t<=m.t2+tf*60*3).sort((a,b)=>Math.abs(a.p-a.p2)-Math.abs(b.p-b.p2))[0];// l'OB le plus affiné
  const OBg=myOb?{h:Math.max(myOb.p,myOb.p2),l:Math.min(myOb.p,myOb.p2),mine:true}:autoOB(m,d);
  const C=OBg?ltfConf(m,d,OBg):{txt:'Pas d\'OB dans la golden zone.'};
  const F={htf:hd===d,bos:myB||auB,ob,lq,propre:er>=.3,hache:er<.3,obg:!!OBg,choch:C.conf==='choch',pin:C.conf==='pin'};
