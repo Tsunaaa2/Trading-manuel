@@ -34,6 +34,18 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .tools button.arm{background:#3a1f27;color:var(--dn)}
 .tsep{width:24px;height:1px;background:var(--line);margin:4px 0}
 .stage{position:relative;min-height:0}
+.qbar{position:absolute;left:50%;transform:translateX(-50%);top:10px;z-index:6;display:flex;align-items:center;gap:6px;padding:6px 8px;background:#16181bee;border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 20px #0008}
+.qbar button{min-width:40px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.qbar button.on{border-color:#9BE15D;color:#9BE15D}.qbar span{font-size:13px;color:#aab3ad;padding:0 6px;max-width:46vw}
+.situ{margin:10px 12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#14161a;font-size:13px;line-height:1.5}
+.g4{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px}.g4 span{padding:6px 8px;border-radius:7px;background:#1b1e22;color:#6f7873;font-size:12px;text-align:center}
+.g4 span.on{background:#9BE15D22;color:#9BE15D;font-weight:600;outline:1px solid #9BE15D66}.situ .pd{margin-top:6px;color:#aab3ad;font-size:12px}
+.situ b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8a948e;margin-bottom:2px}.situ .focus{margin-top:6px;color:#f0c75e}
+.coach h4{margin:14px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8a948e}.coach h4:first-child{margin-top:4px}
+.lec{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#14161a}.lec summary{padding:10px 12px;cursor:pointer;font-weight:600;list-style:none}
+.lec summary::-webkit-details-marker{display:none}.lec p{margin:0;padding:0 12px 10px;font-size:13px;line-height:1.55;color:#c9cfca}
+.lec button,.qnext{margin:0 12px 12px;min-height:34px;padding:0 12px;border-radius:8px;border:1px solid #9BE15D;background:transparent;color:#9BE15D;font:inherit;cursor:pointer}
+.qnext{margin:0 0 4px;width:100%}
 #chart{position:absolute;inset:0}
 .recenter{position:absolute;right:76px;bottom:38px;z-index:4;width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--panel);opacity:.85}
 .txtin{position:absolute;z-index:6;min-height:32px;font-size:14px;width:200px;border-color:var(--acc)}
@@ -91,6 +103,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 <select id="ana" aria-label="Analyse"></select>
 <span id="tfs" class="tfs"></span>
 <input id="day" type="date" aria-label="Aller au jour">
+<button id="quest" class="chip" title="Quête : un marché en replay, à analyser à la main">🎲 Quête</button>
 <button id="auto" class="chip" title="Aide : affiche la structure calculée (swings, BOS, CHoCH)">Aide</button>
 <span class="grow"></span>
 <a class="chip" href="build.html">Build</a>
@@ -109,6 +122,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 <section class="stage">
 <div id="chart"></div>
 <div id="hint" class="hint"></div>
+<div class="qbar hide" id="qbar"><span id="qtxt"></span><button id="qStep" title="Bougie suivante">▶</button><button id="qPlay" title="Lecture">⏩</button><button id="qEnd" title="Terminer la quête">Terminer</button></div>
 <button id="recenter" class="recenter" title="Recentrer" aria-label="Recentrer le graphique"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
 <input id="txtIn" class="txtin hide" placeholder="Ton texte puis Entrée" maxlength="60">
 <div id="selbar" class="selbar hide"><button id="selTxt" class="hide">✏️ Texte</button><button id="selLock" title="Verrouiller">🔒 Verrouiller</button><button id="selStyle" title="Couleur et trait">🎨 Style</button><button id="selDel" title="Supprimer">🗑 Supprimer</button><button id="selX" aria-label="Désélectionner">✕</button></div>
@@ -122,9 +136,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 </div>
 </section>
 <aside class="side">
-<nav class="tabs" role="tablist"><button class="on" data-tab="pSetup" role="tab">Analyse</button><button data-tab="pPos" role="tab">Positions</button><button data-tab="pLearn" role="tab">Appris</button></nav>
+<nav class="tabs" role="tablist"><button class="on" data-tab="pSetup" role="tab">Analyse</button><button data-tab="pPos" role="tab">Positions</button><button data-tab="pLearn" role="tab">Coach</button></nav>
+<div id="situ" class="situ hide"></div>
 <div id="pSetup" class="panel"><div id="note" class="hide"></div><p id="noteEmpty" class="empty">Trace ton fibo : le 1, puis le 0.<br>Pose ton OB dans la golden.<br>Je te dis si ton setup est complet.</p></div>
-<div id="pLearn" class="panel hide"><p class="sub" style="margin:0 0 6px">Ce que Claude a compris de ta façon de trader.</p><ul class="learn" id="learn"></ul></div>
+<div id="pLearn" class="panel hide coach"><h4>Quêtes</h4><button class="qnext" id="qNext">🎲 Lancer une quête</button><p class="sub" id="qInfo" style="margin:4px 0 0"></p><h4 id="lecH" class="hide">Leçons</h4><div id="lecons"></div><h4>Ce que j'ai compris de toi</h4><ul class="learn" id="learn"></ul></div>
 <div id="pPos" class="panel hide"><ul class="pos" id="poss"></ul></div>
 
 <textarea id="out" class="hide" readonly></textarea>
@@ -179,16 +194,22 @@ function aggregate(src,sec){// src: [{t,o,h,l,c}] triées -> bougies de sec seco
  for(const b of src){const k=b.t-((b.t-off)%sec+sec)%sec;if(!cur||cur.t!==k){cur={t:k,o:b.o,h:b.h,l:b.l,c:b.c};out.push(cur)}else{if(b.h>cur.h)cur.h=b.h;if(b.l<cur.l)cur.l=b.l;cur.c=b.c}}
  return out}
 let H1B=null;
+/* ---------- quête : tout ce qui vient après CUT est caché ---------- */
+let CUT=null,QUETES=[],PLAY=null;
+function cutBars(B,sec){if(CUT==null)return B;let a=0,b=B.length;while(a<b){const m=(a+b)>>1;if(B[m].t+sec<=CUT)a=m+1;else b=m}return B.slice(0,a)}
+const curAna=()=>(S.anas?.[S.mkt]||[]).find(a=>a.id===(S.ana?.[S.mkt]||0));
+const HIDE=()=>CUT!=null&&!curAna()?.q?.done;
+function syncCut(){const a=curAna();CUT=a&&a.q?a.q.cut:null}
 function h1Bars(){if(H1B)return H1B;H1B=[];for(let i=0;i<H1.length/4;i++){const o=H1[i*4];if(o!==o)continue;H1B.push({t:H1s+i*3600,o,h:H1[i*4+1],l:H1[i*4+2],c:H1[i*4+3]})}return H1B}
 function barsOf(tf){
- if(tf>=60)return tf===60?h1Bars():aggregate(h1Bars(),tf*60);
- const out=[];for(const ym of Object.keys(M5).sort()){const {start,a}=M5[ym];for(let i=0;i<a.length/4;i++){const o=a[i*4];if(o!==o)continue;out.push({t:start+i*300,o,h:a[i*4+1],l:a[i*4+2],c:a[i*4+3]})}}
+ if(tf>=60){const h=cutBars(h1Bars(),3600);return tf===60?h:aggregate(h,tf*60)}
+ const out=[];for(const ym of Object.keys(M5).sort()){const {start,a}=M5[ym];for(let i=0;i<a.length/4;i++){const o=a[i*4];if(o!==o||(CUT!=null&&start+i*300+300>CUT))continue;out.push({t:start+i*300,o,h:a[i*4+1],l:a[i*4+2],c:a[i*4+3]})}}
  return aggregate(out,tf*60)}
 
 /* ---------- graphique ---------- */
 const chart=LightweightCharts.createChart($('chart'),{autoSize:true,layout:{background:{color:'#0f1012'},textColor:'#c9cfca',fontFamily:'Inter'},grid:{vertLines:{color:'#17191c'},horzLines:{color:'#17191c'}},
- timeScale:{timeVisible:true,secondsVisible:false,rightOffset:10,borderColor:'#2a2f35',tickMarkFormatter:(t,ty)=>{const s=fmtP(t);return ty<2?s.slice(0,4):ty<3?s.slice(8,10)+'/'+s.slice(5,7):s.slice(11,16)}},
- localization:{locale:'fr-FR',timeFormatter:t=>{const s=fmtP(t);return s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(2,4)+' '+s.slice(11,16)}},rightPriceScale:{borderColor:'#2a2f35'},crosshair:{mode:0},trackingMode:{exitMode:LightweightCharts.TrackingModeExitMode.OnTouchEnd}});
+ timeScale:{timeVisible:true,secondsVisible:false,rightOffset:10,borderColor:'#2a2f35',tickMarkFormatter:(t,ty)=>{const s=fmtP(t);if(HIDE())return ty<3?'':s.slice(11,16);return ty<2?s.slice(0,4):ty<3?s.slice(8,10)+'/'+s.slice(5,7):s.slice(11,16)}},
+ localization:{locale:'fr-FR',timeFormatter:t=>{const s=fmtP(t);if(HIDE())return s.slice(11,16);return s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(2,4)+' '+s.slice(11,16)}},rightPriceScale:{borderColor:'#2a2f35'},crosshair:{mode:0},trackingMode:{exitMode:LightweightCharts.TrackingModeExitMode.OnTouchEnd}});
 const ser=chart.addCandlestickSeries({upColor:'#26a69a',downColor:'#ef5350',wickUpColor:'#26a69a',wickDownColor:'#ef5350',borderVisible:false});
 function idxOf(t){let a=0,b=V.length;while(a<b){const m=(a+b)>>1;if(V[m].t<=t)a=m+1;else b=m}return a-1}
 function xOf(t){if(!V.length)return null;const tf=S.tf*60,i=idxOf(t);const lg=i<0?(t-V[0].t)/tf:i+Math.min(1,(t-V[i].t)/tf);return chart.timeScale().logicalToCoordinate(lg)}
@@ -202,7 +223,7 @@ let busy=false;
 chart.timeScale().subscribeVisibleLogicalRangeChange(async r=>{if(!r||!V.length)return;const c=V[Math.max(0,Math.min(V.length-1,Math.round((r.from+r.to)/2)))].t;S.center=c;
  if(S.tf<60&&!busy){const ym=ymOf(c);const need=[addM(ym,-1),ym,addM(ym,1)].filter(m=>M5months.includes(m)&&!M5[m]);if(need.length){busy=true;for(const m of need)await loadM5(m);
   const vr=chart.timeScale().getVisibleRange();V=barsOf(S.tf);ser.setData(V.map(b=>({time:b.t,open:b.o,high:b.h,low:b.l,close:b.c})));AUTO=null;if(vr)chart.timeScale().setVisibleRange(vr);busy=false}}
- clearTimeout(save.h);save.h=setTimeout(save,400)});
+ clearTimeout(save.h);save.h=setTimeout(()=>{save();situ()},400)});
 
 /* ---------- structure auto (même règle que outils/structure_tsuna.py) ---------- */
 function legs(B,k){const n=B.length,ev=[];let d=0,lh=null,ll=null,ih=-1,il=-1;
@@ -481,7 +502,7 @@ function renderSetups(){renderPos()}
 
 /* ---------- export ---------- */
 $('copy').onclick=async()=>{const r=n=>+(+n).toPrecision(7),ut=m=>TF.find(x=>x[0]===m)?.[1]||m+'m';
- const data={structure:1,marche:S.mkt,analyse:(S.anas?.[S.mkt]||[]).find(a=>a.id===(S.ana?.[S.mkt]||0))?.nom||'Analyse 1',heure:'Paris',marques:M().map(m=>({type:m.k==='text'?'texte':m.k==='pt'?'swing':m.k==='pos'?(m.d>0?'long':'short'):['ray','trend','arrow','mark','path','brush','ellipse'].includes(m.k)?{ray:'rayon',trend:'ligne',arrow:'flèche',mark:'repère',path:'chemin',brush:'crayon',ellipse:'ovale'}[m.k]:m.k==='bos'?m.lab:m.k==='fib'?'fibo':'OB',ut:ut(m.tf),
+ const data={structure:1,quete:curAna()?.q||null,marche:S.mkt,analyse:(S.anas?.[S.mkt]||[]).find(a=>a.id===(S.ana?.[S.mkt]||0))?.nom||'Analyse 1',heure:'Paris',marques:M().map(m=>({type:m.k==='text'?'texte':m.k==='pt'?'swing':m.k==='pos'?(m.d>0?'long':'short'):['ray','trend','arrow','mark','path','brush','ellipse'].includes(m.k)?{ray:'rayon',trend:'ligne',arrow:'flèche',mark:'repère',path:'chemin',brush:'crayon',ellipse:'ovale'}[m.k]:m.k==='bos'?m.lab:m.k==='fib'?'fibo':'OB',ut:ut(m.tf),
   ...(m.k==='pos'?{entree:fmtP(m.t),prix:r(m.e),stop:m.sl!=null?r(m.sl):null,objectif:m.tp!=null?r(m.tp):null,resultat:posRes(m)?.r??null,setup:posSetup(m).ok}:m.k==='path'||m.k==='brush'?{points:m.pts.map(([tt,pp])=>[fmtP(tt),r(pp)])}:m.k==='text'?{bougie:fmtP(m.t),prix:r(m.p),texte:m.txt}:m.k==='ray'||m.k==='mark'?{bougie:fmtP(m.t),prix:r(m.p)}:m.k==='trend'||m.k==='arrow'||m.k==='ellipse'?{debut:fmtP(m.t),prix:r(m.p),fin:m.t2!=null?fmtP(m.t2):null,prix2:m.p2!=null?r(m.p2):null}:m.k==='fib'?{un:fmtP(m.t),prix1:r(m.p),zero:fmtP(m.t2),prix0:r(m.p2)}:m.k==='bos'?{swing:fmtP(m.t),prix:r(m.p),cassure:m.t2!=null?fmtP(m.t2):null}:m.k==='ob'?{debut:fmtP(m.t),fin:fmtP(m.t2),haut:r(Math.max(m.p,m.p2)),bas:r(Math.min(m.p,m.p2))}:{bougie:fmtP(m.t),prix:r(m.p),cote:m.hi?'haut':'bas'})}))};
  data.setups=S.setups;data.fibos=M().filter(m=>m.k==='fib'&&m.t2!=null).map(m=>{const E=evalFib(m);return E?{un:fmtP(m.t),zero:fmtP(m.t2),conditions:Object.keys(E.F).filter(k=>E.F[k]),efficience:+E.er.toFixed(2),resultat:E.res}:null});
  const txt=JSON.stringify(data);$('out').value=txt;
@@ -492,18 +513,54 @@ $('tfs').innerHTML=TF.map(([m,l])=>`<button data-m="${m}"><span class="dot" styl
 const tfBtns=()=>$('tfs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.m===S.tf));
 $('tfs').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const c=S.center;S.tf=+b.dataset.m;tfBtns();save();await render(c);if(sel>=0)showNote()};
 $('day').onchange=e=>{if(e.target.value){const t=Date.UTC(+e.target.value.slice(0,4),+e.target.value.slice(5,7)-1,+e.target.value.slice(8,10),12)/1000;S.center=t;render(t)}};
-async function useMkt(f){S.mkt=f;H1B=null;for(const k in BC)delete BC[k];for(const k in HD)delete HD[k];for(const k in AEV)delete AEV[k];sel=-1;hideNote();await loadH1();const last=H1s+(H1.length/4-1)*3600;
+async function useMkt(f){S.mkt=f;syncCut();H1B=null;for(const k in BC)delete BC[k];for(const k in HD)delete HD[k];for(const k in AEV)delete AEV[k];sel=-1;hideNote();await loadH1();const last=H1s+(H1.length/4-1)*3600;
  if(!S.center||S.center<H1s||S.center>last)S.center=last-86400*20;await render(S.center);paintAna();done();renderSetups()}
 $('mkt').innerHTML=MK.map(m=>`<option value="${m.f}">${m.n}</option>`).join('');$('mkt').value=S.mkt;
 $('mkt').onchange=e=>{S.center=0;useMkt(e.target.value)};
 function paintAna(){S.anas=S.anas||{};S.ana=S.ana||{};const L=S.anas[S.mkt]=S.anas[S.mkt]||[{id:0,nom:'Analyse 1'}];$('ana').innerHTML=L.map(a=>`<option value="${a.id}">${esc(a.nom)}</option>`).join('')+'<option value="new">+ Nouvelle analyse</option>';$('ana').value=String(S.ana[S.mkt]||0)}
 $('ana').onchange=e=>{const L=S.anas[S.mkt];if(e.target.value==='new'){const id=Math.max(...L.map(a=>a.id))+1;L.push({id,nom:'Analyse '+(L.length+1)});S.ana[S.mkt]=id;toast('Nouvelle analyse : graphique vierge. Les autres restent enregistrées.')}else S.ana[S.mkt]=+e.target.value;
- sel=-1;select(-1);hideNote();save();paintAna();done()};
+ sel=-1;select(-1);hideNote();save();paintAna();const c0=CUT;syncCut();if(c0!==CUT)applyCut(true);questUI();done()};
 $('auto').classList.toggle('on',S.auto);tfBtns();if(!S.styles)S.styles={};if(!S.presets)S.presets=[];paintPresets();
 fetch('data/appris.json').then(r=>r.json()).then(j=>{$('learn').innerHTML=j.points.map(x=>`<li><span>${x.ok?'✅':'⏳'}</span><span>${esc(x.t)}</span></li>`).join('')}).catch(()=>{});
 fetch('data/setup.json').then(r=>r.json()).then(j=>{SETUP=j;if(H1)renderSetups()}).catch(()=>{});
 fetch('data/methode.json').then(r=>r.json()).then(j=>{METH=j;if(H1)renderSetups()}).catch(()=>{});
-useMkt(S.mkt);
+fetch('data/quetes.json').then(r=>r.json()).then(j=>{QUETES=j.quetes||[];
+ const L=j.lecons||[];$('lecH').classList.toggle('hide',!L.length);
+ $('lecons').innerHTML=L.map((x,i)=>`<details class="lec"><summary>${esc(x.titre)}</summary>${x.texte.map(p=>`<p>${esc(p)}</p>`).join('')}${x.quete?`<button data-lq="${i}">Voir sur le graphique</button>`:''}</details>`).join('');
+ $('lecons').onclick=e=>{const b=e.target.closest('[data-lq]');if(b){const x=L[+b.dataset.lq].quete;startQuest({...x,nom:L[+b.dataset.lq].titre})}};questUI()}).catch(()=>{});
+function situ(){const el=$('situ');const ref=CUT??S.center;const B=barsFor(240).filter(b=>b.t+14400<=ref+1);if(B.length<40){el.classList.add('hide');return}
+ const ev=legs(B,5),L=ev[ev.length-1],n=B.length,c=B[n-1].c;let s=0;for(let i=n-20;i<n;i++)s+=Math.abs(B[i].c-B[i-1].c);const er=s?Math.abs(c-B[n-21].c)/s:0;
+ let grid='<p class="mute" style="margin:0">Pas encore de structure H4.</p>',pd='';if(L){let one=L.d>0?B[L.st].l:B[L.st].h,zero=L.d>0?-1e18:1e18;for(let i=L.st;i<n;i++)zero=L.d>0?Math.max(zero,B[i].h):Math.min(zero,B[i].l);
+  const cell=(d,p,lab)=>`<span class="${L.d===d&&(er>=.3)===p?'on':''}">${lab}</span>`;
+  grid=`<div class="g4">${cell(1,true,'Haussier · propre')}${cell(1,false,'Haussier · haché')}${cell(-1,true,'Baissier · propre')}${cell(-1,false,'Baissier · haché')}</div>`;
+  pd=`Prix en ${c>(one+zero)/2?'premium':'discount'}${L.kind==='CHoCH'?' · vient de faire un CHoCH':''}`}
+ const q=curAna()?.q;el.innerHTML=`<b>Situation H4</b>${grid}${pd?`<div class="pd">${pd}</div>`:''}${q&&q.focus?`<div class="focus">🎯 ${esc(q.focus)}</div>`:''}`;el.classList.remove('hide')}
+function applyCut(view){for(const k in BC)delete BC[k];AUTO=null;V=barsOf(S.tf);ser.setData(V.map(b=>({time:b.t,open:b.o,high:b.h,low:b.l,close:b.c})));
+ if(view)chart.timeScale().setVisibleLogicalRange({from:V.length-140,to:V.length+12});chart.timeScale().applyOptions({});drawP.req&&drawP.req();situ();renderPos();if(sel>=0)showNote()}
+function questUI(){const q=curAna()?.q;$('qbar').classList.toggle('hide',!q);$('day').classList.toggle('hide',!!(q&&!q.done));
+ const left=QUETES.filter(x=>!(S.qdone||[]).includes(x.id));$('qInfo').textContent=left.length?`${left.length} quête${left.length>1?'s':''} préparée${left.length>1?'s':''} par Claude.`:'Sinon : un marché et une date au hasard.';
+ if(!q)return;$('qStep').disabled=$('qPlay').disabled=!!q.done;$('qEnd').textContent=q.done?'Fermer':'Terminer';
+ if(q.done){const R=M().filter(m=>m.k==='pos').map(posRes).filter(r=>r&&r.r!=null);const tot=R.reduce((a,r)=>a+r.r,0);
+  $('qtxt').textContent=`C'était le ${fmtP(q.cut0).slice(0,16).replace('T',' ')} (Paris) · ${R.length?`${R.length} position${R.length>1?'s':''} : ${tot>=0?'+':''}${tot.toFixed(1)}R`:'aucune position'}`}
+ else $('qtxt').textContent=q.nom||'Quête'}
+async function startQuest(q){if(PLAY){clearInterval(PLAY);PLAY=null}
+ if(!q){const f=MK[Math.floor(Math.random()*MK.length)].f;const j=await (await fetch(`data/atelier/${f}/h1.json`)).json();
+  const day=j.start+86400*(120+Math.floor(Math.random()*((j.n/24)-150)));const d0=day-day%86400;q={mkt:f,cut:d0+3600*(6+Math.floor(Math.random()*14)),nom:'Quête au hasard'}}
+ S.mkt=q.mkt;$('mkt').value=q.mkt;S.anas=S.anas||{};S.ana=S.ana||{};const L=S.anas[S.mkt]=S.anas[S.mkt]||[{id:0,nom:'Analyse 1'}];
+ const id=Math.max(...L.map(a=>a.id))+1;L.push({id,nom:'Quête '+(L.filter(a=>a.q).length+1),q:{cut0:q.cut,cut:q.cut,focus:q.focus||'',nom:q.nom||'',qid:q.id||null}});S.ana[S.mkt]=id;
+ if(q.id){S.qdone=S.qdone||[];if(!S.qdone.includes(q.id))S.qdone.push(q.id)}
+ S.tf=q.tf||240;tfBtns();S.center=q.cut;sel=-1;select(-1);hideNote();save();await useMkt(S.mkt);applyCut(true);questUI();toast('Quête lancée : analyse à la main, puis avance avec ▶.')}
+function nextQuest(){const left=QUETES.filter(x=>!(S.qdone||[]).includes(x.id));startQuest(left[0]?{...left[0],nom:left[0].titre||left[0].nom}:null)}
+$('quest').onclick=nextQuest;$('qNext').onclick=nextQuest;
+async function stepQ(n){const q=curAna()?.q;if(!q||q.done)return;const end=H1s+H1.length/4*3600;q.cut=Math.min(end,q.cut+S.tf*60*n);CUT=q.cut;
+ if(S.tf<60){const ym=ymOf(CUT);await loadM5(ym);await loadM5(addM(ym,1))}const lr=chart.timeScale().getVisibleLogicalRange();applyCut(false);if(lr)chart.timeScale().setVisibleLogicalRange({from:lr.from+n*0,to:lr.to});save()}
+$('qStep').onclick=()=>stepQ(1);
+$('qPlay').onclick=()=>{if(PLAY){clearInterval(PLAY);PLAY=null;$('qPlay').classList.remove('on');return}$('qPlay').classList.add('on');PLAY=setInterval(()=>stepQ(1),450)};
+$('qEnd').onclick=async()=>{const a=curAna(),q=a?.q;if(!q)return;if(PLAY){clearInterval(PLAY);PLAY=null;$('qPlay').classList.remove('on')}
+ if(q.done){// fermer : retour à l'analyse 1
+  S.ana[S.mkt]=0;paintAna();syncCut();applyCut(true);questUI();save();done();return}
+ q.done=true;const end=H1s+H1.length/4*3600;q.cut=Math.min(end,q.cut+86400*20);CUT=q.cut;save();applyCut(false);questUI();toast('Quête finie : la date est dévoilée. « Envoyer à Claude » pour que je la regarde.')};
+useMkt(S.mkt).then(()=>{if(CUT!=null)applyCut(true);questUI()});
 }
 </script>
 </body>

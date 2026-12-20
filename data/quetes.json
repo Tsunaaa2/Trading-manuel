@@ -1,0 +1,43 @@
+{
+ "quetes": [
+  {
+   "id": "q0",
+   "mkt": "BTCUSDT",
+   "cut": 1730728800,
+   "tf": 240,
+   "titre": "Quête : ta tendance",
+   "focus": "Montre-moi ce qu'est pour toi la tendance ici : pose tes points high / low et tes BOS. Haussière, baissière, ou tu ne sais pas ?"
+  },
+  {
+   "id": "q1",
+   "mkt": "BTCUSDT",
+   "cut": 1710489600,
+   "tf": 240,
+   "titre": "Quête 1 : le vrai point de départ",
+   "focus": "Pose tes points high / low en 4h. Où est le vrai point d'origine de la dernière cassure ? Mets-y ton fibo."
+  },
+  {
+   "id": "q2",
+   "mkt": "ETHUSDT",
+   "cut": 1718200800,
+   "tf": 240,
+   "titre": "Quête 2 : golden ou pas ?",
+   "focus": "Trace ton fibo sur la dernière jambe 4h. Si le prix revient en golden, pose ton OB et attends ta confirmation en 15 min."
+  }
+ ],
+ "lecons": [
+  {
+   "titre": "Pourquoi le point d'origine compte",
+   "texte": [
+    "Ton fibo part du dernier high ou low qui a lancé la cassure, pas d'un swing plus ancien.",
+    "Si tu le prends trop loin, la golden zone tombe trop bas et ton OB n'est plus au bon endroit."
+   ],
+   "quete": {
+    "mkt": "BTCUSDT",
+    "cut": 1710489600,
+    "tf": 240,
+    "focus": "Repère le point d'origine de la dernière cassure, avant de tracer quoi que ce soit."
+   }
+  }
+ ]
+}
