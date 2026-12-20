@@ -39,7 +39,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .qbar button.on{border-color:#9BE15D;color:#9BE15D}.qbar span{font-size:13px;color:#aab3ad;padding:0 6px;max-width:46vw}
 .situ{margin:10px 12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#14161a;font-size:13px;line-height:1.5}
 .g4{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px}.g4 span{padding:6px 8px;border-radius:7px;background:#1b1e22;color:#6f7873;font-size:12px;text-align:center}
-.g4 span.on{background:#9BE15D22;color:#9BE15D;font-weight:600;outline:1px solid #9BE15D66}.situ .pd{margin-top:6px;color:#aab3ad;font-size:12px}
+.g4 span.on{background:#9BE15D22;color:#9BE15D;font-weight:600;outline:1px solid #9BE15D66}.situ .warn{margin-top:6px;color:#f0a35e}.situ .pd{margin-top:6px;color:#aab3ad;font-size:12px}
 .situ b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8a948e;margin-bottom:2px}.situ .focus{margin-top:6px;color:#f0c75e}
 .coach h4{margin:14px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8a948e}.coach h4:first-child{margin-top:4px}
 .lec{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#14161a}.lec summary{padding:10px 12px;cursor:pointer;font-weight:600;list-style:none}
@@ -533,7 +533,9 @@ function situ(){const el=$('situ');const ref=CUT??S.center;const B=barsFor(240).
  let grid='<p class="mute" style="margin:0">Pas encore de structure H4.</p>',pd='';if(L){let one=L.d>0?B[L.st].l:B[L.st].h,zero=L.d>0?-1e18:1e18;for(let i=L.st;i<n;i++)zero=L.d>0?Math.max(zero,B[i].h):Math.min(zero,B[i].l);
   const cell=(d,p,lab)=>`<span class="${L.d===d&&(er>=.3)===p?'on':''}">${lab}</span>`;
   grid=`<div class="g4">${cell(1,true,'Haussier · propre')}${cell(1,false,'Haussier · haché')}${cell(-1,true,'Baissier · propre')}${cell(-1,false,'Baissier · haché')}</div>`;
-  pd=`Prix en ${c>(one+zero)/2?'premium':'discount'}${L.kind==='CHoCH'?' · vient de faire un CHoCH':''}`}
+  pd=`Prix en ${c>(one+zero)/2?'premium':'discount'}${L.kind==='CHoCH'?' · vient de faire un CHoCH':''}`
+  const B1=barsFor(60).filter(b=>b.t+3600<=ref+1).slice(-1500),e1=legs(B1,5),l1=e1[e1.length-1];
+  if(l1&&l1.d!==L.d)pd+=`<div class="warn">⚠ Le 1h est passé ${l1.d>0?'haussier':'baissier'}, contre le H4. Retournement possible : sur l'historique, la tendance H4 continue alors 4 fois sur 10 au lieu de 6.</div>`}
  const q=curAna()?.q;el.innerHTML=`<b>Situation H4</b>${grid}${pd?`<div class="pd">${pd}</div>`:''}${q&&q.focus?`<div class="focus">🎯 ${esc(q.focus)}</div>`:''}`;el.classList.remove('hide')}
 function applyCut(view){for(const k in BC)delete BC[k];AUTO=null;V=barsOf(S.tf);ser.setData(V.map(b=>({time:b.t,open:b.o,high:b.h,low:b.l,close:b.c})));
  if(view)chart.timeScale().setVisibleLogicalRange({from:V.length-140,to:V.length+12});chart.timeScale().applyOptions({});drawP.req&&drawP.req();situ();renderPos();if(sel>=0)showNote()}
