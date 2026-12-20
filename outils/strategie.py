@@ -14,7 +14,7 @@ LAST_ENTRY_PARIS = 14
 
 def load(sym):
     T, X = [], []
-    for f in sorted(glob.glob(f"data/atelier/{sym}/*.txt")):
+    for f in sorted(glob.glob(f"data/atelier/{sym}/[0-9][0-9][0-9][0-9]-[0-9][0-9].txt")):
         ym = os.path.basename(f)[:7]
         a = np.frombuffer(base64.b64decode(open(f).read()), dtype="<f4").reshape(-1, 4).astype(float)
         st = calendar.timegm((int(ym[:4]), int(ym[5:]), 1, 0, 0, 0))
