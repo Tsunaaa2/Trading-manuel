@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build · Trading manuel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1012;--panel:#16181b;--card:#1c1f23;--line:#262a2f;--ink:#eef0ec;--mute:#8d958f;--acc:#9BE15D;--dn:#ff5c8a;--warn:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+.top{display:flex;align-items:center;gap:10px;height:52px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+.brand{font-family:Outfit,Inter,sans-serif;font-size:18px}.brand span{color:var(--acc)}
+.chip{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600}
+main{max-width:760px;margin:auto;padding:20px 14px 40px}
+h1{font-family:Outfit,Inter,sans-serif;font-size:26px;margin:0 0 4px}
+h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:26px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card.on{border-color:rgba(155,225,93,.5)}
+.head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.head b{font-family:Outfit,Inter,sans-serif;font-size:19px}
+.tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px}
+.tag.on{background:rgba(155,225,93,.15);color:var(--acc)}.tag.test{background:rgba(255,209,102,.13);color:var(--warn)}
+ol{margin:10px 0 0;padding-left:20px}li{margin:4px 0}
+.mk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
+.stars{color:var(--warn);letter-spacing:1px}
+.mute{color:var(--mute);font-size:13px}
+.good{color:var(--acc)}.bad{color:var(--dn)}
+</style>
+</head>
+<body>
+<header class="top"><a class="chip" href="index.html">← Graphique</a><b class="brand">Build</b></header>
+<main>
+<h1>Ton build</h1>
+<p class="mute" style="margin:0">Les setups que l'app reconnaît sur le graphique. On les règle ensemble dans la conversation avec Claude.</p>
+<h2>Actif</h2>
+<div class="card on">
+ <div class="head"><b>OB golden + confirmation LTF</b><span class="tag on">Actif</span></div>
+ <ol>
+  <li>Biais H4 dans le sens du trade.</li>
+  <li>Fibo sur la jambe : 1 = départ, 0 = extrême. Premium / discount coupés à 0,5.</li>
+  <li>Golden zone 0,618 – 0,786, silver zone 0,786 – 0,886.</li>
+  <li>OB posé dans la golden zone.</li>
+  <li>Confirmation en 15 min dans l'OB : vrai CHoCH, ou pin bar + englobante.</li>
+  <li>Entrée à la clôture de la confirmation, stop derrière la mèche, objectif le 0.</li>
+ </ol>
+ <div class="mk" id="mine"></div>
+</div>
+<h2>En test</h2>
+<div class="card">
+ <div class="head"><b>Asian box</b><span class="tag test">Test</span></div>
+ <p class="mute" style="margin:6px 0 0">Prise de liquidité de la box 00h – 06h Paris, cassure ou retour. Pas encore reconnu sur le graphique.</p>
+ <div class="mk" id="asian"></div>
+</div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fR=x=>isFinite(x)?(x>=0?'+':'−')+Math.abs(x).toFixed(2).replace('.',',')+'R':'—';
+const pct=x=>isFinite(x)?Math.round(x*100)+' %':'—';
+const NOM={BTCUSDT:'Bitcoin',ETHUSDT:'Ethereum',US100:'Nasdaq',US500:'S&P 500',XAUUSD:'Or'};
+const starsOf=(R,V)=>{const n=R.n+(V.n||0);if(n<20)return null;const all=(R.avg*R.n+(V.avg||0)*(V.n||0))/n;let s=all<0?1:all<.1?2:all<.2?3:all<.35?4:5;if(V.n&&(R.avg>0)!==(V.avg>0))s=Math.min(s,2);return s};
+const st=s=>s?'★'.repeat(s)+'☆'.repeat(5-s):'—';
+fetch('data/setup.json').then(r=>r.json()).then(j=>{
+ $('mine').innerHTML=Object.entries(j.marches).map(([k,m])=>{const R=m.stats.tout.recherche,V=m.stats.tout.verif,y=(R.n+(V.n||0))/8;
+  return`<span>${esc(NOM[k]||k)} <span class="mute">· ${Math.round(y)} trades / an · ${pct(R.wr)} gagnants</span></span><span class="stars">${st(starsOf(R,V))}</span>`}).join('');
+}).catch(()=>{$('mine').textContent='Résultats indisponibles.'});
+fetch('data/strategie.json').then(r=>r.json()).then(j=>{
+ $('asian').innerHTML=j.marches.map(m=>{const s=m.retenue;return`<span>${esc(m.nom)} <span class="mute">· meilleure variante : ${esc(s.titre.toLowerCase())}, ${fR(s.verif?.avg)} / trade la dernière année</span></span><span>${s.verdict==='ok'?'✅':s.verdict==='moyen'?'🟡':'❌'}</span>`}).join('');
+}).catch(()=>{$('asian').textContent='Résultats indisponibles.'});
+}
+</script>
+</body>
+</html>
