@@ -226,11 +226,33 @@ chart.timeScale().subscribeVisibleLogicalRangeChange(async r=>{if(!r||!V.length)
  clearTimeout(save.h);save.h=setTimeout(()=>{save();situ()},400)});
 
 /* ---------- structure auto (même règle que outils/structure_tsuna.py) ---------- */
-function legs(B,k){const n=B.length,ev=[];let d=0,lh=null,ll=null,ih=-1,il=-1;
- const ph=j=>{for(let q=j-k;q<=j+k;q++)if(B[q].h>B[j].h)return false;return true},pl=j=>{for(let q=j-k;q<=j+k;q++)if(B[q].l<B[j].l)return false;return true};
- for(let i=2*k;i<n;i++){const j=i-k;if(ph(j)){lh=B[j].h;ih=j}if(pl(j)){ll=B[j].l;il=j}
-  if(lh!==null&&B[i].c>lh){let st=ih;for(let q=ih;q<=i;q++)if(B[q].l<B[st].l)st=q;ev.push({d:1,kind:d===1?'BOS':'CHoCH',piv:ih,lvl:lh,i,st});d=1;lh=null}
-  else if(ll!==null&&B[i].c<ll){let st=il;for(let q=il;q<=i;q++)if(B[q].h>B[st].h)st=q;ev.push({d:-1,kind:d===-1?'BOS':'CHoCH',piv:il,lvl:ll,i,st});d=-1;ll=null}}
+function legs(B,k){// structure façon Tsuna (lue sur ses graphiques) :
+ // - un sommet devient « le dernier haut » quand le prix a reculé d'environ 30 % de la jambe (origine -> sommet) ;
+ // - BOS = clôture au-dessus de ce haut ; le nouveau point d'origine = le dernier creux avant la cassure ;
+ // - CHoCH = clôture sous le point d'origine. Une mèche dessous qui referme au-dessus = prise de liquidité, pas un CHoCH.
+ // (symétrique en baisse). ev.lq = les prises de liquidité.
+ const n=B.length,ev=[],R=0.3;ev.lq=[];if(n<25)return ev;
+ const P=4,isL=q=>{for(let j=q-P;j<=q+P;j++)if(B[j].l<B[q].l)return false;return true},isH=q=>{for(let j=q-P;j<=q+P;j++)if(B[j].h>B[q].h)return false;return true};
+ const pivL=(a,b)=>{for(let q=b-P;q>=Math.max(a,P);q--)if(isL(q))return q;let m=a;for(let q=a;q<=b;q++)if(B[q].l<B[m].l)m=q;return m};
+ const pivH=(a,b)=>{for(let q=b-P;q>=Math.max(a,P);q--)if(isH(q))return q;let m=a;for(let q=a;q<=b;q++)if(B[q].h>B[m].h)m=q;return m};
+ let d=0,o=0,ix=0,cf=-1,lo=0,hi=0;for(let q=0;q<20;q++){if(B[q].l<B[lo].l)lo=q;if(B[q].h>B[hi].h)hi=q}
+ for(let i=20;i<n;i++){const b=B[i];
+  if(d===0){if(b.c>B[hi].h){o=pivL(hi,i);ev.push({d:1,kind:'BOS',piv:hi,lvl:B[hi].h,i,st:o});d=1;ix=i;cf=-1}
+   else if(b.c<B[lo].l){o=pivH(lo,i);ev.push({d:-1,kind:'BOS',piv:lo,lvl:B[lo].l,i,st:o});d=-1;ix=i;cf=-1}
+   else{if(b.h>B[hi].h)hi=i;if(b.l<B[lo].l)lo=i}continue}
+  if(d===1){
+   if(b.c<B[o].l){const s=pivH(o,i);ev.push({d:-1,kind:'CHoCH',piv:o,lvl:B[o].l,i,st:s});d=-1;o=s;ix=i;cf=-1;continue}
+   if(b.l<B[o].l)ev.lq.push({d:-1,i,lvl:B[o].l});
+   if(cf<0){if(b.h>=B[ix].h)ix=i;else if(B[ix].h-b.l>=R*(B[ix].h-B[o].l))cf=ix}
+   else if(b.c>B[cf].h){const s=pivL(cf,i);ev.push({d:1,kind:'BOS',piv:cf,lvl:B[cf].h,i,st:s});o=s;ix=i;cf=-1}
+   else if(b.h>B[cf].h)ev.lq.push({d:1,i,lvl:B[cf].h});
+  }else{
+   if(b.c>B[o].h){const s=pivL(o,i);ev.push({d:1,kind:'CHoCH',piv:o,lvl:B[o].h,i,st:s});d=1;o=s;ix=i;cf=-1;continue}
+   if(b.h>B[o].h)ev.lq.push({d:1,i,lvl:B[o].h});
+   if(cf<0){if(b.l<=B[ix].l)ix=i;else if(b.h-B[ix].l>=R*(B[o].h-B[ix].l))cf=ix}
+   else if(b.c<B[cf].l){const s=pivH(cf,i);ev.push({d:-1,kind:'BOS',piv:cf,lvl:B[cf].l,i,st:s});o=s;ix=i;cf=-1}
+   else if(b.l<B[cf].l)ev.lq.push({d:-1,i,lvl:B[cf].l});
+  }}
  return ev}
 let AUTO=null;const autoEv=()=>AUTO||(AUTO=legs(V,5));
 
@@ -534,6 +556,7 @@ function situ(){const el=$('situ');const ref=CUT??S.center;const B=barsFor(240).
   const cell=(d,p,lab)=>`<span class="${L.d===d&&(er>=.3)===p?'on':''}">${lab}</span>`;
   grid=`<div class="g4">${cell(1,true,'Haussier · propre')}${cell(1,false,'Haussier · haché')}${cell(-1,true,'Baissier · propre')}${cell(-1,false,'Baissier · haché')}</div>`;
   pd=`Prix en ${c>(one+zero)/2?'premium':'discount'}${L.kind==='CHoCH'?' · vient de faire un CHoCH':''}`
+  const lq=ev.lq[ev.lq.length-1];if(lq&&lq.i>=n-3&&lq.i>L.i)pd+=`<div class="pd">Mèche ${lq.d>0?'au-dessus du dernier haut':'sous le dernier bas'} sans clôture : prise de liquidité, pas un ${lq.d===L.d?'BOS':'CHoCH'}.</div>`;
   const B1=barsFor(60).filter(b=>b.t+3600<=ref+1).slice(-1500),e1=legs(B1,5),l1=e1[e1.length-1];
   if(l1&&l1.d!==L.d)pd+=`<div class="warn">⚠ Le 1h est passé ${l1.d>0?'haussier':'baissier'}, contre le H4. Retournement possible : sur l'historique, la tendance H4 continue alors 4 fois sur 10 au lieu de 6.</div>`}
  const q=curAna()?.q;el.innerHTML=`<b>Situation H4</b>${grid}${pd?`<div class="pd">${pd}</div>`:''}${q&&q.focus?`<div class="focus">🎯 ${esc(q.focus)}</div>`:''}`;el.classList.remove('hide')}
