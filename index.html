@@ -36,10 +36,15 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .stage{position:relative;min-height:0}
 .qbar{position:absolute;left:50%;transform:translateX(-50%);top:10px;z-index:6;display:flex;align-items:center;gap:6px;padding:6px 8px;background:#16181bee;border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 20px #0008}
 .qbar button{min-width:40px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.ask{position:absolute;left:50%;transform:translateX(-50%);top:64px;z-index:7;padding:10px 12px;background:#16181bf2;border:1px solid #9BE15D66;border-radius:12px;max-width:360px;font-size:13.5px;box-shadow:0 6px 20px #0008}
+.ask p{margin:0 0 8px}.ask div{display:flex;gap:6px}.ask button{flex:1;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
 .qbar button.on{border-color:#9BE15D;color:#9BE15D}.qbar span{font-size:13px;color:#aab3ad;padding:0 6px;max-width:46vw}
-.situ{margin:10px 12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#14161a;font-size:13px;line-height:1.5}
+.situ{position:absolute;left:12px;top:44px;z-index:5;max-width:250px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#16181bdd;backdrop-filter:blur(4px);font-size:12.5px;line-height:1.45;cursor:grab;user-select:none;touch-action:none}
+.situ.lock{cursor:default}.situ .row{display:flex;align-items:center;gap:6px}.situ .t{font-weight:700}.situ .up{color:#26a69a}.situ .dn{color:#ef5350}
+.situ .lk{margin-left:auto;background:none;border:0;color:#6f7873;cursor:pointer;font-size:12px;padding:0 0 0 6px}.situ .sub2{color:#aab3ad}
+.focusbox{margin:10px 12px 0;padding:10px 12px;border:1px solid #f0c75e55;border-radius:10px;color:#f0c75e;font-size:13px;line-height:1.5}
 .g4{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px}.g4 span{padding:6px 8px;border-radius:7px;background:#1b1e22;color:#6f7873;font-size:12px;text-align:center}
-.g4 span.on{background:#9BE15D22;color:#9BE15D;font-weight:600;outline:1px solid #9BE15D66}.situ .warn{margin-top:6px;color:#f0a35e}.situ .pd{margin-top:6px;color:#aab3ad;font-size:12px}
+.g4 span.on{background:#9BE15D22;color:#9BE15D;font-weight:600;outline:1px solid #9BE15D66}.situ .warn{margin-top:2px;color:#f0a35e}.situ .pd{margin-top:6px;color:#aab3ad;font-size:12px}
 .situ b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8a948e;margin-bottom:2px}.situ .focus{margin-top:6px;color:#f0c75e}
 .coach h4{margin:14px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8a948e}.coach h4:first-child{margin-top:4px}
 .lec{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#14161a}.lec summary{padding:10px 12px;cursor:pointer;font-weight:600;list-style:none}
@@ -122,7 +127,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 <section class="stage">
 <div id="chart"></div>
 <div id="hint" class="hint"></div>
-<div class="qbar hide" id="qbar"><span id="qtxt"></span><button id="qStep" title="Bougie suivante">▶</button><button id="qPlay" title="Lecture">⏩</button><button id="qEnd" title="Terminer la quête">Terminer</button></div>
+<div id="situ" class="situ hide" title="Glisse pour déplacer"></div>
+<div class="qbar hide" id="qbar"><span id="qtxt"></span><button id="qStep" title="Bougie suivante">▶</button><button id="qPlay" title="Lecture">⏩</button><button id="qWatch" title="Regarde-moi : l'app trace et te demande si tu es d'accord">👀</button><button id="qEnd" title="Terminer la quête">Terminer</button></div>
+<div id="ask" class="ask hide"><p id="askT"></p><div><button data-v="oui">✔ Oui</button><button data-v="non">✖ Non</button><button data-v="ailleurs">Ailleurs</button></div></div>
 <button id="recenter" class="recenter" title="Recentrer" aria-label="Recentrer le graphique"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
 <input id="txtIn" class="txtin hide" placeholder="Ton texte puis Entrée" maxlength="60">
 <div id="selbar" class="selbar hide"><button id="selTxt" class="hide">✏️ Texte</button><button id="selLock" title="Verrouiller">🔒 Verrouiller</button><button id="selStyle" title="Couleur et trait">🎨 Style</button><button id="selDel" title="Supprimer">🗑 Supprimer</button><button id="selX" aria-label="Désélectionner">✕</button></div>
@@ -137,9 +144,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 </section>
 <aside class="side">
 <nav class="tabs" role="tablist"><button class="on" data-tab="pSetup" role="tab">Analyse</button><button data-tab="pPos" role="tab">Positions</button><button data-tab="pLearn" role="tab">Coach</button></nav>
-<div id="situ" class="situ hide"></div>
+<div id="focus" class="focusbox hide"></div>
 <div id="pSetup" class="panel"><div id="note" class="hide"></div><p id="noteEmpty" class="empty">Trace ton fibo : le 1, puis le 0.<br>Pose ton OB dans la golden.<br>Je te dis si ton setup est complet.</p></div>
-<div id="pLearn" class="panel hide coach"><h4>Quêtes</h4><button class="qnext" id="qNext">🎲 Lancer une quête</button><p class="sub" id="qInfo" style="margin:4px 0 0"></p><h4 id="lecH" class="hide">Leçons</h4><div id="lecons"></div><h4>Ce que j'ai compris de toi</h4><ul class="learn" id="learn"></ul></div>
+<div id="pLearn" class="panel hide coach"><h4>Quêtes</h4><button class="qnext" id="qNext">🎲 Lancer une quête</button><p class="sub" id="qInfo" style="margin:4px 0 0"></p><p class="sub hide" id="qSend" style="margin:6px 0 0"><span id="qSendN"></span> <button class="chip" id="qSendAll" style="min-height:30px;margin-left:6px">Tout copier</button></p><h4 id="lecH" class="hide">Leçons</h4><div id="lecons"></div><h4>Ce que j'ai compris de toi</h4><ul class="learn" id="learn"></ul></div>
 <div id="pPos" class="panel hide"><ul class="pos" id="poss"></ul></div>
 
 <textarea id="out" class="hide" readonly></textarea>
@@ -526,12 +533,18 @@ function renderPos(){const P=M().filter(m=>m.k==='pos'&&m.tp!=null);if(!P.length
 function renderSetups(){renderPos()}
 
 /* ---------- export ---------- */
-$('copy').onclick=async()=>{const r=n=>+(+n).toPrecision(7),ut=m=>TF.find(x=>x[0]===m)?.[1]||m+'m';
- const data={structure:1,quete:curAna()?.q||null,marche:S.mkt,analyse:(S.anas?.[S.mkt]||[]).find(a=>a.id===(S.ana?.[S.mkt]||0))?.nom||'Analyse 1',heure:'Paris',marques:M().map(m=>({type:m.k==='text'?'texte':m.k==='pt'?'swing':m.k==='pos'?(m.d>0?'long':'short'):['ray','trend','arrow','mark','path','brush','ellipse'].includes(m.k)?{ray:'rayon',trend:'ligne',arrow:'flèche',mark:'repère',path:'chemin',brush:'crayon',ellipse:'ovale'}[m.k]:m.k==='bos'?m.lab:m.k==='fib'?'fibo':'OB',ut:ut(m.tf),
-  ...(m.k==='pos'?{entree:fmtP(m.t),prix:r(m.e),stop:m.sl!=null?r(m.sl):null,objectif:m.tp!=null?r(m.tp):null,resultat:posRes(m)?.r??null,setup:posSetup(m).ok}:m.k==='path'||m.k==='brush'?{points:m.pts.map(([tt,pp])=>[fmtP(tt),r(pp)])}:m.k==='text'?{bougie:fmtP(m.t),prix:r(m.p),texte:m.txt}:m.k==='ray'||m.k==='mark'?{bougie:fmtP(m.t),prix:r(m.p)}:m.k==='trend'||m.k==='arrow'||m.k==='ellipse'?{debut:fmtP(m.t),prix:r(m.p),fin:m.t2!=null?fmtP(m.t2):null,prix2:m.p2!=null?r(m.p2):null}:m.k==='fib'?{un:fmtP(m.t),prix1:r(m.p),zero:fmtP(m.t2),prix0:r(m.p2)}:m.k==='bos'?{swing:fmtP(m.t),prix:r(m.p),cassure:m.t2!=null?fmtP(m.t2):null}:m.k==='ob'?{debut:fmtP(m.t),fin:fmtP(m.t2),haut:r(Math.max(m.p,m.p2)),bas:r(Math.min(m.p,m.p2))}:{bougie:fmtP(m.t),prix:r(m.p),cote:m.hi?'haut':'bas'})}))};
+const rN=n=>+(+n).toPrecision(7),utN=m=>TF.find(x=>x[0]===m)?.[1]||m+'m';
+function mapMark(m,full){const r=rN,ut=utN;return ({type:m.k==='text'?'texte':m.k==='pt'?'swing':m.k==='pos'?(m.d>0?'long':'short'):['ray','trend','arrow','mark','path','brush','ellipse'].includes(m.k)?{ray:'rayon',trend:'ligne',arrow:'flèche',mark:'repère',path:'chemin',brush:'crayon',ellipse:'ovale'}[m.k]:m.k==='bos'?m.lab:m.k==='fib'?'fibo':'OB',ut:ut(m.tf),
+  ...(m.k==='pos'?{entree:fmtP(m.t),prix:r(m.e),stop:m.sl!=null?r(m.sl):null,objectif:m.tp!=null?r(m.tp):null,...(full?{resultat:posRes(m)?.r??null,setup:posSetup(m).ok}:{})}:m.k==='path'||m.k==='brush'?{points:m.pts.map(([tt,pp])=>[fmtP(tt),r(pp)])}:m.k==='text'?{bougie:fmtP(m.t),prix:r(m.p),texte:m.txt}:m.k==='ray'||m.k==='mark'?{bougie:fmtP(m.t),prix:r(m.p)}:m.k==='trend'||m.k==='arrow'||m.k==='ellipse'?{debut:fmtP(m.t),prix:r(m.p),fin:m.t2!=null?fmtP(m.t2):null,prix2:m.p2!=null?r(m.p2):null}:m.k==='fib'?{un:fmtP(m.t),prix1:r(m.p),zero:fmtP(m.t2),prix0:r(m.p2)}:m.k==='bos'?{swing:fmtP(m.t),prix:r(m.p),cassure:m.t2!=null?fmtP(m.t2):null}:m.k==='ob'?{debut:fmtP(m.t),fin:fmtP(m.t2),haut:r(Math.max(m.p,m.p2)),bas:r(Math.min(m.p,m.p2))}:{bougie:fmtP(m.t),prix:r(m.p),cote:m.hi?'haut':'bas'})})}
+async function copyTxt(txt,msg){$('out').value=txt;try{await navigator.clipboard.writeText(txt);toast(msg)}catch(e){$('out').classList.remove('hide');$('out').select();toast('Sélectionne le texte ci-dessous et copie-le.')}}
+$('copy').onclick=async()=>{
+ const data={structure:1,quete:curAna()?.q||null,marche:S.mkt,analyse:(S.anas?.[S.mkt]||[]).find(a=>a.id===(S.ana?.[S.mkt]||0))?.nom||'Analyse 1',heure:'Paris',marques:M().map(m=>mapMark(m,true))};
  data.setups=S.setups;data.fibos=M().filter(m=>m.k==='fib'&&m.t2!=null).map(m=>{const E=evalFib(m);return E?{un:fmtP(m.t),zero:fmtP(m.t2),conditions:Object.keys(E.F).filter(k=>E.F[k]),efficience:+E.er.toFixed(2),resultat:E.res}:null});
- const txt=JSON.stringify(data);$('out').value=txt;
- try{await navigator.clipboard.writeText(txt);toast('Copié ! Colle-le dans la conversation avec Claude.')}catch(e){$('out').classList.remove('hide');$('out').select();toast('Sélectionne le texte ci-dessous et copie-le.')}};
+ const q=curAna()?.q;if(q&&q.done)q.sent=true;save();questUI();await copyTxt(JSON.stringify(data),'Copié ! Colle-le dans la conversation avec Claude.')};
+function unsent(){const L=[];for(const [mk,As] of Object.entries(S.anas||{}))for(const a of As)if(a.q&&a.q.done&&!a.q.sent)L.push([mk,a]);return L}
+function lot(L){return L.map(([mk,a])=>({quete:a.q,marche:mk,analyse:a.nom,heure:'Paris',marques:(S.marks[a.id?mk+'#'+a.id:mk]||[]).map(m=>mapMark(m,false))}))}
+$('qSendAll').onclick=async()=>{const L=unsent();if(!L.length)return;const data={structure:1,lot:lot(L)};
+ L.forEach(([,a])=>a.q.sent=true);save();questUI();await copyTxt(JSON.stringify(data),`Copié : ${L.length} quête${L.length>1?'s':''}. Colle-les dans la conversation avec Claude.`)};
 
 /* ---------- démarrage ---------- */
 $('tfs').innerHTML=TF.map(([m,l])=>`<button data-m="${m}"><span class="dot" style="background:${COL[m]}"></span> ${l}</button>`).join('');
@@ -553,21 +566,30 @@ fetch('data/quetes.json').then(r=>r.json()).then(j=>{QUETES=j.quetes||[];
  const L=j.lecons||[];$('lecH').classList.toggle('hide',!L.length);
  $('lecons').innerHTML=L.map((x,i)=>`<details class="lec"><summary>${esc(x.titre)}</summary>${x.texte.map(p=>`<p>${esc(p)}</p>`).join('')}${x.quete?`<button data-lq="${i}">Voir sur le graphique</button>`:''}</details>`).join('');
  $('lecons').onclick=e=>{const b=e.target.closest('[data-lq]');if(b){const x=L[+b.dataset.lq].quete;startQuest({...x,nom:L[+b.dataset.lq].titre})}};questUI()}).catch(()=>{});
-function situ(){const el=$('situ');const ref=CUT??S.center;const B=barsFor(240).filter(b=>b.t+14400<=ref+1);if(B.length<40){el.classList.add('hide');return}
+function situ(){const el=$('situ');let ref=CUT;if(ref==null){const lr=chart.timeScale().getVisibleLogicalRange();const k=lr?Math.max(0,Math.min(V.length-1,Math.floor(lr.to))):V.length-1;ref=V.length?V[k].t+S.tf*60:S.center}const B=barsFor(240).filter(b=>b.t+14400<=ref+1);
+ const q=curAna()?.q;$('focus').classList.toggle('hide',!(q&&q.focus));if(q&&q.focus)$('focus').textContent='🎯 '+q.focus;
+ if(B.length<40){el.classList.add('hide');return}
  const ev=legs(B,5),L=ev[ev.length-1],n=B.length,c=B[n-1].c;let s=0;for(let i=n-20;i<n;i++)s+=Math.abs(B[i].c-B[i-1].c);const er=s?Math.abs(c-B[n-21].c)/s:0;
- let grid='<p class="mute" style="margin:0">Pas encore de structure H4.</p>',pd='';if(L){let one=L.d>0?B[L.st].l:B[L.st].h,zero=L.d>0?-1e18:1e18;for(let i=L.st;i<n;i++)zero=L.d>0?Math.max(zero,B[i].h):Math.min(zero,B[i].l);
-  const cell=(d,p,lab)=>`<span class="${L.d===d&&(er>=.3)===p?'on':''}">${lab}</span>`;
-  grid=`<div class="g4">${cell(1,true,'Haussier · propre')}${cell(1,false,'Haussier · haché')}${cell(-1,true,'Baissier · propre')}${cell(-1,false,'Baissier · haché')}</div>`;
-  pd=`Prix en ${c>(one+zero)/2?'premium':'discount'}${L.kind==='CHoCH'?' · vient de faire un CHoCH':''}`
-  const lq=ev.lq[ev.lq.length-1];if(lq&&lq.i>=n-3&&lq.i>L.i)pd+=`<div class="pd">Mèche ${lq.d>0?'au-dessus du dernier haut':'sous le dernier bas'} sans clôture : prise de liquidité, pas un ${lq.d===L.d?'BOS':'CHoCH'}.</div>`;
+ let h='<div class="sub2">Pas encore de tendance H4</div>';
+ if(L){let one=L.d>0?B[L.st].l:B[L.st].h,zero=L.d>0?-1e18:1e18;for(let i=L.st;i<n;i++)zero=L.d>0?Math.max(zero,B[i].h):Math.min(zero,B[i].l);
+  h=`<div class="t ${L.d>0?'up':'dn'}">${L.d>0?'▲ Hausse':'▼ Baisse'}</div><div class="sub2" title="Mouvement net : le prix avance droit. Agité : il fait des allers-retours.">${er>=.3?'Mouvement net':'Mouvement agité'}</div>`
+   +`<div class="sub2" title="Discount = moitié basse de la dernière jambe. Premium = moitié haute.">Prix ${c>(one+zero)/2?'en haut (premium)':'en bas (discount)'}</div>`;
+  const lq=ev.lq[ev.lq.length-1];if(lq&&lq.i>=n-3&&lq.i>L.i)h+=`<div class="sub2">Mèche sans clôture : prise de liquidité</div>`;
   const B1=barsFor(60).filter(b=>b.t+3600<=ref+1).slice(-1500),e1=legs(B1,5),l1=e1[e1.length-1];
-  if(l1&&l1.d!==L.d)pd+=`<div class="warn">⚠ Le 1h est passé ${l1.d>0?'haussier':'baissier'}, contre le H4. Retournement possible : sur l'historique, la tendance H4 continue alors 4 fois sur 10 au lieu de 6.</div>`}
- const q=curAna()?.q;el.innerHTML=`<b>Situation H4</b>${grid}${pd?`<div class="pd">${pd}</div>`:''}${q&&q.focus?`<div class="focus">🎯 ${esc(q.focus)}</div>`:''}`;el.classList.remove('hide')}
+  if(l1&&l1.d!==L.d)h+=`<div class="warn" title="Le 1h a cassé dans l'autre sens. Sur l'historique, la tendance H4 continue alors 4 fois sur 10 au lieu de 6.">⚠ Retournement possible</div>`}
+ el.innerHTML=`<div class="row"><span class="mute">H4</span><button class="lk" id="situLk" title="${S.situLock?'Déverrouiller':'Verrouiller'}">${S.situLock?'🔒':'🔓'}</button></div>${h}`;
+ el.classList.toggle('lock',!!S.situLock);if(S.situPos){el.style.left=S.situPos[0]+'px';el.style.top=S.situPos[1]+'px'}el.classList.remove('hide')}
+(()=>{const el=$('situ');let dr=null;
+ el.addEventListener('click',e=>{if(e.target.id==='situLk'){S.situLock=!S.situLock;save();situ()}});
+ el.addEventListener('pointerdown',e=>{if(S.situLock||e.target.id==='situLk')return;dr={x:e.clientX-el.offsetLeft,y:e.clientY-el.offsetTop};el.setPointerCapture(e.pointerId);e.stopPropagation()});
+ el.addEventListener('pointermove',e=>{if(!dr)return;const st=el.parentElement;const x=Math.max(0,Math.min(st.clientWidth-el.offsetWidth,e.clientX-dr.x)),y=Math.max(0,Math.min(st.clientHeight-el.offsetHeight,e.clientY-dr.y));el.style.left=x+'px';el.style.top=y+'px';S.situPos=[x,y]});
+ el.addEventListener('pointerup',()=>{if(dr){dr=null;save()}})})();
 function applyCut(view){for(const k in BC)delete BC[k];AUTO=null;V=barsOf(S.tf);ser.setData(V.map(b=>({time:b.t,open:b.o,high:b.h,low:b.l,close:b.c})));
  if(view)chart.timeScale().setVisibleLogicalRange({from:V.length-140,to:V.length+12});chart.timeScale().applyOptions({});drawP.req&&drawP.req();situ();renderPos();if(sel>=0)showNote()}
 function questUI(){const q=curAna()?.q;$('qbar').classList.toggle('hide',!q);$('day').classList.toggle('hide',!!(q&&!q.done));
- const left=QUETES.filter(x=>!(S.qdone||[]).includes(x.id));$('qInfo').textContent=left.length?`${left.length} quête${left.length>1?'s':''} préparée${left.length>1?'s':''} par Claude.`:'Sinon : un marché et une date au hasard.';
- if(!q)return;$('qStep').disabled=$('qPlay').disabled=!!q.done;$('qEnd').textContent=q.done?'Quête suivante ▸':'Terminer';
+ const left=QUETES.filter(x=>!(S.qdone||[]).includes(x.id));$('qInfo').textContent=left.length?`${left.length} quête${left.length>1?'s':''} préparée${left.length>1?'s':''} par Claude, puis des quêtes au hasard à l'infini.`:'Quêtes au hasard à l\'infini : marché et date tirés au sort.';
+ {const u=unsent().length;$('qSend').classList.toggle('hide',!u);$('qSendN').textContent=`${u} quête${u>1?'s':''} finie${u>1?'s':''} à m'envoyer quand tu veux.`}
+ $('qWatch').classList.toggle('on',!!q?.watch);if(!q){$('ask').classList.add('hide');return}$('qWatch').disabled=!!q.done;$('qStep').disabled=$('qPlay').disabled=!!q.done;$('qEnd').textContent=q.done?'Quête suivante ▸':'Terminer';
  if(q.done){const R=M().filter(m=>m.k==='pos').map(posRes).filter(r=>r&&r.r!=null);const tot=R.reduce((a,r)=>a+r.r,0);
   $('qtxt').textContent=`C'était le ${fmtP(q.cut0).slice(0,16).replace('T',' ')} (Paris) · ${R.length?`${R.length} position${R.length>1?'s':''} : ${tot>=0?'+':''}${tot.toFixed(1)}R`:'aucune position'}`}
  else $('qtxt').textContent=q.nom||'Quête'}
@@ -581,7 +603,18 @@ async function startQuest(q){if(PLAY){clearInterval(PLAY);PLAY=null}
 function nextQuest(){const left=QUETES.filter(x=>!(S.qdone||[]).includes(x.id));startQuest(left[0]?{...left[0],nom:left[0].titre||left[0].nom}:null)}
 $('quest').onclick=nextQuest;$('qNext').onclick=nextQuest;
 async function stepQ(n){const q=curAna()?.q;if(!q||q.done)return;const end=H1s+H1.length/4*3600;q.cut=Math.min(end,q.cut+S.tf*60*n);CUT=q.cut;
- if(S.tf<60){const ym=ymOf(CUT);await loadM5(ym);await loadM5(addM(ym,1))}const lr=chart.timeScale().getVisibleLogicalRange();applyCut(false);if(lr)chart.timeScale().setVisibleLogicalRange({from:lr.from+n*0,to:lr.to});save()}
+ if(S.tf<60){const ym=ymOf(CUT);await loadM5(ym);await loadM5(addM(ym,1))}const lr=chart.timeScale().getVisibleLogicalRange();applyCut(false);if(lr)chart.timeScale().setVisibleLogicalRange({from:lr.from+n*0,to:lr.to});save();if(q.watch)watchCheck(q)}
+let ASK=null;
+function watchCheck(q){const ev=autoEv(),last=V.length-1;q.asked=q.asked||[];const fresh=x=>x.i>=last-1&&!q.asked.includes(V[x.i].t);const e=ev.find(fresh);let l=e?null:(ev.lq||[]).find(fresh);const pv=(q.votes||[]).slice(-1)[0];if(l&&pv&&pv.type==='prise de LQ'&&pv.niveau===+l.lvl.toFixed(2)){q.asked.push(V[l.i].t);l=null}if(!e&&!l)return;q.asked.push(V[(e||l).i].t);
+ if(PLAY){clearInterval(PLAY);PLAY=null;$('qPlay').classList.remove('on')}
+ const p=(v)=>v.toLocaleString('fr-FR',{maximumFractionDigits:2});
+ ASK=e?{t:V[e.i].t,type:e.kind,sens:e.d>0?'haussier':'baissier',niveau:+e.lvl.toFixed(2),origine:+(e.d>0?V[e.st].l:V[e.st].h).toFixed(2)}:{t:V[l.i].t,type:'prise de LQ',sens:l.d>0?'au-dessus':'en dessous',niveau:+l.lvl.toFixed(2)};
+ $('askT').textContent=e?`J'ai tracé un ${e.kind} ${e.d>0?'haussier':'baissier'} (cassure de ${p(e.lvl)}), point d'origine à ${p(ASK.origine)}. Tu l'aurais mis ?`:`Mèche ${l.d>0?'au-dessus de':'sous'} ${p(l.lvl)} sans clôture : pour moi c'est une prise de liquidité. D'accord ?`;
+ $('ask').classList.remove('hide')}
+$('ask').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||!ASK)return;const q=curAna()?.q;if(!q)return;(q.votes=q.votes||[]).push({...ASK,bougie:fmtP(ASK.t).slice(0,16).replace('T',' '),reponse:b.dataset.v});delete q.votes[q.votes.length-1].t;ASK=null;save();$('ask').classList.add('hide');
+ if(b.dataset.v==='ailleurs')toast('Trace-le où tu l\'aurais mis, puis continue avec ▶.');else $('qPlay').click()};
+$('qWatch').onclick=()=>{const q=curAna()?.q;if(!q||q.done)return;q.watch=!q.watch;$('qWatch').classList.toggle('on',q.watch);if(q.watch&&!S.auto){S.auto=true;$('auto').classList.add('on')}save();drawP.req&&drawP.req();
+ if(q.watch){toast('Je trace et je m\'arrête à chaque cassure pour te demander.');if(!PLAY)$('qPlay').click()}else $('ask').classList.add('hide')}
 $('qStep').onclick=()=>stepQ(1);
 $('qPlay').onclick=()=>{if(PLAY){clearInterval(PLAY);PLAY=null;$('qPlay').classList.remove('on');return}$('qPlay').classList.add('on');PLAY=setInterval(()=>stepQ(1),450)};
 $('qEnd').onclick=async()=>{const a=curAna(),q=a?.q;if(!q)return;if(PLAY){clearInterval(PLAY);PLAY=null;$('qPlay').classList.remove('on')}
